@@ -1,3 +1,5 @@
+import { HerdPanel } from './HerdPanel';
+import { tickHerd } from '../systems/herd';
 import { useState, useEffect, useReducer, type RefObject } from 'react';
 import { Wheat, Warehouse, Store, Coins, X } from 'lucide-react';
 import {
@@ -55,14 +57,17 @@ export function FarmActions({
     document.addEventListener('visibilitychange', pause);
     const timer = setInterval(() => {
       const now = performance.now();
-      clock.advance((now - previous) / 1000, () => tickFarm(state));
+      clock.advance((now - previous) / 1000, () => {
+        tickFarm(state);
+        tickHerd(state);
+      });
       previous = now;
       const t = nearby(state);
       const key =
         typeof t === 'object'
           ? t.id + t.stage + Math.round(t.progress * 1000)
           : String(t);
-      if (last !== key) {
+      if (last !== key || (t === 'barn' && state.clock.ticks % 10 === 0)) {
         refresh();
         last = key;
       }
@@ -248,9 +253,15 @@ export function FarmActions({
                 </div>
               );
             })}
+            {panel !== 'bag' && (
+              <HerdPanel
+                state={state}
+                market={panel === 'market'}
+                refresh={refresh}
+              />
+            )}
             {panel === 'barn' && (
               <div className="sub">
-                {bag['feed.ration'] ?? 0} rations ·{' '}
                 {state.plots.filter((p) => p.stage === 'mature').length}{' '}
                 {fr ? 'parcelles mûres' : 'ripe plots'}
               </div>

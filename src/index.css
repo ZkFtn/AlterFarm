@@ -283,3 +283,104 @@
   z-index: 3;
   background: none;
 }
+.planner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff9df;
+  z-index: 6;
+}
+.planbar,
+.swatches,
+.planbase [role='status'],
+.warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px;
+  background: #142e2df5;
+  border: 1px solid #ffffff44;
+  box-shadow: 0 4px 20px #15251d55;
+  border-radius: 28px;
+}
+.planner > .planbar,
+.planbase,
+.warning {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.planner > .planbar,
+.warning {
+  top: 14px;
+}
+.warning {
+  z-index: 12;
+  background: #983622;
+}
+.planbase {
+  bottom: 14px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.planbase [role='status'] {
+  font-size: 13px;
+  padding: 7px 14px;
+}
+.planbase .denied {
+  background: #912927;
+}
+.swatches {
+  position: absolute;
+  left: 16px;
+  top: 35%;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+.planner button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 15px;
+  border-radius: 26px;
+}
+.planbar [aria-pressed='true'],
+.planner .confirm {
+  background: #ffcf6a;
+  color: #18302d;
+}
+.planner button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.swatches button {
+  height: 32px;
+  width: 32px;
+  border: 2px solid #ffffff60;
+}
+.swatches [aria-pressed='true'] {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.planner button:hover {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+@media (max-height: 710px) {
+  .shop {
+    padding: 14px 20px;
+  }
+  .stock {
+    padding: 7px 0;
+  }
+  .shop .sub {
+    margin-bottom: 6px;
+  }
+}

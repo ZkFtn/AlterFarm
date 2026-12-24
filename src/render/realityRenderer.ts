@@ -1,3 +1,5 @@
+import { finishes, type Paint } from '../world/placement';
+import type { BuildingState } from '../core';
 import { barn, market } from './outbuildings';
 import { cottage } from './cottage';
 import { valley } from './valley';
@@ -305,40 +307,36 @@ export class RealityRenderer {
     this.landscape = valley(realityId).bake(this.scene, 'valley');
     this.registerShadowCaster(this.landscape);
 
-    for (const node of this.entities.values()) {
-      this.disposeVisualChild(node);
-      const childRoot = new TransformNode(
-        `visual.${node.anchor.id}.${realityId}`,
-        this.scene,
-      );
-      childRoot.parent = node.root;
-      node.visualChild = childRoot;
+    for (const node of this.entities.values()) this.paintNode(node);
+  }
 
-      switch (node.anchor.logicalId) {
-        case 'building.home':
-          const house = cottage(realityId).bake(
-            this.scene,
-            'building.home.' + realityId,
-          );
-          house.parent = childRoot;
-          this.registerShadowCaster(house);
-          break;
-        case 'building.barn':
-        case 'building.market':
-          const model =
-            node.anchor.logicalId === 'building.barn' ? barn : market;
-          const building = model(realityId).bake(
-            this.scene,
-            node.anchor.logicalId + '.' + realityId,
-          );
-          building.parent = childRoot;
-          this.registerShadowCaster(building);
-          break;
-        case 'tree.oak':
-          // Trees are batched with the valley.
-          break;
-        default:
-          break;
+  private colors: Paint = {};
+  private paintNode(node: EntityRenderNode) {
+    const { logicalId, id } = node.anchor;
+    if (logicalId === 'tree.oak') return;
+    this.disposeVisualChild(node);
+    const model =
+      logicalId === 'building.home'
+        ? cottage
+        : logicalId === 'building.barn'
+          ? barn
+          : market;
+    const mesh = model(
+      this.currentRealityId!,
+      finishes[this.colors[id] ?? 0],
+    ).bake(this.scene, id);
+    mesh.parent = node.root;
+    node.visualChild = mesh;
+    this.registerShadowCaster(mesh);
+  }
+  public arrange(buildings: BuildingState[], paint: Paint) {
+    for (const b of buildings) {
+      const node = this.entities.get(b.id)!;
+      node.root.position.copyFromFloats(b.position.x, 0, b.position.z);
+      const finish = paint[b.id] ?? 0;
+      if ((this.colors[b.id] ?? 0) !== finish) {
+        this.colors[b.id] = finish;
+        this.paintNode(node);
       }
     }
   }

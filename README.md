@@ -1,10 +1,10 @@
 # AlterFarm · Val des lucioles
 
-Cette première version de la P2 permet de cultiver et de vendre les récoltes. Le cottage, le château et le palais partagent la même entrée et la même emprise au sol. Le personnage, les parcelles et la caméra restent en place pendant les changements de réalité.
+La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les cultures, le commerce, l’aménagement et l’élevage utilisent la même partie.
 
 - Marcher avec ZQSD, WASD ou les flèches.
 - Faire glisser la souris pour tourner et utiliser la molette pour zoomer. R rétablit la vue de départ autour du personnage.
-- Choisir la ferme, Auralithe ou Prisme avec 1, 2 ou 3.
+- Utiliser **Aménager** pour déplacer la maison, le marché ou la grange. Choisir une case verte, ajuster avec les flèches, sélectionner une couleur et confirmer avec **Placer**. Échap annule.
 - Ouvrir le diagnostic avec le bouton des réglages et revenir avec Échap. Ajouter `?quality=low` à l’adresse pour démarrer sans ombres dynamiques ni lucioles.
 
 ## Première récolte
@@ -13,9 +13,17 @@ Cette première version de la P2 permet de cultiver et de vendre les récoltes. 
 2. Dans la grange, appuyer sur E et choisir une semence. B donne également accès au sac.
 3. Aux champs, suivre le contour jaune. Appuyer successivement sur E pour préparer, semer puis arroser. Chaque action est aussi cliquable.
 4. Laisser le jeu actif pendant 60 secondes pour la carotte, 120 pour le maïs ou 180 pour la tomate. Le diagnostic et les onglets en arrière-plan suspendent la croissance.
-5. Récolter avec E puis ouvrir le marché avec E et vendre à l’unité. Les quantités et le solde sont partagés entre les réalités.
+5. Récolter avec E puis ouvrir le marché avec E et vendre à l’unité.
 
-La progression est limitée à la session. Recharger la page réinitialise la ferme. Les animaux interactifs et la sauvegarde restent prévus pour la P4.
+## Élevage
+
+La ferme démarre avec une poule et une vache. Le marché propose des rations à 2 pièces, des poules à 15 et des vaches à 35. Les enclos accueillent quatre poules et trois vaches.
+
+Dans la grange, donner une ration par animal. Après 90 secondes de jeu pour un œuf ou 150 pour le lait, choisir **Collecter**. Au marché, vendre un œuf pour 5 pièces ou le lait pour 8. Le raccourci **Enclos** permet d’observer le troupeau.
+
+## Sauvegarde
+
+Le navigateur conserve la partie localement toutes les cinq secondes, à la fermeture du plan et au départ de la page. Une copie précédente sert de secours si le fichier principal est illisible. Les données dépendent du navigateur et de l’adresse du jeu. Le temps hors ligne ne compte pas.
 
 ## Prérequis
 - Node.js LTS compatible avec Vite 8 / Vitest 5
@@ -50,7 +58,7 @@ npm run test:e2e
 | --- | --- |
 | `src/core/` | Types `GameState`, commandes, événements, horloge 10 Hz, RNG seedé, i18n FR/EN |
 | `src/systems/` | `RealityRegistry`, `RealityManager` et contrats P2–P4 (farming, économie, animaux, météo) |
-| `src/world/` | Grille 64×64 m, chunks 16×16 m, ancres déterministes et volumes physiques fixes |
+| `src/world/` | Grille 64×64 m, chunks 16×16 m, ancres déterministes et volumes physiques des bâtiments déplaçables |
 | `src/render/` | `Babylon.js` scene, caméra bornée, `AssetManager`, `RealityRenderer`, profils d'optimisation |
 | `src/persistence/` | Validation de schéma versionnée et contrat de sauvegarde locale double-slot |
 | `src/data/` | Catalogues immuables JSON (`crops`, `animals`, `items`, `realities`, `map`, `budgets`) |
@@ -67,4 +75,4 @@ npm run test:e2e
 
 ## Reprise dans Google AI Studio
 
-Utiliser la branche `codex/p2-marche-grange` ou son archive GitHub. Vérifier la révision avant de synchroniser. La géométrie originale est décrite dans [le registre des modèles](docs/licenses.md). Aucun service d’IA ni clé ne sont requis au lancement.
+Importer la branche `main` de GitHub ou son archive. Continuer sur le monde normal uniquement. Réserver les autres réalités au diagnostic. Vérifier la révision avant de synchroniser. La géométrie originale est décrite dans [le registre des modèles](docs/licenses.md). Aucun service d’IA ni clé ne sont requis au lancement.

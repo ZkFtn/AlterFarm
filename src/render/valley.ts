@@ -72,9 +72,9 @@ export function valley(id: RealityId) {
     tree(t.position.x, t.position.z, t.scale * 6);
   for (const [x, z, h] of extraTrees) tree(x, z, h);
   for (let i = 0; i < 135; i++) {
-    const x = r(-28, 28),
-      z = r(-28, 28);
-    if (Math.abs(x) < 19 && Math.abs(z) < 17) continue;
+    const x = r(-34, 34),
+      z = r(-34, 34);
+    if (Math.abs(x) < 31 && Math.abs(z) < 31) continue;
     m.oval(rng.pick(greens), x, 0.48, z, 2.9, r(1.4, 3.3), 2.6);
   }
   for (const [start, end, z] of rails) {

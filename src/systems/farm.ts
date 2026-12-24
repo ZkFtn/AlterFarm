@@ -1,3 +1,4 @@
+import { atDoor } from '../world/placement';
 import {
   DAY_DURATION_SEC,
   SIMULATION_HZ,
@@ -35,8 +36,8 @@ function distance(p: Vec3, q: { x: number; z: number }) {
 }
 export function nearby(s: GameState) {
   const p = s.player.position;
-  if (distance(p, stops.market) <= 2) return 'market';
-  if (distance(p, stops.barn) <= 2) return 'barn';
+  if (distance(p, atDoor(s, 'market')) <= 2) return 'market';
+  if (distance(p, atDoor(s, 'barn')) <= 2) return 'barn';
   let best: PlotState | undefined,
     range = 2;
   for (const plot of s.plots) {

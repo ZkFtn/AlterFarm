@@ -3,11 +3,16 @@ import {
   type Scene,
   type ShadowGenerator,
 } from '@babylonjs/core';
-import type { Vec3 } from '../core';
+import type { GameState } from '../core';
 import { walk } from '../world/walk';
 import { Atelier } from './atelier';
 
-export function farmer(scene: Scene, shadow: ShadowGenerator, p: Vec3) {
+export function farmer(
+  scene: Scene,
+  shadow: ShadowGenerator,
+  state: GameState,
+) {
+  const p = state.player.position;
   const root = new TransformNode('farmer', scene),
     body = new Atelier();
   const skin = '#ffa56d',
@@ -84,7 +89,12 @@ export function farmer(scene: Scene, shadow: ShadowGenerator, p: Vec3) {
       speed = (dt * 4.5) / (Math.hypot(f, r) || 1);
     const x = p.x,
       z = p.z;
-    walk(p, (-a * f - b * r) * speed, (-b * f + a * r) * speed);
+    walk(
+      p,
+      (-a * f - b * r) * speed,
+      (-b * f + a * r) * speed,
+      state.buildings,
+    );
     const distance = Math.hypot(p.x - x, p.z - z);
     if (distance) root.rotation.y = Math.atan2(x - p.x, z - p.z);
     phase += distance * 3;

@@ -1,8 +1,12 @@
+import { Planner } from './ui/Planner';
+import { recover, persist } from './persistence/session';
+import type { StorageAdapter } from './persistence';
+import type { Paint } from './world/placement';
 import { FarmActions } from './ui/FarmActions';
 import {
   Sprout,
-  Sparkles,
-  Orbit,
+  Hammer,
+  PawPrint,
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -31,7 +35,46 @@ import {
 } from './systems';
 import { VerificationOverlay, type ManifestEntry } from './ui';
 
+const storage: StorageAdapter = {
+  read: (key) => localStorage.getItem(key),
+  write: (key, v) => localStorage.setItem(key, v),
+  remove: (key) => localStorage.removeItem(key),
+};
 export default function App() {
+  const [editing, edit] = useState(false);
+  const [saveError, fail] = useState(false);
+  const [{ state, colors }] = useState(() => {
+    try {
+      return recover(storage);
+    } catch {
+      return { state: createInitialGameState(), colors: {} as Paint };
+    }
+  });
+  useEffect(() => {
+    const save = () => {
+      try {
+        persist(storage, state, colors);
+        fail(false);
+      } catch {
+        fail(true);
+      }
+    };
+    const timer = setInterval(save, 5000);
+    window.addEventListener('pagehide', save);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('pagehide', save);
+    };
+  }, [state, colors]);
+  const closePlan = () => {
+    edit(false);
+    try {
+      persist(storage, state, colors);
+    } catch {
+      fail(true);
+    }
+  };
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sceneRef = useRef<AlterfarmVerificationScene | null>(null);
 
@@ -41,7 +84,7 @@ export default function App() {
     () => new RealityManager(registry, eventBus),
     [registry, eventBus],
   );
-  const gameStateRef = useRef(createInitialGameState());
+  const gameStateRef = useRef(state);
   const [invariantsIntact, setInvariantsIntact] = useState(true);
   const [locale, setLocale] = useState<Locale>('fr');
   const [activeReality, setActiveReality] = useState<RealityId>('normal');
@@ -94,6 +137,7 @@ export default function App() {
           onContextRestored: () => setContextLost(false),
         },
       );
+      instance.realityRenderer.arrange(state.buildings, colors);
       instance.applyGraphicsProfile(graphicsProfile);
       instance.setReducedMotion(reducedMotion);
       sceneRef.current = instance;
@@ -169,20 +213,13 @@ export default function App() {
       ) {
         return;
       }
+      if (editing) return;
       if (event.key === 'Escape') setDebug(false);
-      if (event.key === 'r' || event.key === 'R') {
-        handleResetCamera();
-      } else if (event.key === '1') {
-        void handleRealitySelect('normal');
-      } else if (event.key === '2') {
-        void handleRealitySelect('auralithe');
-      } else if (event.key === '3') {
-        void handleRealitySelect('prism');
-      }
+      if (event.key.toLowerCase() === 'r') handleResetCamera();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleRealitySelect, handleResetCamera]);
+  }, [editing, handleResetCamera]);
 
   const currentCoins = gameStateRef.current.player.coins;
   const currentPlotCount = gameStateRef.current.plots.length;
@@ -225,10 +262,21 @@ export default function App() {
           state={gameStateRef.current}
           scene={sceneRef}
           registry={registry}
-          debug={debug}
+          debug={debug || editing}
         />
       </div>
-      {!debug && (
+      {saveError && (
+        <div className="warning">Sauvegarde locale indisponible</div>
+      )}
+      {editing && sceneRef.current && (
+        <Planner
+          view={sceneRef.current}
+          state={state}
+          colors={colors}
+          done={closePlan}
+        />
+      )}
+      {!debug && !editing && (
         <div className="farm" data-world={activeReality}>
           <header>
             <Sprout size={30} />
@@ -255,26 +303,22 @@ export default function App() {
           </aside>
           <footer>
             <nav>
-              {(['normal', 'auralithe', 'prism'] as const).map((id, i) => {
-                const Icon = [Sprout, Sparkles, Orbit][i];
-                return (
-                  <button
-                    key={id}
-                    aria-pressed={activeReality === id}
-                    onClick={() => void handleRealitySelect(id)}
-                  >
-                    <Icon size={20} />
-                    {id === 'normal'
-                      ? locale === 'fr'
-                        ? 'Ferme'
-                        : 'Farm'
-                      : id === 'auralithe'
-                        ? 'Auralithe'
-                        : 'Prisme'}
-                    <kbd>{i + 1}</kbd>
-                  </button>
-                );
-              })}
+              <button
+                aria-pressed="true"
+                onClick={() => {
+                  if (sceneRef.current) {
+                    void handleRealitySelect('normal');
+                    edit(true);
+                  }
+                }}
+              >
+                <Hammer size={20} />
+                Aménager
+              </button>
+              <button onClick={() => sceneRef.current?.visit('pasture', state)}>
+                <PawPrint size={20} />
+                Enclos
+              </button>
             </nav>
             <p>
               {locale === 'fr'

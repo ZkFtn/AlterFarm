@@ -33,3 +33,7 @@ Toute la géométrie de la ferme est construite localement par le code du projet
 | Avatar au chapeau de paille | src/render/farmer.ts | Marche et respiration procédurales |
 | Grange et marché | src/render/outbuildings.ts | Trois variantes par bâtiment |
 | Cultures | src/render/field.ts | Semis, pousses et fruits |
+
+## Monde normal · Élevage et aménagement
+
+Les poules, les vaches, les clôtures et la grille de placement sont des géométries originales créées dans src/render/herd.ts et src/render/plan.ts. Aucun modèle externe ajouté.

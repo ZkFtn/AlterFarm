@@ -5,17 +5,17 @@ const timber = '#683937',
   cream = '#ffecc1',
   gold = '#ffbb37',
   glass = '#ffec93';
-function palette(id: RealityId) {
+function palette(id: RealityId, paint: string) {
   return id === 'normal'
-    ? ['#ba4131', '#344c54', cream, '#ee6340']
+    ? [paint || '#ba4131', '#344c54', cream, paint || '#ee6340']
     : id === 'auralithe'
       ? ['#665793', '#197d83', gold, '#75e3c3']
       : ['#712e87', '#372659', '#58f9e4', '#ff507b'];
 }
 
-export function barn(id: RealityId) {
+export function barn(id: RealityId, paint = '') {
   const m = new Atelier(),
-    [wall, roof, trim, accent] = palette(id);
+    [wall, roof, trim, accent] = palette(id, paint);
   const prism = id === 'prism',
     fae = id === 'auralithe';
   // Gambrel end, cut from upright boards following the two roof slopes.
@@ -112,9 +112,9 @@ export function barn(id: RealityId) {
 }
 
 // Counter faces north, towards the central lane.
-export function market(id: RealityId) {
+export function market(id: RealityId, paint = '') {
   const m = new Atelier(),
-    [, roof, trim, accent] = palette(id);
+    [, roof, trim, accent] = palette(id, paint);
   for (const x of [-2.72, 2.72]) {
     for (const z of [-1.46, 1.46]) {
       m.box(timber, x, 1.52, z, 0.23, 3.04, 0.23);

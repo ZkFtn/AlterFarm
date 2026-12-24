@@ -1,4 +1,5 @@
-import type { Vec3 } from '../core';
+import { MAP_CATALOG } from '../data';
+import type { Vec3, BuildingState } from '../core';
 import { buildFarmAnchors } from './layout';
 
 export const extraTrees = [
@@ -13,7 +14,7 @@ export const extraTrees = [
   [0, 17, 6],
   [-8, 25, 7],
   [21, 6, 7],
-  [8, -10, 6],
+  [22, -14, 6],
 ];
 export const rails = [
   [-21, -14, 7],
@@ -24,8 +25,16 @@ export const rails = [
   [6, 18, -1],
 ];
 const anchors = buildFarmAnchors();
-function open(x: number, z: number) {
+export function canWalk(x: number, z: number, buildings: BuildingState[]) {
   if (Math.max(Math.abs(x), Math.abs(z)) > 29.4) return false;
+  if (
+    MAP_CATALOG.pens.some(
+      (p) =>
+        Math.abs(x - p.center.x) < p.width / 2 + 0.32 &&
+        Math.abs(z - p.center.z) < p.depth / 2 + 0.32,
+    )
+  )
+    return false;
   if (extraTrees.some(([a, b]) => Math.hypot(a - x, b - z) < 0.8)) return false;
   if (
     rails.some(
@@ -33,7 +42,8 @@ function open(x: number, z: number) {
     )
   )
     return false;
-  return !anchors.some(({ position, rotationY, footprint }) => {
+  return !anchors.some(({ id, position: base, rotationY, footprint }) => {
+    const position = buildings.find((b) => b.id === id)?.position ?? base;
     const dx = x - position.x,
       dz = z - position.z,
       c = Math.cos(rotationY),
@@ -44,7 +54,12 @@ function open(x: number, z: number) {
     );
   });
 }
-export function walk(p: Vec3, x: number, z: number) {
-  if (open(p.x + x, p.z)) p.x += x;
-  if (open(p.x, p.z + z)) p.z += z;
+export function walk(
+  p: Vec3,
+  x: number,
+  z: number,
+  buildings: BuildingState[],
+) {
+  if (canWalk(p.x + x, p.z, buildings)) p.x += x;
+  if (canWalk(p.x, p.z + z, buildings)) p.z += z;
 }

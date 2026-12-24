@@ -5,13 +5,13 @@ const wood = '#633639',
   honey = '#ffbf42',
   light = '#fff2ae',
   cream = '#ffedc9';
-export function cottage(id: RealityId) {
+export function cottage(id: RealityId, paint = '') {
   const m = new Atelier(),
     fairy = id === 'auralithe',
     prism = id === 'prism';
   const trim = prism ? '#41ffed' : fairy ? '#ffc657' : wood;
   const wall = prism ? '#7054bf' : fairy ? '#e6d9ff' : '#ffd89e';
-  const roof = prism ? '#ff5472' : fairy ? '#118798' : '#c04b32';
+  const roof = prism ? '#ff5472' : fairy ? '#118798' : paint || '#c04b32';
   m.box(wood, 0, 0.32, 0, 7.4, 0.64, 6.44);
   m.box(wall, 0, 1.86, 0, 7, 2.94, 6);
   for (const side of [-1, 1]) {
@@ -104,7 +104,7 @@ export function cottage(id: RealityId) {
       for (let i = 0; i < 8; i++) {
         const x = 0.24 + i * 0.51;
         m.box(
-          i % 2 ? roof : '#d95d39',
+          i % 2 ? roof : paint || '#d95d39',
           s * x,
           6.13 - x * 0.7,
           0,

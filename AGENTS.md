@@ -4,7 +4,7 @@ Ce fichier régit le travail de tout agent IA (Codex, Google AI Studio Build, ou
 
 ## Source de vérité
 - Blueprint de référence : `public/assets/aistudio/ALTERFARM_Blueprint_V0.1_1fffeffb.md`
-- Phase actuelle : **P0 — Initialisation technique et vérification moteur**
+- Phase actuelle : **P2 — Ferme du monde normal, aménagement et élevage**
 - Passerelle entre outils : **GitHub** (une branche par lot de travail, jamais de prétendue synchronisation directe).
 
 ## Règles obligatoires

@@ -1,3 +1,6 @@
+import { herd } from './herd';
+import { openPlan } from './plan';
+import { atDoor } from '../world/placement';
 import { Field } from './field';
 import type { GameState } from '../core';
 import { stops, type Stop } from '../systems/farm';
@@ -176,7 +179,8 @@ export class AlterfarmVerificationScene {
 
     const player = state.player.position;
     const field = new Field(this.scene);
-    const animate = farmer(this.scene, this.shadowGenerator, player);
+    const animals = herd(this.scene, this.shadowGenerator);
+    const animate = farmer(this.scene, this.shadowGenerator, state);
     const swarm = new Atelier();
     const rng = createSeededRng(107);
     for (let i = 0; i < 160; i++) {
@@ -213,12 +217,14 @@ export class AlterfarmVerificationScene {
         this.camera.alpha,
         this.reducedMotion,
       );
+      animals(state.animals, this.reducedMotion ? 0 : time);
       field.sync(state);
-      this.camera.target.set(
-        player.x - 3 * Math.cos(this.camera.alpha),
-        this.viewHeight,
-        player.z - 3 * Math.sin(this.camera.alpha),
-      );
+      if (!this.plan)
+        this.camera.target.set(
+          player.x - 3 * Math.cos(this.camera.alpha),
+          this.viewHeight,
+          player.z - 3 * Math.sin(this.camera.alpha),
+        );
       this.scene.render();
 
       const now = performance.now();
@@ -309,10 +315,33 @@ export class AlterfarmVerificationScene {
     this.reducedMotion = reduced;
   }
 
+  public plan?: ReturnType<typeof openPlan>;
+  startPlan(choose: Parameters<typeof openPlan>[4]) {
+    this.plan = openPlan(
+      this.scene,
+      this.camera,
+      this.canvas,
+      this.realityRenderer,
+      choose,
+    );
+  }
+  stopPlan() {
+    this.plan?.close();
+    this.plan = undefined;
+  }
   private viewHeight = 1.85;
   public inMenu = false;
-  public visit(stop: Stop, state: GameState) {
-    const { x, z } = stops[stop];
+  public visit(stop: Stop | 'pasture', state: GameState) {
+    if (stop === 'pasture') {
+      this.resetCamera();
+      Object.assign(state.player.position, { x: 8, z: -7.8 });
+      this.camera.alpha = Math.PI * 0.95;
+      this.camera.radius = 17;
+      this.camera.beta = 0.76;
+      this.viewHeight = 0.65;
+      return;
+    }
+    const { x, z } = stop === 'field' ? stops.field : atDoor(state, stop);
     Object.assign(state.player.position, { x, z });
     this.resetCamera();
     this.camera.alpha =
@@ -344,6 +373,7 @@ export class AlterfarmVerificationScene {
 
   public dispose(): void {
     if (this.disposed) return;
+    this.stopPlan();
     this.disposed = true;
     this.resizeObserver?.disconnect();
     this.canvas.removeEventListener(
