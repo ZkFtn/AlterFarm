@@ -91,6 +91,10 @@ export function valley(id: RealityId) {
       z = r(-14, 22);
     if (
       Math.abs(x) < 1.5 ||
+      (x > 3.9 && x < 6.1 && z > -12.6 && z < 6) ||
+      (x > 0 && x < 4 && z > -12.6 && z < -10.4) ||
+      (z < -12 && Math.abs(x) < 3.5) ||
+      (x > 9 && x < 19 && z > 5 && z < 15) ||
       Math.abs(z - 6) < 1.32 ||
       (x > -11.2 && x < 3.9 && z < -0.32) ||
       (Math.abs(x + 12) < 1.3 && z > 6)
@@ -98,7 +102,7 @@ export function valley(id: RealityId) {
       continue;
     const h = r(0.14, 0.43);
     for (const s of [-1, 1])
-      m.cone(
+      m.blade(
         rng.pick(greens),
         x + s * 0.06,
         h * 0.5,
@@ -108,12 +112,12 @@ export function valley(id: RealityId) {
         0.13,
         -s * 0.37,
       );
-    if (i % 4 === 0) m.oval(rng.pick(flowers), x, h, z, 0.21, 0.16, 0.21);
+    if (i % 4 === 0) m.gem(rng.pick(flowers), x, h, z, 0.21, 0.16, 0.21);
   }
   for (let i = 0; i < 160; i++) {
-    const x = r(-13, 13),
+    const x = r(-12, 13),
       z = r(4.82, 7.18);
-    m.oval(
+    m.gem(
       i % 3 ? '#d6aa75' : '#a68157',
       x,
       0.057,
@@ -130,7 +134,7 @@ export function valley(id: RealityId) {
     const x = g.origin.x + (i % g.columns) * g.spacingX,
       z = g.origin.z - Math.floor(i / g.columns) * g.spacingZ;
     for (let j = -2; j <= 2; j++)
-      m.oval('#915939', x + j * 0.41, 0.09, z, 0.47, 0.21, 2.16);
+      m.petal('#915939', x + j * 0.41, 0.09, z, 0.47, 0.21, 2.16);
   }
   // Sunflowers bordering the lane, outside the planting grid.
   for (let i = 0; i < 35; i++) {
@@ -139,9 +143,9 @@ export function valley(id: RealityId) {
       h = r(0.74, 1.49);
     m.drum(greens[0], x, h * 0.5, z, 0.068, h, 0.068);
     for (const s of [-1, 1])
-      m.oval(greens[1], x + 0.15 * s, h * 0.55, z, 0.5, 0.16, 0.21, s * 0.61);
+      m.gem(greens[1], x + 0.15 * s, h * 0.55, z, 0.5, 0.16, 0.21, s * 0.61);
     for (let j = 0; j < 8; j++)
-      m.oval(
+      m.gem(
         normal ? '#ffb514' : flowers[2],
         x + 0.21 * Math.cos(j * 0.785),
         h + 0.21 * Math.sin(j * 0.785),

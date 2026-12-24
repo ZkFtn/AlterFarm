@@ -1,3 +1,4 @@
+import { FarmActions } from './ui/FarmActions';
 import {
   Sprout,
   Sparkles,
@@ -41,11 +42,7 @@ export default function App() {
     [registry, eventBus],
   );
   const gameStateRef = useRef(createInitialGameState());
-  const baselineSnapshot = useMemo(() => {
-    const s = gameStateRef.current;
-    return { coins: s.player.coins, plotCount: s.plots.length };
-  }, []);
-
+  const [invariantsIntact, setInvariantsIntact] = useState(true);
   const [locale, setLocale] = useState<Locale>('fr');
   const [activeReality, setActiveReality] = useState<RealityId>('normal');
   const [realitySnapshot, setRealitySnapshot] =
@@ -85,10 +82,11 @@ export default function App() {
 
     let instance: AlterfarmVerificationScene | null = null;
     try {
+      gameStateRef.current.settings.graphicsProfile = graphicsProfile;
       instance = new AlterfarmVerificationScene(
         canvas,
         registry,
-        gameStateRef.current.player.position,
+        gameStateRef.current,
         {
           onEngineReady: (info) => setEngineInfo(info),
           onMetricsUpdate: (next) => setMetrics(next),
@@ -122,12 +120,17 @@ export default function App() {
   const handleRealitySelect = useCallback(
     async (targetId: RealityId) => {
       const state = gameStateRef.current;
+      const before = state.player.coins,
+        plotsBefore = state.plots.length;
       const res = await realityManager.requestSwitch(state, targetId, {
         manualReturn: targetId === 'normal',
         ignoreCooldown: true, // P0 verification mode allows freely inspecting all 3 states
       });
       setRealitySnapshot(realityManager.getSnapshot(state));
       if (res.ok) {
+        setInvariantsIntact(
+          state.player.coins === before && state.plots.length === plotsBefore,
+        );
         setActiveReality(state.reality.activeId);
         sceneRef.current?.setReality(state.reality.activeId);
       }
@@ -183,10 +186,6 @@ export default function App() {
 
   const currentCoins = gameStateRef.current.player.coins;
   const currentPlotCount = gameStateRef.current.plots.length;
-  const invariantsIntact =
-    currentCoins === baselineSnapshot.coins &&
-    currentPlotCount === baselineSnapshot.plotCount;
-
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-[#111518]">
       <canvas
@@ -221,6 +220,14 @@ export default function App() {
         </div>
       )}
 
+      <div className="farm actions" data-world={activeReality}>
+        <FarmActions
+          state={gameStateRef.current}
+          scene={sceneRef}
+          registry={registry}
+          debug={debug}
+        />
+      </div>
       {!debug && (
         <div className="farm" data-world={activeReality}>
           <header>
@@ -271,8 +278,8 @@ export default function App() {
             </nav>
             <p>
               {locale === 'fr'
-                ? 'ZQSD / WASD  ·  Marcher     ↔  Glisser pour tourner     Molette  ·  Zoom'
-                : 'WASD  ·  Walk     Drag  ·  Rotate     Wheel  ·  Zoom'}
+                ? 'ZQSD / WASD · Marcher    E · Agir    B · Sac    Molette · Zoom'
+                : 'WASD · Walk    E · Interact    B · Bag    Wheel · Zoom'}
             </p>
           </footer>
         </div>

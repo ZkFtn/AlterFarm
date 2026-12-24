@@ -21,6 +21,8 @@ const spire = VertexData.CreateCylinder({
   tessellation: 5,
 });
 const jewel = VertexData.CreatePolyhedron({ type: 1, size: 0.5 });
+const petal = VertexData.CreatePolyhedron({ type: 2, size: 0.45, flat: false });
+const blade = VertexData.CreatePolyhedron({ type: 0, size: 0.4 });
 const hoop = VertexData.CreateTorus({
   diameter: 1,
   thickness: 0.055,
@@ -73,6 +75,8 @@ export class Atelier {
     }
     for (const i of Array.from(data.indices!)) this.indices.push(offset + i);
   }
+  petal = this.shape.bind(this, petal);
+  blade = this.shape.bind(this, blade);
   box = this.shape.bind(this, box);
   oval = this.shape.bind(this, round);
   drum = this.shape.bind(this, pillar);

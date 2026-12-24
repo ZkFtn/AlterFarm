@@ -1,7 +1,10 @@
+import { Field } from './field';
+import type { GameState } from '../core';
+import { stops, type Stop } from '../systems/farm';
 import { Atelier } from './atelier';
 import { createSeededRng } from '../core';
 import { farmer } from './farmer';
-import type { Vec3 } from '../core';
+
 import {
   ArcRotateCamera,
   Color3,
@@ -65,14 +68,14 @@ export class AlterfarmVerificationScene {
   constructor(
     canvas: HTMLCanvasElement,
     registry: RealityRegistry,
-    player: Vec3,
+    state: GameState,
     callbacks: SceneCallbacks = {},
   ) {
     this.canvas = canvas;
     this.registry = registry;
     this.callbacks = callbacks;
 
-    this.engine = new Engine(canvas, true, {
+    this.engine = new Engine(canvas, state.settings.graphicsProfile !== 'low', {
       preserveDrawingBuffer: false,
       stencil: true,
       adaptToDeviceRatio: true,
@@ -171,6 +174,8 @@ export class AlterfarmVerificationScene {
 
     this.callbacks.onEngineReady?.(collectEngineInfo(this.engine));
 
+    const player = state.player.position;
+    const field = new Field(this.scene);
     const animate = farmer(this.scene, this.shadowGenerator, player);
     const swarm = new Atelier();
     const rng = createSeededRng(107);
@@ -195,7 +200,7 @@ export class AlterfarmVerificationScene {
       if (this.disposed) return;
       const dtSec = Math.min(0.1, this.engine.getDeltaTime() / 1000);
       this.frameWindow.push(this.engine.getDeltaTime());
-      this.realityRenderer.updateAnimations(dtSec, this.reducedMotion);
+
       lights.setEnabled(this.profileId !== 'low' && !this.reducedMotion);
       time += dtSec;
       lights.position.set(
@@ -203,10 +208,15 @@ export class AlterfarmVerificationScene {
         Math.sin(time) * 0.32,
         Math.cos(time * 0.7),
       );
-      animate(dtSec, this.camera.alpha, this.reducedMotion);
+      animate(
+        state.clock.paused || this.inMenu ? 0 : dtSec,
+        this.camera.alpha,
+        this.reducedMotion,
+      );
+      field.sync(state);
       this.camera.target.set(
         player.x - 3 * Math.cos(this.camera.alpha),
-        1.85,
+        this.viewHeight,
         player.z - 3 * Math.sin(this.camera.alpha),
       );
       this.scene.render();
@@ -299,7 +309,29 @@ export class AlterfarmVerificationScene {
     this.reducedMotion = reduced;
   }
 
+  private viewHeight = 1.85;
+  public inMenu = false;
+  public visit(stop: Stop, state: GameState) {
+    const { x, z } = stops[stop];
+    Object.assign(state.player.position, { x, z });
+    this.resetCamera();
+    this.camera.alpha =
+      stop === 'market'
+        ? Math.PI * 0.62
+        : stop === 'barn'
+          ? -Math.PI * 0.61
+          : Math.PI * 0.56;
+    this.viewHeight = stop === 'field' ? 0.52 : stop === 'market' ? 1.25 : 2.1;
+    this.camera.beta = stop === 'field' ? 0.69 : 1.17;
+    this.camera.radius = stop === 'market' ? 14 : stop === 'barn' ? 21 : 13;
+    this.camera.inertialAlphaOffset =
+      this.camera.inertialBetaOffset =
+      this.camera.inertialRadiusOffset =
+        0;
+  }
+
   public resetCamera(): void {
+    this.viewHeight = 1.85;
     this.camera.alpha = DEFAULT_CAMERA_ALPHA;
     this.camera.beta = DEFAULT_CAMERA_BETA;
     this.camera.radius = DEFAULT_CAMERA_RADIUS;

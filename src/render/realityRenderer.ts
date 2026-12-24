@@ -1,3 +1,4 @@
+import { barn, market } from './outbuildings';
 import { cottage } from './cottage';
 import { valley } from './valley';
 import {
@@ -43,7 +44,6 @@ export class RealityRenderer {
 
   private readonly entities = new Map<EntityId, EntityRenderNode>();
   private readonly staticMats = new Map<string, StandardMaterial>();
-  private readonly dynamicVisualMaterials: StandardMaterial[] = [];
 
   private groundMesh!: Mesh;
   private pathMeshes: Mesh[] = [];
@@ -52,8 +52,7 @@ export class RealityRenderer {
   private chunkGridNode!: TransformNode;
   private boundsVisible = false;
   private chunkGridVisible = true;
-  private currentRealityId: RealityId = 'normal';
-  private animationTimeSec = 0;
+  private currentRealityId?: RealityId;
 
   constructor(
     scene: Scene,
@@ -81,22 +80,6 @@ export class RealityRenderer {
       mat.specularColor = new Color3(specular, specular, specular);
       this.staticMats.set(name, mat);
     }
-    return mat;
-  }
-
-  private createVisualMat(
-    name: string,
-    colorHex: string,
-    emissiveHex?: string,
-    emissiveStrength = 0,
-  ): StandardMaterial {
-    const mat = new StandardMaterial(`vmat.${name}`, this.scene);
-    mat.diffuseColor = hex(colorHex);
-    mat.specularColor = new Color3(0.08, 0.08, 0.08);
-    if (emissiveHex && emissiveStrength > 0) {
-      mat.emissiveColor = hex(emissiveHex).scale(emissiveStrength);
-    }
-    this.dynamicVisualMaterials.push(mat);
     return mat;
   }
 
@@ -145,7 +128,7 @@ export class RealityRenderer {
       this.pathMeshes.push(mesh);
     }
 
-    // 4. 24 initial plot footprints + 24 subtle expandable slots (48 total)
+    // 4. Batch the unlocked plots. Expansion slots stay off the field.
     const { origin, columns, initialRows, spacingX, spacingZ } =
       MAP_CATALOG.plotGrid;
     const totalRows = initialRows;
@@ -176,13 +159,28 @@ export class RealityRenderer {
       }
     }
 
+    const soil = Mesh.MergeMeshes(this.plotSlotMeshes, true);
+    if (soil) {
+      soil.receiveShadows = true;
+      this.plotSlotMeshes = [soil];
+    }
     // 5. Perimeter fences rendered via Thin Instances (1 draw call for entire border)
     const fenceRecipes = buildPerimeterFenceRecipes();
-    this.fenceMesh = MeshBuilder.CreateBox(
-      'world.fence.posts',
-      { width: 3.4, height: 1.15, depth: 0.24 },
+    const post = MeshBuilder.CreateBox(
+      'post',
+      { width: 0.22, height: 1.15, depth: 0.22 },
       this.scene,
     );
+    const rails = [-0.24, 0.24].map((y) => {
+      const beam = MeshBuilder.CreateBox(
+        'rail',
+        { width: 4, height: 0.15, depth: 0.12 },
+        this.scene,
+      );
+      beam.position.y = y;
+      return beam;
+    });
+    this.fenceMesh = Mesh.MergeMeshes([post, ...rails], true)!;
     this.fenceMesh.material = this.getOrCreateStaticMat(
       'wood',
       '#7e5a3b',
@@ -276,154 +274,16 @@ export class RealityRenderer {
     }
   }
 
-  private clearDynamicVisualMaterials(): void {
-    for (const mat of this.dynamicVisualMaterials) {
-      mat.dispose();
-    }
-    this.dynamicVisualMaterials.length = 0;
-  }
-
   private registerShadowCaster(mesh: Mesh): void {
     if (this.shadowGenerator) {
       this.shadowGenerator.addShadowCaster(mesh);
     }
   }
 
-  private buildBarnVariant(parent: TransformNode, realityId: RealityId): void {
-    const def = this.registry.get(realityId);
-    const wallMat = this.createVisualMat(
-      `barn.wall.${realityId}`,
-      def.palette.wall,
-    );
-    const roofMat = this.createVisualMat(
-      `barn.roof.${realityId}`,
-      def.palette.roof,
-    );
-
-    if (realityId === 'prism') {
-      const plinth = MeshBuilder.CreateBox(
-        'barn.plinth',
-        { width: 7.4, height: 1.1, depth: 5.6 },
-        this.scene,
-      );
-      plinth.position.y = 0.55;
-      plinth.material = this.createVisualMat('barn.plinth', def.palette.wood);
-      plinth.parent = parent;
-
-      const floating = MeshBuilder.CreateBox(
-        'barn.floating',
-        { width: 6.8, height: 3.1, depth: 5.0 },
-        this.scene,
-      );
-      floating.position.y = 3.5;
-      floating.material = wallMat;
-      floating.parent = parent;
-      floating.metadata = { bob: true, baseY: 3.5, speed: 1.1 };
-      this.registerShadowCaster(floating);
-
-      const roof = MeshBuilder.CreateCylinder(
-        'barn.roof',
-        { diameter: 7.2, height: 1.6, tessellation: 6 },
-        this.scene,
-      );
-      roof.position.y = 5.75;
-      roof.material = roofMat;
-      roof.parent = parent;
-      roof.metadata = { bob: true, baseY: 5.75, speed: 1.1 };
-    } else {
-      const body = MeshBuilder.CreateBox(
-        'barn.body',
-        { width: 7.6, height: 3.6, depth: 5.8 },
-        this.scene,
-      );
-      body.position.y = 1.8;
-      body.material = wallMat;
-      body.parent = parent;
-      this.registerShadowCaster(body);
-
-      const roof = MeshBuilder.CreateCylinder(
-        'barn.roof',
-        {
-          diameter: 8.8,
-          height: 2.6,
-          tessellation: realityId === 'auralithe' ? 8 : 4,
-        },
-        this.scene,
-      );
-      roof.position.y = 4.9;
-      roof.rotation.y = Math.PI / 4;
-      roof.scaling.set(1.05, 1, 0.85);
-      roof.material = roofMat;
-      roof.parent = parent;
-      this.registerShadowCaster(roof);
-    }
-  }
-
-  private buildMarketVariant(
-    parent: TransformNode,
-    realityId: RealityId,
-  ): void {
-    const def = this.registry.get(realityId);
-    const woodMat = this.createVisualMat(
-      `mkt.wood.${realityId}`,
-      def.palette.wood,
-    );
-    const awningMat = this.createVisualMat(
-      `mkt.awning.${realityId}`,
-      realityId === 'normal' ? '#c85a44' : def.palette.accent,
-      def.palette.accent,
-      realityId === 'normal' ? 0 : 0.16,
-    );
-
-    const counter = MeshBuilder.CreateBox(
-      'mkt.counter',
-      { width: 5.2, height: 1.1, depth: 2.0 },
-      this.scene,
-    );
-    counter.position.y = 0.55;
-    counter.material = woodMat;
-    counter.parent = parent;
-    this.registerShadowCaster(counter);
-
-    for (const x of [-2.35, 2.35]) {
-      const support = MeshBuilder.CreateCylinder(
-        'post',
-        { height: 3, diameter: 0.2 },
-        this.scene,
-      );
-      support.parent = parent;
-      support.position.set(x, 1.5, 0);
-      support.material = woodMat;
-    }
-    const canopy =
-      realityId === 'prism'
-        ? MeshBuilder.CreateCylinder(
-            'mkt.canopy',
-            {
-              diameterTop: 0.4,
-              diameterBottom: 6.4,
-              height: 1.8,
-              tessellation: 6,
-            },
-            this.scene,
-          )
-        : MeshBuilder.CreateBox(
-            'mkt.canopy',
-            { width: 6.0, height: 0.45, depth: 3.6 },
-            this.scene,
-          );
-    canopy.position.y = realityId === 'prism' ? 3.5 : 2.95;
-    if (realityId === 'normal') {
-      canopy.rotation.x = 0.16;
-    }
-    canopy.material = awningMat;
-    canopy.parent = parent;
-    this.registerShadowCaster(canopy);
-  }
-
   private landscape?: Mesh;
 
   public applyReality(realityId: RealityId): void {
+    if (this.currentRealityId === realityId) return;
     this.currentRealityId = realityId;
     const def = this.registry.get(realityId);
 
@@ -440,7 +300,7 @@ export class RealityRenderer {
     if (woodMat) woodMat.diffuseColor = hex(def.palette.wood);
 
     // Swap visual children inside each fixed entity root
-    this.clearDynamicVisualMaterials();
+
     this.landscape?.dispose();
     this.landscape = valley(realityId).bake(this.scene, 'valley');
     this.registerShadowCaster(this.landscape);
@@ -464,44 +324,21 @@ export class RealityRenderer {
           this.registerShadowCaster(house);
           break;
         case 'building.barn':
-          this.buildBarnVariant(childRoot, realityId);
-          break;
         case 'building.market':
-          this.buildMarketVariant(childRoot, realityId);
+          const model =
+            node.anchor.logicalId === 'building.barn' ? barn : market;
+          const building = model(realityId).bake(
+            this.scene,
+            node.anchor.logicalId + '.' + realityId,
+          );
+          building.parent = childRoot;
+          this.registerShadowCaster(building);
           break;
         case 'tree.oak':
-          // Trees are batched with the valley.;
+          // Trees are batched with the valley.
           break;
         default:
           break;
-      }
-    }
-  }
-
-  public updateAnimations(dtSec: number, reducedMotion: boolean): void {
-    if (reducedMotion || this.currentRealityId === 'normal') {
-      return;
-    }
-    this.animationTimeSec += dtSec;
-
-    for (const node of this.entities.values()) {
-      if (!node.visualChild) continue;
-      for (const child of node.visualChild.getChildMeshes()) {
-        const meta = child.metadata as {
-          bob?: boolean;
-          spin?: boolean;
-          baseY?: number;
-          speed?: number;
-        } | null;
-        if (!meta) continue;
-        if (meta.bob && typeof meta.baseY === 'number') {
-          child.position.y =
-            meta.baseY +
-            Math.sin(this.animationTimeSec * (meta.speed ?? 1.2)) * 0.16;
-        }
-        if (meta.spin) {
-          child.rotation.y += dtSec * (meta.speed ?? 0.5);
-        }
       }
     }
   }
@@ -534,7 +371,7 @@ export class RealityRenderer {
     }
     this.landscape?.dispose();
     this.entities.clear();
-    this.clearDynamicVisualMaterials();
+
     for (const mat of this.staticMats.values()) {
       mat.dispose();
     }

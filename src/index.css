@@ -154,3 +154,132 @@
     right: 12px;
   }
 }
+.farm .purse,
+.travel,
+.farm .act,
+.shop {
+  background: #142b2bf2;
+  box-shadow: 0 5px 18px #101d2333;
+  border: 1px solid #ffffff38;
+  border-radius: 22px;
+  position: absolute;
+}
+.purse {
+  top: 27px;
+  right: 134px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffdb89;
+  padding: 8px 15px;
+  font-weight: 700;
+}
+.travel {
+  top: 42%;
+  left: 22px;
+  padding: 5px;
+}
+.travel button {
+  justify-content: flex-start;
+  padding: 10px 13px;
+  font-size: 13px;
+}
+.travel svg {
+  color: var(--tint);
+  width: 18px;
+}
+.farm .act {
+  bottom: 128px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  gap: 10px;
+}
+.farm .act:hover {
+  background: #254447;
+}
+.farm .act kbd {
+  color: var(--tint);
+  opacity: 1;
+}
+.veil {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  background: #08192277;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.shop {
+  width: min(480px, 96vw);
+  padding: 24px;
+  max-height: 94vh;
+  overflow: auto;
+}
+.shop h2 {
+  font: bold 27px Georgia;
+  padding-right: 45px;
+}
+.shop .close {
+  position: absolute;
+  right: 6px;
+  top: 12px;
+}
+.shop .sub,
+.stock small {
+  display: block;
+  font-size: 13px;
+  color: #c2d6cc;
+  margin-top: 6px;
+}
+.shop .sub {
+  margin-bottom: 13px;
+}
+.stock {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-top: 1px solid #ffffff28;
+  padding: 15px 0;
+}
+.stock div {
+  flex: 1;
+}
+.stock button {
+  background: #ffffff16;
+  font-size: 13px;
+  padding: 10px;
+  color: var(--tint);
+}
+.stock button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (max-width: 650px) {
+  .farm .purse {
+    right: 14px;
+    top: 78px;
+  }
+  .travel {
+    left: 6px;
+    top: 24%;
+  }
+  .travel button {
+    font-size: 0;
+    gap: 0;
+  }
+  .farm .act {
+    bottom: 86px;
+  }
+  .shop {
+    padding: 14px;
+  }
+  .stock button {
+    padding: 7px;
+  }
+}
+.farm.actions {
+  z-index: 3;
+  background: none;
+}
