@@ -32,7 +32,7 @@ export function createInitialGameState(): GameState {
     schemaVersion: SCHEMA_VERSION,
     seed: mapCatalog.seed,
     player: {
-      position: { x: 0, y: 0, z: 4 },
+      position: { x: -9, y: 0, z: 4 },
       coins: itemsCatalog.starterEconomy.coins,
       inventory: { ...itemsCatalog.starterEconomy.starterInventory },
       selectedTool: 'tool.watering_can',

@@ -26,7 +26,7 @@
       "lodPaths": [],
       "tags": ["hero", "signature", "p1"],
       "status": "proposed",
-      "notes": "P0 : volume géométrique de vérification dans la scène moteur. Import GLB prévu en P1."
+      "notes": "P1 utilise un modèle procédural dans src/render/cottage.ts. Ce GLB reste une option."
     },
     {
       "assetId": "building.home.auralithe",

@@ -1,3 +1,5 @@
+import { cottage } from './cottage';
+import { valley } from './valley';
 import {
   Color3,
   Matrix,
@@ -33,12 +35,7 @@ function hex(value: string): Color3 {
   return Color3.FromHexString(value);
 }
 
-/**
- * RealityRenderer (Phase P0).
- * Maintient une table `entityId -> root fixe (transform + collider) -> enfant visuel remplaçable`.
- * En P0, les enfants visuels sont des volumes géométriques stylisés de diagnostic
- * démontrant une vraie métamorphose de silhouette et de palette sans recréer la scène.
- */
+/** Fixed anchors with interchangeable models and a batched landscape. */
 export class RealityRenderer {
   private readonly scene: Scene;
   private readonly registry: RealityRegistry;
@@ -67,11 +64,16 @@ export class RealityRenderer {
     this.registry = registry;
     this.shadowGenerator = shadowGenerator;
     this.buildStaticWorld();
+    this.setChunkGridVisible(false);
     this.buildFixedAnchors();
     this.applyReality('normal');
   }
 
-  private getOrCreateStaticMat(name: string, colorHex: string, specular = 0.05): StandardMaterial {
+  private getOrCreateStaticMat(
+    name: string,
+    colorHex: string,
+    specular = 0.05,
+  ): StandardMaterial {
     let mat = this.staticMats.get(name);
     if (!mat) {
       mat = new StandardMaterial(`mat.${name}`, this.scene);
@@ -102,11 +104,19 @@ export class RealityRenderer {
     // 1. Ground 64 x 64 m
     this.groundMesh = MeshBuilder.CreateGround(
       'world.ground',
-      { width: MAP_CATALOG.worldSizeMeters, height: MAP_CATALOG.worldSizeMeters, subdivisions: 1 },
+      {
+        width: MAP_CATALOG.worldSizeMeters,
+        height: MAP_CATALOG.worldSizeMeters,
+        subdivisions: 1,
+      },
       this.scene,
     );
     this.groundMesh.receiveShadows = true;
-    this.groundMesh.material = this.getOrCreateStaticMat('ground', '#6e8e62', 0.02);
+    this.groundMesh.material = this.getOrCreateStaticMat(
+      'ground',
+      '#6e8e62',
+      0.02,
+    );
 
     // 2. Subtle outer skirt so horizon feels grounded without heavy geometry
     const skirt = MeshBuilder.CreateGround(
@@ -136,9 +146,9 @@ export class RealityRenderer {
     }
 
     // 4. 24 initial plot footprints + 24 subtle expandable slots (48 total)
-    const { origin, columns, initialRows, expandableRows, spacingX, spacingZ } =
+    const { origin, columns, initialRows, spacingX, spacingZ } =
       MAP_CATALOG.plotGrid;
-    const totalRows = initialRows + expandableRows;
+    const totalRows = initialRows;
     const soilMat = this.getOrCreateStaticMat('soil', '#6f513b', 0.02);
     const lockedMat = this.getOrCreateStaticMat('soil.locked', '#5d6b57', 0.01);
 
@@ -173,7 +183,11 @@ export class RealityRenderer {
       { width: 3.4, height: 1.15, depth: 0.24 },
       this.scene,
     );
-    this.fenceMesh.material = this.getOrCreateStaticMat('wood', '#7e5a3b', 0.04);
+    this.fenceMesh.material = this.getOrCreateStaticMat(
+      'wood',
+      '#7e5a3b',
+      0.04,
+    );
     const matrices = new Float32Array(fenceRecipes.length * 16);
     fenceRecipes.forEach((recipe, idx) => {
       const q = Quaternion.RotationAxis(Vector3.Up(), recipe.rotationY);
@@ -221,7 +235,11 @@ export class RealityRenderer {
 
     for (const anchor of anchors) {
       const root = new TransformNode(`anchor.${anchor.id}`, this.scene);
-      root.position.set(anchor.position.x, anchor.position.y, anchor.position.z);
+      root.position.set(
+        anchor.position.x,
+        anchor.position.y,
+        anchor.position.z,
+      );
       root.rotation.y = anchor.rotationY;
 
       const colliderBox = MeshBuilder.CreateBox(
@@ -253,7 +271,7 @@ export class RealityRenderer {
 
   private disposeVisualChild(node: EntityRenderNode): void {
     if (node.visualChild) {
-      node.visualChild.dispose(false, true);
+      node.visualChild.dispose(false, false);
       node.visualChild = null;
     }
   }
@@ -271,177 +289,53 @@ export class RealityRenderer {
     }
   }
 
-  private buildHouseVariant(parent: TransformNode, realityId: RealityId): void {
-    const def = this.registry.get(realityId);
-    const wallMat = this.createVisualMat(`home.wall.${realityId}`, def.palette.wall);
-    const roofMat = this.createVisualMat(
-      `home.roof.${realityId}`,
-      def.palette.roof,
-      def.palette.roof,
-      realityId === 'prism' ? 0.14 : 0,
-    );
-    const accentMat = this.createVisualMat(
-      `home.accent.${realityId}`,
-      def.palette.accent,
-      def.palette.accent,
-      realityId === 'normal' ? 0.05 : 0.35,
-    );
-
-    if (realityId === 'normal') {
-      // Cozy farmhouse volume
-      const body = MeshBuilder.CreateBox('home.body', { width: 6.4, height: 3.1, depth: 5.2 }, this.scene);
-      body.position.y = 1.55;
-      body.material = wallMat;
-      body.parent = parent;
-      this.registerShadowCaster(body);
-
-      const roof = MeshBuilder.CreateCylinder(
-        'home.roof',
-        { diameter: 7.8, height: 2.5, tessellation: 4 },
-        this.scene,
-      );
-      roof.position.y = 4.3;
-      roof.rotation.y = Math.PI / 4;
-      roof.scaling.set(1.08, 1, 0.9);
-      roof.material = roofMat;
-      roof.parent = parent;
-      this.registerShadowCaster(roof);
-
-      const door = MeshBuilder.CreateBox('home.door', { width: 1.2, height: 2.0, depth: 0.16 }, this.scene);
-      door.position.set(0, 1.0, -2.62);
-      door.material = this.createVisualMat('home.door', def.palette.wood);
-      door.parent = parent;
-
-      const chimney = MeshBuilder.CreateBox('home.chimney', { width: 0.8, height: 2.2, depth: 0.8 }, this.scene);
-      chimney.position.set(1.9, 4.3, 0.9);
-      chimney.material = this.createVisualMat('home.chimney', '#8d6e63');
-      chimney.parent = parent;
-    } else if (realityId === 'auralithe') {
-      // Pocket castle silhouette around the exact same 7.5 x 6.5m footprint
-      const keep = MeshBuilder.CreateBox('castle.keep', { width: 5.4, height: 3.8, depth: 4.6 }, this.scene);
-      keep.position.y = 1.9;
-      keep.material = wallMat;
-      keep.parent = parent;
-      this.registerShadowCaster(keep);
-
-      const spire = MeshBuilder.CreateCylinder(
-        'castle.spire',
-        { diameterTop: 0, diameterBottom: 3.6, height: 3.6, tessellation: 8 },
-        this.scene,
-      );
-      spire.position.y = 5.5;
-      spire.material = roofMat;
-      spire.parent = parent;
-      this.registerShadowCaster(spire);
-
-      const turretOffsets = [
-        [-2.5, -2.0],
-        [2.5, -2.0],
-        [-2.5, 2.0],
-        [2.5, 2.0],
-      ];
-      turretOffsets.forEach(([x, z], idx) => {
-        const tower = MeshBuilder.CreateCylinder(
-          `castle.turret.${idx}`,
-          { diameter: 1.65, height: 4.8, tessellation: 10 },
-          this.scene,
-        );
-        tower.position.set(x, 2.4, z);
-        tower.material = wallMat;
-        tower.parent = parent;
-        this.registerShadowCaster(tower);
-
-        const cap = MeshBuilder.CreateCylinder(
-          `castle.cap.${idx}`,
-          { diameterTop: 0, diameterBottom: 2.1, height: 2.1, tessellation: 10 },
-          this.scene,
-        );
-        cap.position.set(x, 5.85, z);
-        cap.material = roofMat;
-        cap.parent = parent;
-        this.registerShadowCaster(cap);
-      });
-
-      const crystal = MeshBuilder.CreatePolyhedron(
-        'castle.crystal',
-        { type: 1, size: 0.55 },
-        this.scene,
-      );
-      crystal.position.set(0, 7.6, 0);
-      crystal.material = accentMat;
-      crystal.parent = parent;
-      crystal.metadata = { bob: true, baseY: 7.6, speed: 1.8 };
-    } else {
-      // Prism undulating palace silhouette
-      const base = MeshBuilder.CreateCylinder(
-        'prism.base',
-        { diameterTop: 6.4, diameterBottom: 5.6, height: 2.6, tessellation: 12 },
-        this.scene,
-      );
-      base.position.y = 1.3;
-      base.material = wallMat;
-      base.parent = parent;
-      this.registerShadowCaster(base);
-
-      const mid = MeshBuilder.CreateTorus(
-        'prism.ring',
-        { diameter: 5.6, thickness: 0.75, tessellation: 20 },
-        this.scene,
-      );
-      mid.position.y = 3.1;
-      mid.rotation.x = Math.PI / 2;
-      mid.material = this.createVisualMat('prism.cyan', def.palette.foliage, def.palette.foliage, 0.25);
-      mid.parent = parent;
-      mid.metadata = { spin: true, speed: 0.45 };
-
-      const dome = MeshBuilder.CreateSphere(
-        'prism.dome',
-        { diameter: 4.8, segments: 12 },
-        this.scene,
-      );
-      dome.position.y = 4.2;
-      dome.scaling.set(1.1, 0.72, 1.0);
-      dome.material = roofMat;
-      dome.parent = parent;
-      this.registerShadowCaster(dome);
-
-      const orb = MeshBuilder.CreatePolyhedron(
-        'prism.orb',
-        { type: 2, size: 0.75 },
-        this.scene,
-      );
-      orb.position.set(0, 6.7, 0);
-      orb.material = accentMat;
-      orb.parent = parent;
-      orb.metadata = { bob: true, spin: true, baseY: 6.7, speed: 1.4 };
-    }
-  }
-
   private buildBarnVariant(parent: TransformNode, realityId: RealityId): void {
     const def = this.registry.get(realityId);
-    const wallMat = this.createVisualMat(`barn.wall.${realityId}`, def.palette.wall);
-    const roofMat = this.createVisualMat(`barn.roof.${realityId}`, def.palette.roof);
+    const wallMat = this.createVisualMat(
+      `barn.wall.${realityId}`,
+      def.palette.wall,
+    );
+    const roofMat = this.createVisualMat(
+      `barn.roof.${realityId}`,
+      def.palette.roof,
+    );
 
     if (realityId === 'prism') {
-      const plinth = MeshBuilder.CreateBox('barn.plinth', { width: 7.4, height: 1.1, depth: 5.6 }, this.scene);
+      const plinth = MeshBuilder.CreateBox(
+        'barn.plinth',
+        { width: 7.4, height: 1.1, depth: 5.6 },
+        this.scene,
+      );
       plinth.position.y = 0.55;
       plinth.material = this.createVisualMat('barn.plinth', def.palette.wood);
       plinth.parent = parent;
 
-      const floating = MeshBuilder.CreateBox('barn.floating', { width: 6.8, height: 3.1, depth: 5.0 }, this.scene);
+      const floating = MeshBuilder.CreateBox(
+        'barn.floating',
+        { width: 6.8, height: 3.1, depth: 5.0 },
+        this.scene,
+      );
       floating.position.y = 3.5;
       floating.material = wallMat;
       floating.parent = parent;
       floating.metadata = { bob: true, baseY: 3.5, speed: 1.1 };
       this.registerShadowCaster(floating);
 
-      const roof = MeshBuilder.CreateCylinder('barn.roof', { diameter: 7.2, height: 1.6, tessellation: 6 }, this.scene);
+      const roof = MeshBuilder.CreateCylinder(
+        'barn.roof',
+        { diameter: 7.2, height: 1.6, tessellation: 6 },
+        this.scene,
+      );
       roof.position.y = 5.75;
       roof.material = roofMat;
       roof.parent = parent;
       roof.metadata = { bob: true, baseY: 5.75, speed: 1.1 };
     } else {
-      const body = MeshBuilder.CreateBox('barn.body', { width: 7.6, height: 3.6, depth: 5.8 }, this.scene);
+      const body = MeshBuilder.CreateBox(
+        'barn.body',
+        { width: 7.6, height: 3.6, depth: 5.8 },
+        this.scene,
+      );
       body.position.y = 1.8;
       body.material = wallMat;
       body.parent = parent;
@@ -449,7 +343,11 @@ export class RealityRenderer {
 
       const roof = MeshBuilder.CreateCylinder(
         'barn.roof',
-        { diameter: 8.8, height: 2.6, tessellation: realityId === 'auralithe' ? 8 : 4 },
+        {
+          diameter: 8.8,
+          height: 2.6,
+          tessellation: realityId === 'auralithe' ? 8 : 4,
+        },
         this.scene,
       );
       roof.position.y = 4.9;
@@ -461,9 +359,15 @@ export class RealityRenderer {
     }
   }
 
-  private buildMarketVariant(parent: TransformNode, realityId: RealityId): void {
+  private buildMarketVariant(
+    parent: TransformNode,
+    realityId: RealityId,
+  ): void {
     const def = this.registry.get(realityId);
-    const woodMat = this.createVisualMat(`mkt.wood.${realityId}`, def.palette.wood);
+    const woodMat = this.createVisualMat(
+      `mkt.wood.${realityId}`,
+      def.palette.wood,
+    );
     const awningMat = this.createVisualMat(
       `mkt.awning.${realityId}`,
       realityId === 'normal' ? '#c85a44' : def.palette.accent,
@@ -471,16 +375,43 @@ export class RealityRenderer {
       realityId === 'normal' ? 0 : 0.16,
     );
 
-    const counter = MeshBuilder.CreateBox('mkt.counter', { width: 5.2, height: 1.1, depth: 2.0 }, this.scene);
+    const counter = MeshBuilder.CreateBox(
+      'mkt.counter',
+      { width: 5.2, height: 1.1, depth: 2.0 },
+      this.scene,
+    );
     counter.position.y = 0.55;
     counter.material = woodMat;
     counter.parent = parent;
     this.registerShadowCaster(counter);
 
+    for (const x of [-2.35, 2.35]) {
+      const support = MeshBuilder.CreateCylinder(
+        'post',
+        { height: 3, diameter: 0.2 },
+        this.scene,
+      );
+      support.parent = parent;
+      support.position.set(x, 1.5, 0);
+      support.material = woodMat;
+    }
     const canopy =
       realityId === 'prism'
-        ? MeshBuilder.CreateCylinder('mkt.canopy', { diameterTop: 0.4, diameterBottom: 6.4, height: 1.8, tessellation: 6 }, this.scene)
-        : MeshBuilder.CreateBox('mkt.canopy', { width: 6.0, height: 0.45, depth: 3.6 }, this.scene);
+        ? MeshBuilder.CreateCylinder(
+            'mkt.canopy',
+            {
+              diameterTop: 0.4,
+              diameterBottom: 6.4,
+              height: 1.8,
+              tessellation: 6,
+            },
+            this.scene,
+          )
+        : MeshBuilder.CreateBox(
+            'mkt.canopy',
+            { width: 6.0, height: 0.45, depth: 3.6 },
+            this.scene,
+          );
     canopy.position.y = realityId === 'prism' ? 3.5 : 2.95;
     if (realityId === 'normal') {
       canopy.rotation.x = 0.16;
@@ -490,65 +421,7 @@ export class RealityRenderer {
     this.registerShadowCaster(canopy);
   }
 
-  private buildTreeVariant(parent: TransformNode, realityId: RealityId, scale: number): void {
-    const def = this.registry.get(realityId);
-    const trunkMat = this.createVisualMat(`tree.trunk.${realityId}`, def.palette.wood);
-    const foliageMat = this.createVisualMat(
-      `tree.foliage.${realityId}`,
-      def.palette.foliage,
-      def.palette.foliage,
-      realityId === 'normal' ? 0 : 0.18,
-    );
-
-    const trunk = MeshBuilder.CreateCylinder(
-      'tree.trunk',
-      { diameterTop: 0.55 * scale, diameterBottom: 0.85 * scale, height: 2.6 * scale, tessellation: 7 },
-      this.scene,
-    );
-    trunk.position.y = 1.3 * scale;
-    trunk.material = trunkMat;
-    trunk.parent = parent;
-    this.registerShadowCaster(trunk);
-
-    if (realityId === 'normal') {
-      const crown = MeshBuilder.CreateIcoSphere(
-        'tree.crown',
-        { radius: 1.85 * scale, subdivisions: 1 },
-        this.scene,
-      );
-      crown.position.y = 3.7 * scale;
-      crown.material = foliageMat;
-      crown.parent = parent;
-      this.registerShadowCaster(crown);
-    } else if (realityId === 'auralithe') {
-      const crown = MeshBuilder.CreateCylinder(
-        'tree.crown',
-        { diameterTop: 0.3 * scale, diameterBottom: 3.4 * scale, height: 3.6 * scale, tessellation: 7 },
-        this.scene,
-      );
-      crown.position.y = 4.0 * scale;
-      crown.material = foliageMat;
-      crown.parent = parent;
-      this.registerShadowCaster(crown);
-
-      const lantern = MeshBuilder.CreateSphere('tree.lantern', { diameter: 0.55 * scale, segments: 8 }, this.scene);
-      lantern.position.set(1.1 * scale, 2.7 * scale, 0.8 * scale);
-      lantern.material = this.createVisualMat('tree.lantern', def.palette.accent, def.palette.accent, 0.65);
-      lantern.parent = parent;
-      lantern.metadata = { bob: true, baseY: 2.7 * scale, speed: 1.5 };
-    } else {
-      const oct = MeshBuilder.CreatePolyhedron(
-        'tree.fractal',
-        { type: 1, size: 1.7 * scale },
-        this.scene,
-      );
-      oct.position.y = 4.1 * scale;
-      oct.material = foliageMat;
-      oct.parent = parent;
-      oct.metadata = { spin: true, speed: 0.5 };
-      this.registerShadowCaster(oct);
-    }
-  }
+  private landscape?: Mesh;
 
   public applyReality(realityId: RealityId): void {
     this.currentRealityId = realityId;
@@ -568,16 +441,27 @@ export class RealityRenderer {
 
     // Swap visual children inside each fixed entity root
     this.clearDynamicVisualMaterials();
+    this.landscape?.dispose();
+    this.landscape = valley(realityId).bake(this.scene, 'valley');
+    this.registerShadowCaster(this.landscape);
 
     for (const node of this.entities.values()) {
       this.disposeVisualChild(node);
-      const childRoot = new TransformNode(`visual.${node.anchor.id}.${realityId}`, this.scene);
+      const childRoot = new TransformNode(
+        `visual.${node.anchor.id}.${realityId}`,
+        this.scene,
+      );
       childRoot.parent = node.root;
       node.visualChild = childRoot;
 
       switch (node.anchor.logicalId) {
         case 'building.home':
-          this.buildHouseVariant(childRoot, realityId);
+          const house = cottage(realityId).bake(
+            this.scene,
+            'building.home.' + realityId,
+          );
+          house.parent = childRoot;
+          this.registerShadowCaster(house);
           break;
         case 'building.barn':
           this.buildBarnVariant(childRoot, realityId);
@@ -586,7 +470,7 @@ export class RealityRenderer {
           this.buildMarketVariant(childRoot, realityId);
           break;
         case 'tree.oak':
-          this.buildTreeVariant(childRoot, realityId, node.anchor.scale);
+          // Trees are batched with the valley.;
           break;
         default:
           break;
@@ -603,10 +487,17 @@ export class RealityRenderer {
     for (const node of this.entities.values()) {
       if (!node.visualChild) continue;
       for (const child of node.visualChild.getChildMeshes()) {
-        const meta = child.metadata as { bob?: boolean; spin?: boolean; baseY?: number; speed?: number } | null;
+        const meta = child.metadata as {
+          bob?: boolean;
+          spin?: boolean;
+          baseY?: number;
+          speed?: number;
+        } | null;
         if (!meta) continue;
         if (meta.bob && typeof meta.baseY === 'number') {
-          child.position.y = meta.baseY + Math.sin(this.animationTimeSec * (meta.speed ?? 1.2)) * 0.16;
+          child.position.y =
+            meta.baseY +
+            Math.sin(this.animationTimeSec * (meta.speed ?? 1.2)) * 0.16;
         }
         if (meta.spin) {
           child.rotation.y += dtSec * (meta.speed ?? 0.5);
@@ -641,6 +532,7 @@ export class RealityRenderer {
       node.colliderBox.dispose();
       node.root.dispose();
     }
+    this.landscape?.dispose();
     this.entities.clear();
     this.clearDynamicVisualMaterials();
     for (const mat of this.staticMats.values()) {

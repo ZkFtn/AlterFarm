@@ -1,10 +1,16 @@
+import {
+  Sprout,
+  Sparkles,
+  Orbit,
+  RotateCcw,
+  SlidersHorizontal,
+} from 'lucide-react';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import manifestData from '../public/assets/manifest.json';
 import {
   createInitialGameState,
   EventBus,
@@ -30,7 +36,10 @@ export default function App() {
 
   const eventBus = useMemo(() => new EventBus(), []);
   const registry = useMemo(() => new RealityRegistry(), []);
-  const realityManager = useMemo(() => new RealityManager(registry, eventBus), [registry, eventBus]);
+  const realityManager = useMemo(
+    () => new RealityManager(registry, eventBus),
+    [registry, eventBus],
+  );
   const gameStateRef = useRef(createInitialGameState());
   const baselineSnapshot = useMemo(() => {
     const s = gameStateRef.current;
@@ -39,13 +48,20 @@ export default function App() {
 
   const [locale, setLocale] = useState<Locale>('fr');
   const [activeReality, setActiveReality] = useState<RealityId>('normal');
-  const [realitySnapshot, setRealitySnapshot] = useState<RealityManagerSnapshot>(() =>
-    realityManager.getSnapshot(gameStateRef.current),
-  );
+  const [realitySnapshot, setRealitySnapshot] =
+    useState<RealityManagerSnapshot>(() =>
+      realityManager.getSnapshot(gameStateRef.current),
+    );
   const [engineInfo, setEngineInfo] = useState<EngineInfoSnapshot | null>(null);
   const [metrics, setMetrics] = useState<RenderMetricsSnapshot | null>(null);
-  const [graphicsProfile, setGraphicsProfile] = useState<GraphicsProfileId>('medium');
-  const [chunkGridVisible, setChunkGridVisible] = useState(true);
+  const [graphicsProfile, setGraphicsProfile] = useState<GraphicsProfileId>(
+    () =>
+      new URLSearchParams(location.search).get('quality') === 'low'
+        ? 'low'
+        : 'medium',
+  );
+  const [debug, setDebug] = useState(false);
+  const [chunkGridVisible, setChunkGridVisible] = useState(false);
   const [boundsVisible, setBoundsVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -55,7 +71,13 @@ export default function App() {
   const [contextLost, setContextLost] = useState(false);
 
   const registryReport = useMemo(() => registry.validateCoverage(), [registry]);
-  const manifestAssets = manifestData.assets as ManifestEntry[];
+  const [manifestAssets, setAssets] = useState<ManifestEntry[]>([]);
+  useEffect(() => {
+    void fetch('/assets/manifest.json')
+      .then((r) => r.json())
+      .then((data) => setAssets(data.assets))
+      .catch(console.error);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,17 +85,24 @@ export default function App() {
 
     let instance: AlterfarmVerificationScene | null = null;
     try {
-      instance = new AlterfarmVerificationScene(canvas, registry, {
-        onEngineReady: (info) => setEngineInfo(info),
-        onMetricsUpdate: (next) => setMetrics(next),
-        onContextLost: () => setContextLost(true),
-        onContextRestored: () => setContextLost(false),
-      });
+      instance = new AlterfarmVerificationScene(
+        canvas,
+        registry,
+        gameStateRef.current.player.position,
+        {
+          onEngineReady: (info) => setEngineInfo(info),
+          onMetricsUpdate: (next) => setMetrics(next),
+          onContextLost: () => setContextLost(true),
+          onContextRestored: () => setContextLost(false),
+        },
+      );
+      instance.applyGraphicsProfile(graphicsProfile);
       instance.setReducedMotion(reducedMotion);
       sceneRef.current = instance;
       setWebglError(null);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'WebGL initialization failed';
+      const msg =
+        err instanceof Error ? err.message : 'WebGL initialization failed';
       setWebglError(msg);
     }
 
@@ -106,11 +135,14 @@ export default function App() {
     [realityManager],
   );
 
-  const handleGraphicsProfileChange = useCallback((profile: GraphicsProfileId) => {
-    setGraphicsProfile(profile);
-    gameStateRef.current.settings.graphicsProfile = profile;
-    sceneRef.current?.applyGraphicsProfile(profile);
-  }, []);
+  const handleGraphicsProfileChange = useCallback(
+    (profile: GraphicsProfileId) => {
+      setGraphicsProfile(profile);
+      gameStateRef.current.settings.graphicsProfile = profile;
+      sceneRef.current?.applyGraphicsProfile(profile);
+    },
+    [],
+  );
 
   const handleChunkGridToggle = useCallback((visible: boolean) => {
     setChunkGridVisible(visible);
@@ -128,9 +160,13 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+      if (
+        event.target instanceof HTMLInputElement ||
+        event.target instanceof HTMLTextAreaElement
+      ) {
         return;
       }
+      if (event.key === 'Escape') setDebug(false);
       if (event.key === 'r' || event.key === 'R') {
         handleResetCamera();
       } else if (event.key === '1') {
@@ -148,14 +184,19 @@ export default function App() {
   const currentCoins = gameStateRef.current.player.coins;
   const currentPlotCount = gameStateRef.current.plots.length;
   const invariantsIntact =
-    currentCoins === baselineSnapshot.coins && currentPlotCount === baselineSnapshot.plotCount;
+    currentCoins === baselineSnapshot.coins &&
+    currentPlotCount === baselineSnapshot.plotCount;
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-[#111518]">
       <canvas
         ref={canvasRef}
+        data-frame-ms={metrics?.frameTimeMs}
+        data-profile={metrics?.profile}
+        data-triangles={metrics?.activeTriangles}
+        data-position={JSON.stringify(gameStateRef.current.player.position)}
         className="block h-full w-full outline-none touch-none"
-        aria-label="ALTERFARM 3D Verification Viewport"
+        aria-label="AlterFarm • Val des lucioles"
       />
 
       {(webglError || contextLost) && (
@@ -180,33 +221,106 @@ export default function App() {
         </div>
       )}
 
-      <VerificationOverlay
-        locale={locale}
-        onLocaleChange={(next) => {
-          setLocale(next);
-          gameStateRef.current.settings.locale = next;
-        }}
-        activeReality={activeReality}
-        onRealitySelect={(id) => void handleRealitySelect(id)}
-        realitySnapshot={realitySnapshot}
-        engineInfo={engineInfo}
-        metrics={metrics}
-        graphicsProfile={graphicsProfile}
-        onGraphicsProfileChange={handleGraphicsProfileChange}
-        chunkGridVisible={chunkGridVisible}
-        onChunkGridToggle={handleChunkGridToggle}
-        boundsVisible={boundsVisible}
-        onBoundsToggle={handleBoundsToggle}
-        reducedMotion={reducedMotion}
-        onReducedMotionToggle={setReducedMotion}
-        onResetCamera={handleResetCamera}
-        manifestAssets={manifestAssets}
-        registryValid={registryReport.valid}
-        switchCount={realitySnapshot.switchCount}
-        invariantsIntact={invariantsIntact}
-        playerCoins={currentCoins}
-        plotCount={currentPlotCount}
-      />
+      {!debug && (
+        <div className="farm" data-world={activeReality}>
+          <header>
+            <Sprout size={30} />
+            <div>
+              <strong>AlterFarm</strong>
+              <small>
+                {locale === 'fr' ? 'Val des lucioles' : 'Firefly Valley'}
+              </small>
+            </div>
+          </header>
+          <aside>
+            <button
+              title={locale === 'fr' ? 'Recentrer (R)' : 'Recenter (R)'}
+              onClick={handleResetCamera}
+            >
+              <RotateCcw />
+            </button>
+            <button
+              title={locale === 'fr' ? 'Diagnostic' : 'Diagnostics'}
+              onClick={() => setDebug(true)}
+            >
+              <SlidersHorizontal />
+            </button>
+          </aside>
+          <footer>
+            <nav>
+              {(['normal', 'auralithe', 'prism'] as const).map((id, i) => {
+                const Icon = [Sprout, Sparkles, Orbit][i];
+                return (
+                  <button
+                    key={id}
+                    aria-pressed={activeReality === id}
+                    onClick={() => void handleRealitySelect(id)}
+                  >
+                    <Icon size={20} />
+                    {id === 'normal'
+                      ? locale === 'fr'
+                        ? 'Ferme'
+                        : 'Farm'
+                      : id === 'auralithe'
+                        ? 'Auralithe'
+                        : 'Prisme'}
+                    <kbd>{i + 1}</kbd>
+                  </button>
+                );
+              })}
+            </nav>
+            <p>
+              {locale === 'fr'
+                ? 'ZQSD / WASD  ·  Marcher     ↔  Glisser pour tourner     Molette  ·  Zoom'
+                : 'WASD  ·  Walk     Drag  ·  Rotate     Wheel  ·  Zoom'}
+            </p>
+          </footer>
+        </div>
+      )}
+      {debug && (
+        <>
+          <button
+            style={{
+              position: 'absolute',
+              zIndex: 99,
+              left: '45%',
+              bottom: 14,
+              background: '#163837',
+              padding: 10,
+            }}
+            onClick={() => setDebug(false)}
+          >
+            Ferme · Esc
+          </button>
+          <VerificationOverlay
+            locale={locale}
+            onLocaleChange={(next) => {
+              setLocale(next);
+              gameStateRef.current.settings.locale = next;
+            }}
+            activeReality={activeReality}
+            onRealitySelect={(id) => void handleRealitySelect(id)}
+            realitySnapshot={realitySnapshot}
+            engineInfo={engineInfo}
+            metrics={metrics}
+            graphicsProfile={graphicsProfile}
+            onGraphicsProfileChange={handleGraphicsProfileChange}
+            chunkGridVisible={chunkGridVisible}
+            onChunkGridToggle={handleChunkGridToggle}
+            boundsVisible={boundsVisible}
+            onBoundsToggle={handleBoundsToggle}
+            reducedMotion={reducedMotion}
+            onReducedMotionToggle={setReducedMotion}
+            onResetCamera={handleResetCamera}
+            manifestAssets={manifestAssets}
+            registryValid={registryReport.valid}
+            switchCount={realitySnapshot.switchCount}
+            invariantsIntact={invariantsIntact}
+            playerCoins={currentCoins}
+            plotCount={currentPlotCount}
+          />
+        </>
+      )}
     </main>
   );
 }

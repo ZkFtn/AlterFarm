@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @layer base {
   html,
@@ -9,11 +9,11 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   }
 
   .font-mono-data {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
 }
@@ -34,4 +34,123 @@
 
 .drawer-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.24);
+}
+.farm {
+  --tint: #edc469;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 77%, #131c27a8);
+  color: ivory;
+}
+.farm[data-world='auralithe'] {
+  --tint: #9cebd9;
+}
+.farm[data-world='prism'] {
+  --tint: #ffa2b6;
+}
+.farm header,
+.farm nav,
+.farm aside {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.farm header,
+.farm aside {
+  position: absolute;
+  top: 24px;
+}
+.farm header {
+  left: 28px;
+  gap: 12px;
+  text-shadow: 0 2px 6px #18211f;
+}
+.farm header svg {
+  color: var(--tint);
+  filter: drop-shadow(0 2px 4px #18211f);
+}
+.farm strong {
+  font:
+    bold 30px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.farm small {
+  display: block;
+  text-transform: uppercase;
+  font: bold 10px system-ui;
+  letter-spacing: 2px;
+}
+.farm aside {
+  right: 24px;
+}
+.farm aside button,
+.farm nav {
+  background: #11292bec;
+  box-shadow: 0 5px 20px #08151944;
+  border: 1px solid #ffffff42;
+  border-radius: 32px;
+  padding: 6px;
+}
+.farm button {
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  font: 600 14px system-ui;
+}
+.farm button:hover {
+  background: #ffffff24;
+}
+.farm aside button {
+  padding: 12px;
+}
+.farm aside svg {
+  width: 19px;
+  height: 19px;
+}
+.farm footer {
+  position: absolute;
+  bottom: 22px;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+}
+.farm p {
+  white-space: pre-wrap;
+  text-shadow: 0 1px 4px black;
+  font: 500 12px system-ui;
+}
+.farm kbd {
+  font: 11px system-ui;
+  border: 1px solid;
+  border-radius: 5px;
+  padding: 1px 5px;
+  opacity: 0.7;
+}
+.farm [aria-pressed='true'] {
+  background: var(--tint);
+  color: #162b2a;
+}
+@media (max-width: 560px) {
+  .farm button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .farm kbd,
+  .farm p {
+    display: none;
+  }
+  .farm header {
+    left: 12px;
+  }
+  .farm aside {
+    right: 12px;
+  }
 }

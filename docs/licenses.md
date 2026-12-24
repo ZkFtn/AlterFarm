@@ -21,3 +21,14 @@ Ce registre liste les dépendances et sources d'assets prévues. Aucun asset tie
 | Meshy (sur validation) | Variantes originales Auralithe et Prisme | À vérifier selon forfait avant export | `proposed` |
 
 > Règle : avant de passer un asset au statut `validated` ou `integrated` dans `public/assets/manifest.json`, stocker la preuve de licence dans `public/assets/licenses/` et renseigner son `sha256` et sa taille locale.
+
+## Modèles procéduraux du Val des lucioles
+
+Toute la géométrie de P1 est construite localement par le code du projet avec les primitives de Babylon.js (Apache 2.0). Aucune texture, police distante ou ressource 3D tierce n’est nécessaire. Les statuts du manifeste GLB suivent les fichiers externes candidats uniquement.
+
+| Élément | Source dans le dépôt | État |
+| --- | --- | --- |
+| building.home.normal, building.home.auralithe, building.home.prism | src/render/cottage.ts | Cottage, château et palais à valider visuellement |
+| tree.oak, relief, clôtures, fleurs et sillons | src/render/valley.ts | Géométrie groupée par réalité |
+| Avatar au chapeau de paille | src/render/farmer.ts | Marche et respiration procédurales |
+| Grange et marché | src/render/realityRenderer.ts | Maquettes provisoires issues de P0 |

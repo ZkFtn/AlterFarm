@@ -1,3 +1,7 @@
+import { Atelier } from './atelier';
+import { createSeededRng } from '../core';
+import { farmer } from './farmer';
+import type { Vec3 } from '../core';
 import {
   ArcRotateCamera,
   Color3,
@@ -6,6 +10,7 @@ import {
   Engine,
   HemisphericLight,
   Scene,
+  StandardMaterial,
   SceneInstrumentation,
   ShadowGenerator,
   Vector3,
@@ -28,9 +33,9 @@ export interface SceneCallbacks {
   onContextRestored?: () => void;
 }
 
-const DEFAULT_CAMERA_ALPHA = -Math.PI * 0.62;
-const DEFAULT_CAMERA_BETA = Math.PI * 0.31;
-const DEFAULT_CAMERA_RADIUS = 44;
+const DEFAULT_CAMERA_ALPHA = -Math.PI * 0.43;
+const DEFAULT_CAMERA_BETA = Math.PI * 0.364;
+const DEFAULT_CAMERA_RADIUS = 22;
 
 export class AlterfarmVerificationScene {
   private readonly canvas: HTMLCanvasElement;
@@ -60,6 +65,7 @@ export class AlterfarmVerificationScene {
   constructor(
     canvas: HTMLCanvasElement,
     registry: RealityRegistry,
+    player: Vec3,
     callbacks: SceneCallbacks = {},
   ) {
     this.canvas = canvas;
@@ -86,28 +92,57 @@ export class AlterfarmVerificationScene {
       this.scene,
     );
     this.camera.attachControl(canvas, true);
-    this.camera.lowerRadiusLimit = 14;
-    this.camera.upperRadiusLimit = 72;
+    this.camera.lowerRadiusLimit = 8;
+    this.camera.upperRadiusLimit = 42;
     this.camera.lowerBetaLimit = 0.35;
-    this.camera.upperBetaLimit = Math.PI * 0.46;
-    this.camera.wheelPrecision = 18;
+    this.camera.upperBetaLimit = Math.PI * 0.4;
+    this.camera.inputs.removeByType('ArcRotateCameraKeyboardMoveInput');
+    this.camera.wheelDeltaPercentage = 0.075;
+    this.camera.minZ = 0.2;
+
     this.camera.panningSensibility = 0;
 
     // Cozy 3-point lighting setup
-    this.hemiLight = new HemisphericLight('light.hemi', new Vector3(0, 1, 0), this.scene);
-    this.keyLight = new DirectionalLight('light.key', new Vector3(-0.6, -1.0, -0.55), this.scene);
-    this.keyLight.position = new Vector3(24, 34, 22);
-    this.rimLight = new DirectionalLight('light.rim', new Vector3(0.65, -0.45, 0.7), this.scene);
+    this.hemiLight = new HemisphericLight(
+      'light.hemi',
+      new Vector3(0, 1, 0),
+      this.scene,
+    );
+    this.keyLight = new DirectionalLight(
+      'light.key',
+      new Vector3(-0.95, -1.0, 0.24),
+      this.scene,
+    );
+    this.keyLight.position = new Vector3(32, 34, -8);
+    this.rimLight = new DirectionalLight(
+      'light.rim',
+      new Vector3(0.65, -0.45, 0.7),
+      this.scene,
+    );
 
     this.shadowGenerator = new ShadowGenerator(1024, this.keyLight);
-    this.shadowGenerator.useBlurExponentialShadowMap = true;
-    this.shadowGenerator.blurKernel = 12;
+    this.keyLight.orthoLeft = -28;
+    this.keyLight.orthoRight = 28;
+    this.keyLight.orthoBottom = -28;
+    this.keyLight.orthoTop = 28;
+    this.keyLight.autoUpdateExtends = false;
+    this.shadowGenerator.usePercentageCloserFiltering = true;
+    this.shadowGenerator.bias = 0.0006;
+    this.shadowGenerator.normalBias = 0.035;
+    this.shadowGenerator.setDarkness(0.16);
+    this.keyLight.shadowMinZ = 1;
+    this.keyLight.shadowMaxZ = 95;
+    this.shadowGenerator.filteringQuality = ShadowGenerator.QUALITY_LOW;
 
     this.instrumentation = new SceneInstrumentation(this.scene);
     this.instrumentation.captureFrameTime = true;
 
     this.assetManager = new AssetManager(this.scene);
-    this.realityRenderer = new RealityRenderer(this.scene, this.registry, this.shadowGenerator);
+    this.realityRenderer = new RealityRenderer(
+      this.scene,
+      this.registry,
+      this.shadowGenerator,
+    );
 
     this.applyAtmosphere('normal');
     this.applyGraphicsProfile('medium');
@@ -121,7 +156,10 @@ export class AlterfarmVerificationScene {
       this.callbacks.onContextRestored?.();
     };
     canvas.addEventListener('webglcontextlost', this.contextLostHandler);
-    canvas.addEventListener('webglcontextrestored', this.contextRestoredHandler);
+    canvas.addEventListener(
+      'webglcontextrestored',
+      this.contextRestoredHandler,
+    );
 
     // ResizeObserver for crisp full-viewport canvas
     this.resizeObserver = new ResizeObserver(() => {
@@ -133,11 +171,44 @@ export class AlterfarmVerificationScene {
 
     this.callbacks.onEngineReady?.(collectEngineInfo(this.engine));
 
+    const animate = farmer(this.scene, this.shadowGenerator, player);
+    const swarm = new Atelier();
+    const rng = createSeededRng(107);
+    for (let i = 0; i < 160; i++) {
+      swarm.gem(
+        '#fff392',
+        rng.range(-21, 17),
+        rng.range(0.45, 5),
+        rng.range(-9, 18),
+        0.09,
+        0.14,
+        0.09,
+      );
+    }
+    const lights = swarm.bake(this.scene, 'fireflies');
+    const glow = new StandardMaterial('firefly', this.scene);
+    glow.disableLighting = true;
+    glow.emissiveColor = new Color3(1, 1, 0.64);
+    lights.material = glow;
+    let time = 0;
     this.engine.runRenderLoop(() => {
       if (this.disposed) return;
       const dtSec = Math.min(0.1, this.engine.getDeltaTime() / 1000);
       this.frameWindow.push(this.engine.getDeltaTime());
       this.realityRenderer.updateAnimations(dtSec, this.reducedMotion);
+      lights.setEnabled(this.profileId !== 'low' && !this.reducedMotion);
+      time += dtSec;
+      lights.position.set(
+        Math.sin(time * 0.59),
+        Math.sin(time) * 0.32,
+        Math.cos(time * 0.7),
+      );
+      animate(dtSec, this.camera.alpha, this.reducedMotion);
+      this.camera.target.set(
+        player.x - 3 * Math.cos(this.camera.alpha),
+        1.85,
+        player.z - 3 * Math.sin(this.camera.alpha),
+      );
       this.scene.render();
 
       const now = performance.now();
@@ -158,7 +229,9 @@ export class AlterfarmVerificationScene {
     const avgMs = this.frameWindow.getAverage();
     const fps = avgMs > 0 ? Math.min(240, Math.round(1000 / avgMs)) : 0;
 
-    const perfMemory = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+    const perfMemory = (
+      performance as unknown as { memory?: { usedJSHeapSize: number } }
+    ).memory;
     const estimatedJsHeapMb = perfMemory
       ? Number((perfMemory.usedJSHeapSize / (1024 * 1024)).toFixed(1))
       : null;
@@ -186,14 +259,16 @@ export class AlterfarmVerificationScene {
 
     this.scene.clearColor = new Color4(skyColor.r, skyColor.g, skyColor.b, 1);
     this.scene.fogColor = fogColor;
-    this.scene.fogDensity = def.lighting.fogDensity;
+    this.scene.fogDensity = def.lighting.fogDensity * 1.75;
 
     this.hemiLight.diffuse = Color3.FromHexString(def.lighting.hemiSkyColor);
-    this.hemiLight.groundColor = Color3.FromHexString(def.lighting.hemiGroundColor);
+    this.hemiLight.groundColor = Color3.FromHexString(
+      def.lighting.hemiGroundColor,
+    );
     this.hemiLight.intensity = def.lighting.hemiIntensity;
 
     this.keyLight.diffuse = Color3.FromHexString(def.lighting.keyColor);
-    this.keyLight.intensity = def.lighting.keyIntensity;
+    this.keyLight.intensity = def.lighting.keyIntensity * 0.78;
 
     this.rimLight.diffuse = Color3.FromHexString(def.lighting.rimColor);
     this.rimLight.intensity = def.lighting.rimIntensity;
@@ -212,7 +287,10 @@ export class AlterfarmVerificationScene {
     const cfg = getGraphicsProfile(profileId);
     this.engine.setHardwareScalingLevel(cfg.hardwareScalingLevel);
     this.keyLight.shadowEnabled = cfg.shadowsEnabled;
-    this.shadowGenerator.getShadowMap()!.refreshRate = cfg.shadowsEnabled ? 1 : 0;
+    this.scene.shadowsEnabled = cfg.shadowsEnabled;
+    this.shadowGenerator.getShadowMap()!.refreshRate = cfg.shadowsEnabled
+      ? 1
+      : 0;
     this.scene.imageProcessingConfiguration.isEnabled = cfg.postFxEnabled;
     this.frameWindow.clear();
   }
@@ -236,8 +314,14 @@ export class AlterfarmVerificationScene {
     if (this.disposed) return;
     this.disposed = true;
     this.resizeObserver?.disconnect();
-    this.canvas.removeEventListener('webglcontextlost', this.contextLostHandler);
-    this.canvas.removeEventListener('webglcontextrestored', this.contextRestoredHandler);
+    this.canvas.removeEventListener(
+      'webglcontextlost',
+      this.contextLostHandler,
+    );
+    this.canvas.removeEventListener(
+      'webglcontextrestored',
+      this.contextRestoredHandler,
+    );
     this.instrumentation.dispose();
     this.realityRenderer.dispose();
     this.assetManager.disposeAll();
