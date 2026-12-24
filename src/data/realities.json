@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "rules": {
+    "activeDurationSec": 90,
+    "cooldownDurationSec": 30,
+    "transitionFadeSec": 1.1,
+    "allowStacking": false,
+    "allowManualReturn": true,
+    "fallbackRealityId": "normal"
+  },
+  "realities": [
+    {
+      "id": "normal",
+      "name": { "fr": "Normal", "en": "Normal" },
+      "subtitle": { "fr": "Quotidien chaleureux", "en": "Warm everyday farm" },
+      "palette": {
+        "primary": "#6f8f66",
+        "secondary": "#9c714a",
+        "accent": "#f2e8d5",
+        "ground": "#6e8e62",
+        "path": "#b39671",
+        "soil": "#6f513b",
+        "roof": "#9e5140",
+        "wall": "#ece1ce",
+        "wood": "#7e5a3b",
+        "foliage": "#4e7a48",
+        "skyTop": "#7aaed6",
+        "skyHorizon": "#dcebf2",
+        "fog": "#cfe2eb"
+      },
+      "lighting": {
+        "keyColor": "#fff1d6",
+        "keyIntensity": 1.25,
+        "hemiSkyColor": "#dbeeff",
+        "hemiGroundColor": "#5c5140",
+        "hemiIntensity": 0.72,
+        "rimColor": "#ffe4bc",
+        "rimIntensity": 0.25,
+        "fogDensity": 0.0085
+      },
+      "postFx": {
+        "contrast": 1.04,
+        "exposure": 1.02,
+        "saturation": 1.0,
+        "bloomEnabled": false
+      },
+      "weatherLabel": { "fr": "Pluie", "en": "Rain" },
+      "aliases": {
+        "crop.corn": { "fr": "Maïs", "en": "Corn" },
+        "crop.carrot": { "fr": "Carotte", "en": "Carrot" },
+        "crop.tomato": { "fr": "Tomate", "en": "Tomato" },
+        "animal.chicken": { "fr": "Poule", "en": "Chicken" },
+        "animal.cow": { "fr": "Vache", "en": "Cow" },
+        "building.home": { "fr": "Maison", "en": "Farmhouse" },
+        "building.barn": { "fr": "Grange", "en": "Barn" },
+        "building.market": { "fr": "Marché", "en": "Market" },
+        "weather.rain": { "fr": "Pluie", "en": "Rain" },
+        "tree.oak": { "fr": "Chêne", "en": "Oak tree" }
+      },
+      "variants": {
+        "crop.corn": "crop.corn.normal",
+        "crop.carrot": "crop.carrot.normal",
+        "crop.tomato": "crop.tomato.normal",
+        "animal.chicken": "animal.chicken.normal",
+        "animal.cow": "animal.cow.normal",
+        "building.home": "building.home.normal",
+        "building.barn": "building.barn.normal",
+        "building.market": "building.market.normal",
+        "tree.oak": "tree.oak.normal"
+      }
+    },
+    {
+      "id": "auralithe",
+      "name": { "fr": "Auralithe", "en": "Auralithe" },
+      "subtitle": { "fr": "Féerique cristallin", "en": "Enchanted crystalline" },
+      "palette": {
+        "primary": "#3aa6a0",
+        "secondary": "#ded9ec",
+        "accent": "#e8c468",
+        "ground": "#3f7d7f",
+        "path": "#c6bedb",
+        "soil": "#4d456b",
+        "roof": "#2c8285",
+        "wall": "#e6e1f2",
+        "wood": "#6d5f8d",
+        "foliage": "#58c4ba",
+        "skyTop": "#34597c",
+        "skyHorizon": "#b9b4de",
+        "fog": "#a8a5d4"
+      },
+      "lighting": {
+        "keyColor": "#ffe9b0",
+        "keyIntensity": 1.15,
+        "hemiSkyColor": "#c9e8f5",
+        "hemiGroundColor": "#4c3e68",
+        "hemiIntensity": 0.78,
+        "rimColor": "#9bf2e7",
+        "rimIntensity": 0.45,
+        "fogDensity": 0.011
+      },
+      "postFx": {
+        "contrast": 1.08,
+        "exposure": 1.05,
+        "saturation": 1.08,
+        "bloomEnabled": true
+      },
+      "weatherLabel": { "fr": "Pluie d'étoiles", "en": "Starlight rain" },
+      "aliases": {
+        "crop.corn": { "fr": "Épi de mana", "en": "Mana ear" },
+        "crop.carrot": { "fr": "Racine des fées", "en": "Fairy root" },
+        "crop.tomato": { "fr": "Baie de rubis", "en": "Ruby berry" },
+        "animal.chicken": { "fr": "Petit phénix", "en": "Little phoenix" },
+        "animal.cow": { "fr": "Cerf runique", "en": "Runic stag" },
+        "building.home": { "fr": "Château de poche", "en": "Pocket castle" },
+        "building.barn": { "fr": "Écurie enchantée", "en": "Enchanted stable" },
+        "building.market": { "fr": "Comptoir des mages", "en": "Mage's counter" },
+        "weather.rain": { "fr": "Pluie d'étoiles", "en": "Starlight rain" },
+        "tree.oak": { "fr": "Arbre-lanterne", "en": "Lantern tree" }
+      },
+      "variants": {
+        "crop.corn": "crop.corn.auralithe",
+        "crop.carrot": "crop.carrot.auralithe",
+        "crop.tomato": "crop.tomato.auralithe",
+        "animal.chicken": "animal.chicken.auralithe",
+        "animal.cow": "animal.cow.auralithe",
+        "building.home": "building.home.auralithe",
+        "building.barn": "building.barn.auralithe",
+        "building.market": "building.market.auralithe",
+        "tree.oak": "tree.oak.auralithe"
+      }
+    },
+    {
+      "id": "prism",
+      "name": { "fr": "Prisme", "en": "Prism" },
+      "subtitle": { "fr": "Psychédélique doux", "en": "Soft psychedelic" },
+      "palette": {
+        "primary": "#2e3168",
+        "secondary": "#4a3b7a",
+        "accent": "#ff7666",
+        "ground": "#363366",
+        "path": "#624e8a",
+        "soil": "#3e2b54",
+        "roof": "#ff7666",
+        "wall": "#38417c",
+        "wood": "#4d4078",
+        "foliage": "#46d9e8",
+        "skyTop": "#1f204a",
+        "skyHorizon": "#5f4c85",
+        "fog": "#4b3e73"
+      },
+      "lighting": {
+        "keyColor": "#ff9f87",
+        "keyIntensity": 1.1,
+        "hemiSkyColor": "#63e0ed",
+        "hemiGroundColor": "#33224e",
+        "hemiIntensity": 0.78,
+        "rimColor": "#ff7666",
+        "rimIntensity": 0.52,
+        "fogDensity": 0.012
+      },
+      "postFx": {
+        "contrast": 1.1,
+        "exposure": 1.06,
+        "saturation": 1.12,
+        "bloomEnabled": true
+      },
+      "weatherLabel": { "fr": "Pluie prismatique", "en": "Prismatic rain" },
+      "aliases": {
+        "crop.corn": { "fr": "Spirale solaire", "en": "Solar spiral" },
+        "crop.carrot": { "fr": "Ruban chromatique", "en": "Chromatic ribbon" },
+        "crop.tomato": { "fr": "Sphère pulsante", "en": "Pulsing sphere" },
+        "animal.chicken": { "fr": "Oiseau mosaïque", "en": "Mosaic bird" },
+        "animal.cow": { "fr": "Bovin gélatineux", "en": "Gelatinous bovine" },
+        "building.home": { "fr": "Palais ondulant", "en": "Undulating palace" },
+        "building.barn": { "fr": "Atelier flottant", "en": "Floating workshop" },
+        "building.market": { "fr": "Kiosque kaléidoscope", "en": "Kaleidoscope kiosk" },
+        "weather.rain": { "fr": "Pluie prismatique", "en": "Prismatic rain" },
+        "tree.oak": { "fr": "Arbre fractal", "en": "Fractal tree" }
+      },
+      "variants": {
+        "crop.corn": "crop.corn.prism",
+        "crop.carrot": "crop.carrot.prism",
+        "crop.tomato": "crop.tomato.prism",
+        "animal.chicken": "animal.chicken.prism",
+        "animal.cow": "animal.cow.prism",
+        "building.home": "building.home.prism",
+        "building.barn": "building.barn.prism",
+        "building.market": "building.market.prism",
+        "tree.oak": "tree.oak.prism"
+      }
+    }
+  ]
+}

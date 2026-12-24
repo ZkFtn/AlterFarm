@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "starterEconomy": {
+    "coins": 80,
+    "plotExpansionCost": 45,
+    "plotExpansionCount": 6,
+    "simpleDecorationCost": 15,
+    "starterInventory": {
+      "seed.corn": 6,
+      "seed.carrot": 4,
+      "seed.tomato": 2,
+      "feed.ration": 6,
+      "tool.watering_can": 1
+    }
+  },
+  "items": [
+    { "id": "tool.watering_can", "category": "tool", "stackable": false, "labelKey": "item.tool.watering_can", "buyPrice": null, "sellPrice": null },
+    { "id": "seed.corn", "category": "seed", "stackable": true, "labelKey": "item.seed.corn", "buyPrice": 5, "sellPrice": 2 },
+    { "id": "seed.carrot", "category": "seed", "stackable": true, "labelKey": "item.seed.carrot", "buyPrice": 3, "sellPrice": 1 },
+    { "id": "seed.tomato", "category": "seed", "stackable": true, "labelKey": "item.seed.tomato", "buyPrice": 7, "sellPrice": 3 },
+    { "id": "crop.corn", "category": "harvest", "stackable": true, "labelKey": "crop.corn", "buyPrice": null, "sellPrice": 5 },
+    { "id": "crop.carrot", "category": "harvest", "stackable": true, "labelKey": "crop.carrot", "buyPrice": null, "sellPrice": 3 },
+    { "id": "crop.tomato", "category": "harvest", "stackable": true, "labelKey": "crop.tomato", "buyPrice": null, "sellPrice": 5 },
+    { "id": "feed.ration", "category": "feed", "stackable": true, "labelKey": "item.feed.ration", "buyPrice": 2, "sellPrice": 1 },
+    { "id": "product.egg", "category": "animal_product", "stackable": true, "labelKey": "item.product.egg", "buyPrice": null, "sellPrice": 5 },
+    { "id": "product.milk", "category": "animal_product", "stackable": true, "labelKey": "item.product.milk", "buyPrice": null, "sellPrice": 8 },
+    { "id": "vial.auralithe", "category": "vial", "stackable": true, "labelKey": "item.vial.auralithe", "buyPrice": null, "sellPrice": null },
+    { "id": "vial.prism", "category": "vial", "stackable": true, "labelKey": "item.vial.prism", "buyPrice": null, "sellPrice": null }
+  ]
+}

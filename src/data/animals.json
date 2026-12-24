@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "animals": [
+    {
+      "id": "chicken",
+      "logicalId": "animal.chicken",
+      "rationCost": 2,
+      "productionDurationSec": 90,
+      "productItemId": "product.egg",
+      "productSellPrice": 5,
+      "penZoneId": "pen.chicken",
+      "footprint": { "width": 0.7, "depth": 0.7, "height": 0.75 }
+    },
+    {
+      "id": "cow",
+      "logicalId": "animal.cow",
+      "rationCost": 3,
+      "productionDurationSec": 150,
+      "productItemId": "product.milk",
+      "productSellPrice": 8,
+      "penZoneId": "pen.cow",
+      "footprint": { "width": 1.4, "depth": 2.1, "height": 1.55 }
+    }
+  ]
+}

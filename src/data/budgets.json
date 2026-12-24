@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "mvpTargets": {
+    "initialCompressedLoadMb": 15,
+    "assetBankTotalMb": 80,
+    "transitionDurationMinSec": 0.8,
+    "transitionDurationMaxSec": 1.5,
+    "maxTransitionStallMs": 200,
+    "maxTextureSizeHero": 2048,
+    "maxTextureSizeProp": 1024,
+    "maxSingleFileMiB": 25,
+    "activeMemoryCeilingMb": 512,
+    "maxTrianglesPerProp": 4000,
+    "maxTrianglesPerBuilding": 12000
+  },
+  "lodDistancesMeters": {
+    "lod0Max": 15,
+    "lod1Max": 35,
+    "lod2Max": 64
+  },
+  "profiles": {
+    "low": {
+      "label": { "fr": "Bas (PC modeste)", "en": "Low (Modest PC)" },
+      "targetFps": 30,
+      "maxFrameTimeP95Ms": 40,
+      "maxDrawCalls": 150,
+      "maxVisibleTriangles": 150000,
+      "hardwareScalingLevel": 1.333,
+      "shadowsEnabled": false,
+      "shadowMapSize": 512,
+      "postFxEnabled": false,
+      "particlesEnabled": false,
+      "antialias": false
+    },
+    "medium": {
+      "label": { "fr": "Moyen (Standard)", "en": "Medium (Standard)" },
+      "targetFps": 60,
+      "maxFrameTimeP95Ms": 20,
+      "maxDrawCalls": 250,
+      "maxVisibleTriangles": 350000,
+      "hardwareScalingLevel": 1.0,
+      "shadowsEnabled": true,
+      "shadowMapSize": 1024,
+      "postFxEnabled": true,
+      "particlesEnabled": true,
+      "antialias": true
+    }
+  }
+}

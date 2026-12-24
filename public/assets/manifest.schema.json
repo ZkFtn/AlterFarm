@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alterfarm.local/schemas/asset-manifest.schema.json",
+  "title": "ALTERFARM Asset Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "updatedAt", "assets"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "assetId",
+          "logicalId",
+          "realityId",
+          "category",
+          "name",
+          "sourceUrl",
+          "author",
+          "license",
+          "attribution",
+          "licenseEvidencePath",
+          "originalFilename",
+          "localPath",
+          "sha256",
+          "sizeBytes",
+          "triangleCount",
+          "textureSizes",
+          "bounds",
+          "scale",
+          "origin",
+          "animations",
+          "lodPaths",
+          "tags",
+          "status",
+          "notes"
+        ],
+        "properties": {
+          "assetId": { "type": "string", "minLength": 1 },
+          "logicalId": { "type": "string", "minLength": 1 },
+          "realityId": { "enum": ["normal", "auralithe", "prism", "shared"] },
+          "category": { "enum": ["building", "crop", "animal", "tree", "prop", "character", "texture", "audio"] },
+          "name": { "type": "string" },
+          "sourceUrl": { "type": "string" },
+          "author": { "type": "string" },
+          "license": { "type": "string" },
+          "attribution": { "type": "string" },
+          "licenseEvidencePath": { "type": ["string", "null"] },
+          "originalFilename": { "type": ["string", "null"] },
+          "localPath": { "type": ["string", "null"] },
+          "sha256": { "type": ["string", "null"] },
+          "sizeBytes": { "type": ["integer", "null"], "minimum": 0 },
+          "triangleCount": { "type": ["integer", "null"], "minimum": 0 },
+          "textureSizes": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+          "bounds": {
+            "type": ["object", "null"],
+            "properties": {
+              "width": { "type": "number" },
+              "height": { "type": "number" },
+              "depth": { "type": "number" }
+            }
+          },
+          "scale": { "type": "number", "exclusiveMinimum": 0 },
+          "origin": { "type": "string" },
+          "animations": { "type": "array", "items": { "type": "string" } },
+          "lodPaths": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["proposed", "acquired", "validated", "integrated", "missing"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "worldSizeMeters": 64,
+  "chunkSizeMeters": 16,
+  "plotCellSizeMeters": 2.2,
+  "initialPlotCount": 24,
+  "maxPlotCount": 48,
+  "seed": 20261224,
+  "buildings": [
+    {
+      "id": "bldg.home.main",
+      "logicalId": "building.home",
+      "position": { "x": -12, "y": 0, "z": 12 },
+      "rotationY": 0.25,
+      "footprint": { "width": 7.5, "depth": 6.5, "height": 6.2 },
+      "interactableOffset": { "x": 0, "y": 0, "z": -4.2 }
+    },
+    {
+      "id": "bldg.barn.main",
+      "logicalId": "building.barn",
+      "position": { "x": 14, "y": 0, "z": 10 },
+      "rotationY": -0.35,
+      "footprint": { "width": 8.6, "depth": 7.0, "height": 6.8 },
+      "interactableOffset": { "x": 0, "y": 0, "z": -4.4 }
+    },
+    {
+      "id": "bldg.market.main",
+      "logicalId": "building.market",
+      "position": { "x": 0, "y": 0, "z": -16 },
+      "rotationY": 0,
+      "footprint": { "width": 6.4, "depth": 4.2, "height": 4.0 },
+      "interactableOffset": { "x": 0, "y": 0, "z": 3.0 }
+    }
+  ],
+  "plotGrid": {
+    "origin": { "x": -9.9, "z": -1.5 },
+    "columns": 6,
+    "initialRows": 4,
+    "expandableRows": 4,
+    "spacingX": 2.5,
+    "spacingZ": 2.5
+  },
+  "pens": [
+    { "id": "pen.chicken", "center": { "x": 13, "z": -4 }, "width": 8, "depth": 6 },
+    { "id": "pen.cow", "center": { "x": 15, "z": -12 }, "width": 10, "depth": 7 }
+  ],
+  "trees": [
+    { "id": "tree.oak.nw1", "position": { "x": -22, "y": 0, "z": 18 }, "scale": 1.15 },
+    { "id": "tree.oak.nw2", "position": { "x": -24, "y": 0, "z": 4 }, "scale": 0.95 },
+    { "id": "tree.oak.ne1", "position": { "x": 23, "y": 0, "z": 20 }, "scale": 1.1 },
+    { "id": "tree.oak.sw1", "position": { "x": -18, "y": 0, "z": -18 }, "scale": 1.0 },
+    { "id": "tree.oak.se1", "position": { "x": 24, "y": 0, "z": -20 }, "scale": 1.2 },
+    { "id": "tree.oak.n1", "position": { "x": 2, "y": 0, "z": 22 }, "scale": 1.05 }
+  ],
+  "paths": [
+    { "id": "path.main.ns", "from": { "x": 0, "z": -14 }, "to": { "x": 0, "z": 16 }, "width": 2.8 },
+    { "id": "path.main.ew", "from": { "x": -12, "z": 6 }, "to": { "x": 14, "z": 6 }, "width": 2.4 }
+  ]
+}

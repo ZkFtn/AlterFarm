@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "crops": [
+    {
+      "id": "corn",
+      "logicalId": "crop.corn",
+      "seedItemId": "seed.corn",
+      "harvestItemId": "crop.corn",
+      "seedCost": 5,
+      "wateredDurationSec": 120,
+      "yieldAmount": 2,
+      "sellUnitPrice": 5,
+      "stages": 3
+    },
+    {
+      "id": "carrot",
+      "logicalId": "crop.carrot",
+      "seedItemId": "seed.carrot",
+      "harvestItemId": "crop.carrot",
+      "seedCost": 3,
+      "wateredDurationSec": 60,
+      "yieldAmount": 2,
+      "sellUnitPrice": 3,
+      "stages": 3
+    },
+    {
+      "id": "tomato",
+      "logicalId": "crop.tomato",
+      "seedItemId": "seed.tomato",
+      "harvestItemId": "crop.tomato",
+      "seedCost": 7,
+      "wateredDurationSec": 180,
+      "yieldAmount": 3,
+      "sellUnitPrice": 5,
+      "stages": 3
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0-p0 — 2026-12-24
+- Initialisation de l'architecture technique P0 avec Babylon.js, TypeScript strict et Vite.
+- Ajout du contrat `AGENTS.md`, `README.md`, CI GitHub Actions sans secrets et documentation (`docs/`).
+- Création des catalogues JSON immuables (`crops`, `animals`, `items`, `realities`, `map`, `budgets`).
+- Création du schéma et du manifeste d'assets (`public/assets/manifest.json`) et du script `tools/validate-assets.mjs`.
+- Implémentation du cœur modulaire pur (`core/`, `systems/`, `world/`, `persistence/`) et de la suite de tests Vitest.
+- Mise en place du socle de rendu Babylon.js (`AssetManager`, `RealityRenderer`, profils d'optimisation, caméra bornée) et de l'environnement 3D minimal de vérification moteur.
