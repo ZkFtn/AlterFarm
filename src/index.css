@@ -457,15 +457,17 @@
     grid-template-columns: repeat(2, 30px);
   }
 }
-.arrange select {
-  pointer-events: auto;
-  cursor: pointer;
-  color: #18302d;
-  background: #ffcf6a;
-  border-radius: 24px;
-  padding: 10px 14px;
-  font: 600 14px system-ui;
+.arrange strong { padding: 0 12px; }
+.planner.arrange .turn-handle {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  padding:9px;
+  background:#ffcf6a;
+  color:#142e2d;
+  border:2px solid #fff3cb;
+  box-shadow:0 3px 10px #13292477;
 }
+.planner.arrange .turn-handle:hover {background:#fff3cb;}
 .arrange .planbar button {
   padding: 9px 12px;
 }
@@ -479,9 +481,7 @@
   .farm footer p {
     display: none;
   }
-  .arrange select {
-    max-width: 140px;
-  }
+  .arrange [role=status] {white-space:normal;max-width:90vw;text-align:center;}
 }
 @media (min-width: 780px) {
   .planner.arrange > .planbar {

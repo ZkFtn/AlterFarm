@@ -4,7 +4,7 @@ La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les culture
 
 - Cliquer au sol pour marcher. Cliquer sur une parcelle pour la rejoindre et effectuer la prochaine action. Les touches ZQSD, WASD ou les flèches reprennent la main immédiatement.
 - Dans **Champs**, activer **2 × 2**. Survoler une parcelle pour voir en vert les cases compatibles, puis cliquer pour les travailler à pied. Le contour doré indique le travail restant. Une tournée répète un seul geste (préparer, semer, arroser ou récolter) et respecte le stock de graines. Échap quitte le mode.
-- Ouvrir **Déplacer** pour la vue en diagonale. Glisser le sol pour cadrer la ferme et utiliser la molette pour zoomer. Saisir un bâtiment, un animal placé ou un des sept objets du kit à la souris, ou le choisir dans la liste. Relâcher sur une case libre ou cliquer pour poser. R tourne les objets et animaux par quart de tour. Échap relâche la sélection. **Valider** enregistre le plan, **Annuler** l’abandonne.
+- Dans **Déplacer**, cliquer sur un bâtiment, un animal placé ou un équipement, puis sur sa destination. Le glisser-déposer fonctionne aussi. La molette, la flèche à la base et R tournent la sélection par quart de tour. **Poser** confirme une rotation sur place. Échap relâche la sélection. Sans sélection, la molette zoome et glisser le sol déplace la vue. **Valider** enregistre le plan, **Annuler** l’abandonne.
 - Faire glisser la souris pour tourner et utiliser la molette pour zoomer. R rétablit la vue de départ autour du personnage.
 - Utiliser **Aménager** pour déplacer la maison, le marché ou la grange. Choisir une case verte, ajuster avec les flèches, sélectionner une couleur et confirmer avec **Placer**. Échap annule.
 - Ouvrir le diagnostic avec le bouton des réglages et revenir avec Échap. Ajouter `?quality=low` à l’adresse pour démarrer sans ombres dynamiques ni lucioles.
@@ -13,7 +13,7 @@ La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les culture
 
 Dans **Aménager**, choisir la maison ou la grange, puis la pastille **3D** pour prévisualiser le modèle du kit. **Placer** le confirme. Les autres couleurs rétablissent le bâtiment personnalisable.
 
-Les sauvegardes v1 à v3 passent à la version 4 au premier chargement. Les animaux déjà achetés gardent leur place et leur progression. Les parties v1 reçoivent aussi trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
+Les sauvegardes v1 à v4 passent à la version 5 au premier chargement. Les animaux déjà achetés gardent leur place et leur progression. Les parties v1 reçoivent aussi trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
 
 ## Première récolte
 
@@ -89,3 +89,9 @@ npm run test:e2e
 ## Reprise dans Google AI Studio
 
 Importer la branche `main` de GitHub ou son archive. Continuer sur le monde normal uniquement. Réserver les autres réalités au diagnostic. Vérifier la révision avant de synchroniser. La géométrie originale est décrite dans [le registre des modèles](docs/licenses.md). Aucun service d’IA ni clé ne sont requis au lancement.
+
+## Contrôle des sprites
+
+Ouvrir [la grille de contrôle](tools/grille-debug.html) dans le navigateur, même hors ligne. Déposer ensemble un PNG et son fichier JSON portant le même nom de base. Comparer la croix corail au point jaune et vérifier le contour vert, puis parcourir les images si la planche en contient plusieurs. Le réglage d’échelle sert uniquement à la prévisualisation. Les fichiers restent sur l’appareil.
+
+Lire [les conventions](docs/00_CONVENTIONS.md), [le format](docs/01_ASSETS.md), [le gabarit](docs/02_PROMPTS_IA.md) et [le journal](docs/03_DECISIONS.md). Un asset par commit.

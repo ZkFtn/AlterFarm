@@ -1,3 +1,4 @@
+import { atDoor } from '../../src/world/placement';
 import { it, expect } from 'vitest';
 import { createInitialGameState } from '../../src/core';
 import { clearOfEquipment } from '../../src/world/walk';
@@ -41,4 +42,23 @@ it('routes past a fence and never enters a closed pen', () => {
   expect(path.some((p) => p.x < -10.4 || p.x > -4.6)).toBe(true);
   expect(route(s, point(13, -4))).toEqual([]);
   expect(route(s, point(14, 10))).toEqual([]);
+});
+
+it('rotates the market, its entrance and collision together', () => {
+  const s = createInitialGameState();
+  const { next, reason } = propose(
+    s,
+    { kind: 'building', index: 2 },
+    s.buildings[2].position,
+    1,
+  );
+  expect(reason).toBe('');
+  expect(s.buildings[2].turn).toBe(0);
+  expect(next.buildings[2].turn).toBe(1);
+  expect(atDoor(next, 'market')).toEqual({ x: 3, z: -16 });
+  expect(passable(next, 3, -16)).toBe(true);
+  expect(passable(next, 0, -13)).toBe(false);
+  expect(
+    parseAndValidateSaveJson(JSON.stringify(next)).value!.buildings,
+  ).toEqual(next.buildings);
 });

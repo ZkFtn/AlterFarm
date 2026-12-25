@@ -4,7 +4,7 @@ import itemsCatalog from '../data/items.json';
 import mapCatalog from '../data/map.json';
 import type { GameState, PlotState } from './types';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export function createInitialPlots(): PlotState[] {
   const { columns, initialRows, expandableRows } = mapCatalog.plotGrid;
@@ -67,6 +67,7 @@ export function createInitialGameState(): GameState {
         'building.home' | 'building.barn' | 'building.market',
       position: { ...b.position },
       level: 1,
+      turn: 0,
     })),
     clock: {
       ticks: 0,

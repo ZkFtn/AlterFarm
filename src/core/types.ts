@@ -70,6 +70,7 @@ export interface BuildingState {
   logicalId: 'building.home' | 'building.barn' | 'building.market';
   position: Vec3;
   level: number;
+  turn: number;
 }
 
 export interface PlayerState {

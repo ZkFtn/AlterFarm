@@ -13,8 +13,22 @@ export const finishes = [
   '#fff1cb',
 ];
 export type Paint = Record<string, number>;
-export const specs = (b: BuildingState) =>
-  map.buildings.find((def) => def.id === b.id)!;
+export function specs(b: BuildingState) {
+  const base = map.buildings.find((def) => def.id === b.id)!;
+  if (!b.turn) return base;
+  const { x, z } = base.interactableOffset;
+  const [dx, dz] = [
+    [x, z],
+    [z, -x],
+    [-x, -z],
+    [-z, x],
+  ][b.turn];
+  return {
+    ...base,
+    rotationY: base.rotationY + (b.turn * Math.PI) / 2,
+    interactableOffset: { x: dx, y: 0, z: dz },
+  };
+}
 export function door(b: BuildingState) {
   const { x, z } = b.position,
     offset = specs(b).interactableOffset;
@@ -48,10 +62,11 @@ export function blocked(
   )
     return 'Limite de la ferme';
   const p = state.player.position;
+  const entry = door({ ...b, position });
   const original = specs(b).position;
   const home = x === original.x && z === original.z;
   const proposed = state.buildings.map((o) =>
-    o.id === b.id ? { ...o, position } : o,
+    o.id === b.id ? { ...b, position } : o,
   );
   if (!canWalk(p.x, p.z, proposed) || (!home && hits(-9, 4, 0.5)))
     return 'Passage du personnage';
@@ -77,21 +92,16 @@ export function blocked(
           e.vertical ? 0.6 : 0.16,
         ),
       ) ||
-      occupied(
-        state.animals,
-        state.fences,
-        x + specs(b).interactableOffset.x,
-        z + specs(b).interactableOffset.z,
-      ))
+      occupied(state.animals, state.fences, entry.x, entry.z))
   )
     return 'Élevage';
   if (
     home &&
     (restoring ||
-      !state.fixtures.some((f, i) => hits(f.x, f.z, ...extent(i, f.turn))))
+      ((!b.turn || clearOfEquipment(entry.x, entry.z, state.fixtures)) &&
+        !state.fixtures.some((f, i) => hits(f.x, f.z, ...extent(i, f.turn)))))
   )
     return '';
-  const entry = door({ ...b, position });
   if (
     !restoring &&
     (state.fixtures.some((f, i) => hits(f.x, f.z, ...extent(i, f.turn))) ||

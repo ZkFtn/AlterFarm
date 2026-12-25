@@ -2,8 +2,6 @@ import { useState, useLayoutEffect } from 'react';
 import { Check, Undo2, X, RotateCw, Minus, Plus } from 'lucide-react';
 import type { GameState } from '../core';
 import type { Paint } from '../world/placement';
-import { labels } from '../core/equipment';
-import { species } from '../core/pasture';
 import type { AlterfarmVerificationScene } from '../render';
 import type { LayoutStatus } from '../render/layoutMode';
 export function Layout({
@@ -21,63 +19,42 @@ export function Layout({
     label: '',
     issue: '',
     canUndo: false,
-    rotate: false,
   });
   useLayoutEffect(() => {
     view.startLayout(state, colors, update);
     return () => view.stopLayout();
   }, [view, state, colors]);
-  const objects = [
-    ...['Maison', 'Grange', 'Marché'].map((name, index) => ({
-      name,
-      kind: 'building' as const,
-      index,
-    })),
-    ...labels.map((name, index) => ({ name, kind: 'fixture' as const, index })),
-    ...state.animals
-      .map((a, index) => ({
-        name: species[a.type][0],
-        kind: 'animal' as const,
-        index,
-        stored: a.stored,
-      }))
-      .filter((a) => !a.stored),
-  ];
   return (
     <div className="planner yard arrange">
       <div className="planbar">
-        <select
-          aria-label="Objet à déplacer"
-          value=""
-          onChange={(e) => view.layout?.hold(objects[Number(e.target.value)])}
-        >
-          <option disabled value="">
-            {info.label || 'Déplacer un objet'}
-          </option>
-          {objects.map((o, i) => (
-            <option key={i} value={i}>
-              {o.name}
-            </option>
-          ))}
-        </select>
+        <strong>{info.label || 'Déplacer'}</strong>
         <button title="Zoom avant" onClick={() => view.layout?.zoom(-3)}>
           <Plus />
         </button>
         <button title="Zoom arrière" onClick={() => view.layout?.zoom(3)}>
           <Minus />
         </button>
-        {info.rotate && (
-          <button title="Tourner (R)" onClick={() => view.layout?.rotate()}>
-            <RotateCw />
-          </button>
-        )}
       </div>
+      {info.handle && (
+        <button
+          className="turn-handle"
+          style={{ left: info.handle.x, top: info.handle.y }}
+          aria-label="Pivoter de 90°"
+          title="Pivoter de 90° (R)"
+          onClick={() => view.layout?.rotate()}
+          onWheel={(e) => {
+            if (e.deltaY) view.layout?.rotate(Math.sign(e.deltaY));
+          }}
+        >
+          <RotateCw size={24} />
+        </button>
+      )}
       <div className="planbase">
         <div role="status" className={info.issue ? 'denied' : ''}>
           {info.issue ||
             (info.label
-              ? info.label + ' · Clique pour poser · Échap pour relâcher'
-              : 'Glisse un objet pour le déplacer ou le sol pour explorer')}
+              ? 'Clic pour poser · Molette pour tourner · Échap pour relâcher'
+              : 'Clique sur un objet ou glisse-le · Glisse le sol pour explorer')}
         </div>
         <div className="planbar">
           <button onClick={done}>

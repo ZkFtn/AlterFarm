@@ -15,7 +15,7 @@ export interface LayoutStatus {
   label: string;
   issue: string;
   canUndo: boolean;
-  rotate: boolean;
+  handle?: { x: number; y: number };
 }
 export function layoutMode(
   scene: Scene,
@@ -55,7 +55,9 @@ export function layoutMode(
   };
   const wheel = (e: WheelEvent) => {
     e.preventDefault();
-    zoom(Math.sign(e.deltaY) * 1.5);
+    if (!e.deltaY) return;
+    if (held) rotate(Math.sign(e.deltaY));
+    else zoom(Math.sign(e.deltaY) * 1.5);
   };
   const ring = MeshBuilder.CreateLines(
     'destination',
@@ -85,33 +87,75 @@ export function layoutMode(
     issue = '',
     candidate = state;
   let down:
-    | { x: number; y: number; ground: Vec3; drag: boolean; active: boolean }
+    | {
+        x: number;
+        y: number;
+        ground: Vec3;
+        offset?: Vec3;
+        drag: boolean;
+        active: boolean;
+      }
     | undefined;
   const current = () => history[history.length - 1];
+  let lastHandle = '';
+  function reportPosition() {
+    let handle;
+    if (held && target) {
+      const point = Vector3.Project(
+        ring.position,
+        Matrix.Identity(),
+        scene.getTransformMatrix(),
+        camera.viewport.toGlobal(canvas.clientWidth, canvas.clientHeight),
+      );
+      const yOffset =
+        (Math.max(ring.scaling.x, ring.scaling.z) * canvas.clientHeight) /
+        (2 * height);
+      handle = {
+        x: Math.max(25, Math.min(canvas.clientWidth - 25, Math.round(point.x))),
+        y: Math.max(
+          25,
+          Math.min(
+            canvas.clientHeight - 25,
+            Math.round(point.y + yOffset + 23),
+          ),
+        ),
+      };
+    }
+    const status = {
+      label: held ? describe(candidate, held).label : '',
+      issue,
+      canUndo: history.length > 1,
+      handle,
+    };
+    const key = JSON.stringify(status);
+    if (lastHandle !== key) {
+      lastHandle = key;
+      report(status);
+    }
+  }
+  const sync = scene.onAfterRenderObservable.add(() => {
+    if (held) reportPosition();
+  });
   function preview() {
     candidate = current();
     issue = '';
     grid.setEnabled(!!held);
     ring.setEnabled(!!held);
-    let label = '';
+
     if (held && target) {
       const result = propose(current(), held, target, turn);
       candidate = result.next;
       issue = result.reason;
       const info = describe(candidate, held);
-      label = info.label;
+
       ring.position.set(target.x, 0.31, target.z);
       ring.scaling.set(info.w + 0.2, 1, info.d + 0.2);
       ring.rotation.y = info.angle;
       ring.color = issue ? new Color3(1, 0.05, 0.02) : new Color3(0.1, 1, 0.45);
     }
     display(candidate);
-    report({
-      label,
-      issue,
-      canUndo: history.length > 1,
-      rotate: !!held && held.kind !== 'building',
-    });
+    canvas.style.cursor = held ? 'grabbing' : 'grab';
+    reportPosition();
   }
   const cancel = () => {
     held = undefined;
@@ -153,7 +197,7 @@ export function layoutMode(
       active = !!held;
     canvas.setPointerCapture(e.pointerId);
     down = { x, y, active, drag: false, ground: ground(x, y) };
-    if (!held) {
+    {
       const hit = scene.pick(
         x,
         y,
@@ -162,7 +206,19 @@ export function layoutMode(
         camera,
       );
       const item = identify(hit.pickedMesh);
-      if (item) hold(item);
+      if (item && !held) hold(item);
+      if (
+        item &&
+        target &&
+        item.kind === held?.kind &&
+        item.index === held.index
+      ) {
+        down.offset = {
+          x: target.x - down.ground.x,
+          y: 0,
+          z: target.z - down.ground.z,
+        };
+      }
     }
   };
   const move = (e: PointerEvent) => {
@@ -177,9 +233,9 @@ export function layoutMode(
         0,
         Math.max(-28, Math.min(28, camera.target.z + down.ground.z - p.z)),
       );
-    } else if (held && (!down || down.drag || down.active)) {
-      const x = Math.round(p.x),
-        z = Math.round(p.z);
+    } else if (held && down && (down.drag || (down.active && !down.offset))) {
+      const x = Math.round(p.x + (down.offset?.x ?? 0)),
+        z = Math.round(p.z + (down.offset?.z ?? 0));
       if (x !== target?.x || z !== target.z) {
         target = { x, y: 0, z };
         preview();
@@ -196,9 +252,9 @@ export function layoutMode(
     down = undefined;
     cancel();
   };
-  const rotate = () => {
-    if (held && held.kind !== 'building') {
-      turn = (turn + 1) % 4;
+  const rotate = (direction = 1) => {
+    if (held) {
+      turn = (turn + direction + 4) % 4;
       preview();
     }
   };
@@ -237,6 +293,8 @@ export function layoutMode(
       canvas.removeEventListener('pointercancel', stop);
       canvas.removeEventListener('wheel', wheel);
       window.removeEventListener('keydown', key);
+      scene.onAfterRenderObservable.remove(sync);
+      canvas.style.cursor = '';
       observer.disconnect();
       grid.dispose();
       ring.dispose();

@@ -417,6 +417,11 @@ export class AlterfarmVerificationScene {
           ? -Math.PI * 0.61
           : Math.PI * 0.56;
     this.viewHeight = stop === 'field' ? 0.52 : stop === 'market' ? 1.25 : 2.1;
+    if (stop !== 'field')
+      this.camera.alpha -=
+        (state.buildings.find((b) => b.logicalId === 'building.' + stop)!.turn *
+          Math.PI) /
+        2;
     this.camera.beta = stop === 'field' ? 0.69 : 1.17;
     this.camera.radius = stop === 'market' ? 14 : stop === 'barn' ? 21 : 13;
     this.camera.inertialAlphaOffset =

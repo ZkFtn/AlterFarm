@@ -60,7 +60,7 @@ it('migrates the first farm without resetting its balance or replenishing used s
   delete old.player.inventory['seed.wheat'];
   delete old.player.inventory['seed.pumpkin'];
   const migrated = parseAndValidateSaveJson(JSON.stringify(old)).value!;
-  expect(migrated.schemaVersion).toBe(4);
+  expect(migrated.schemaVersion).toBe(5);
   expect(migrated.player.coins).toBe(32);
   expect(migrated.player.inventory['seed.wheat']).toBe(3);
   expect(migrated.player.inventory['seed.pumpkin']).toBe(2);
@@ -70,4 +70,16 @@ it('migrates the first farm without resetting its balance or replenishing used s
       'seed.wheat'
     ],
   ).toBe(0);
+});
+
+it('migrates v4 buildings without changing the farm and rejects malformed turns', () => {
+  const s = createInitialGameState();
+  const old = {
+    ...s,
+    schemaVersion: 4,
+    buildings: s.buildings.map((b) => ({ ...b, turn: undefined })),
+  };
+  expect(parseAndValidateSaveJson(JSON.stringify(old)).value).toEqual(s);
+  s.buildings[0].turn = 4;
+  expect(parseAndValidateSaveJson(JSON.stringify(s)).ok).toBe(false);
 });

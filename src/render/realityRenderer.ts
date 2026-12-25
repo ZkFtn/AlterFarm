@@ -1,5 +1,5 @@
 import type { FarmKit } from './kit';
-import { finishes, type Paint } from '../world/placement';
+import { specs, finishes, type Paint } from '../world/placement';
 import type { BuildingState } from '../core';
 import { barn, market } from './outbuildings';
 import { cottage } from './cottage';
@@ -363,6 +363,7 @@ export class RealityRenderer {
     for (const b of buildings) {
       const node = this.entities.get(b.id)!;
       node.root.position.copyFromFloats(b.position.x, 0, b.position.z);
+      node.root.rotation.y = specs(b).rotationY;
       const finish = paint[b.id] ?? 0;
       if ((this.colors[b.id] ?? 0) !== finish) {
         this.colors[b.id] = finish;

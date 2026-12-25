@@ -34,10 +34,10 @@ export function propose(s: GameState, selection: Selection, p: Vec3, turn = 0) {
   let reason = '';
   const next = { ...s };
   if (kind === 'building') {
-    const b = s.buildings[i];
+    const b = { ...s.buildings[i], turn: (s.buildings[i].turn + turn) % 4 };
     reason = blocked(s, b, p);
     next.buildings = s.buildings.map((o, j) =>
-      i === j ? { ...o, position: p } : o,
+      i === j ? { ...b, position: p } : o,
     );
   } else if (kind === 'animal') {
     const a = s.animals[i];

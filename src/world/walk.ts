@@ -43,11 +43,13 @@ export function canWalk(x: number, z: number, buildings: BuildingState[]) {
   )
     return false;
   return !anchors.some(({ id, position: base, rotationY, footprint }) => {
-    const position = buildings.find((b) => b.id === id)?.position ?? base;
+    const building = buildings.find((b) => b.id === id);
+    const position = building?.position ?? base;
+    const angle = rotationY + ((building?.turn ?? 0) * Math.PI) / 2;
     const dx = x - position.x,
       dz = z - position.z,
-      c = Math.cos(rotationY),
-      s = Math.sin(rotationY);
+      c = Math.cos(angle),
+      s = Math.sin(angle);
     return (
       Math.abs(dx * c - dz * s) < footprint.width / 2 + 0.32 &&
       Math.abs(dx * s + dz * c) < footprint.depth / 2 + 0.32

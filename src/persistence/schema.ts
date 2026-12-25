@@ -115,6 +115,19 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
       schemaVersion: 4,
       fixtures: initialFixtures(),
     });
+  if (candidate.schemaVersion === 4 && Array.isArray(candidate.buildings))
+    return validateGameState({
+      ...candidate,
+      schemaVersion: 5,
+      buildings: candidate.buildings.map((b) => ({ ...b, turn: 0 })),
+    });
+  if (
+    !Array.isArray(candidate.buildings) ||
+    candidate.buildings.some(
+      (b) => !b || !Number.isInteger(b.turn) || b.turn < 0 || b.turn > 3,
+    )
+  )
+    return { ok: false, errors: ['Invalid building orientation'] };
   if (
     !Array.isArray(candidate.fixtures) ||
     candidate.fixtures.length !== equipment.length ||
