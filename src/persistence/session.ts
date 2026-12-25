@@ -53,7 +53,7 @@ export function recover(adapter: StorageAdapter) {
   s.player.position = fresh.player.position;
   if (s.buildings.some((b) => blocked(s, b, b.position, true)))
     return fallback();
-  s.player.position = clearOfEquipment(player.x, player.z)
+  s.player.position = clearOfEquipment(player.x, player.z, s.fixtures)
     ? player
     : fresh.player.position;
   s.settings = fresh.settings;

@@ -1,3 +1,4 @@
+import { equipment, type Fixture } from '../core/equipment';
 import {
   PBRMaterial,
   StandardMaterial,
@@ -8,7 +9,7 @@ import {
   type ShadowGenerator,
 } from '@babylonjs/core';
 import { MAP_CATALOG } from '../data';
-import { extraTrees, rails, equipment } from '../world/walk';
+import { extraTrees, rails } from '../world/walk';
 import type { AssetManager } from './assetManager';
 import type { RealityRenderer } from './realityRenderer';
 import type { PlotState } from '../core';
@@ -95,8 +96,25 @@ export class FarmKit {
         }
       }
     }
-    for (let x = -11; x < 14; x += 2)
-      this.put('chemin-terre-paves-2m', x, 6, 1, this.root, 0.055);
+    MAP_CATALOG.paths.forEach(({ from, to, width }, i) => {
+      const dx = to.x - from.x,
+        dz = to.z - from.z,
+        length = Math.hypot(dx, dz);
+      const count = Math.ceil(length / 2);
+      for (let n = 0; n < count; n++) {
+        const t = (n + 0.5) / count;
+        const tile = this.put(
+          'chemin-terre-paves-2m',
+          from.x + dx * t,
+          from.z + dz * t,
+          1,
+          this.root,
+          0.061 + i * 0.003,
+        );
+        tile.rotation.y = Math.atan2(dx, dz) + (n % 2) * Math.PI;
+        tile.scaling.set(width * 0.49, 0.65, length / (count * 2));
+      }
+    });
     const g = MAP_CATALOG.plotGrid;
     for (let r = 0; r < g.initialRows; r++)
       for (let c = 0; c < g.columns; c++)
@@ -110,10 +128,19 @@ export class FarmKit {
         );
     for (const [name, x, z, k] of equipment) {
       const item = this.put(name, x, z, k);
-      if (name === 'brouette') item.rotation.y = 0.9;
+      this.props.push(item);
     }
     this.ready = true;
     view.installKit(this);
+  }
+  private props: TransformNode[] = [];
+  sync(fixtures: Fixture[]) {
+    this.props.forEach((node, i) => {
+      const f = fixtures[i];
+      node.position.set(f.x, 0, f.z);
+      node.rotation.y =
+        (equipment[i][0] === 'brouette' ? 0.9 : 0) + (f.turn * Math.PI) / 2;
+    });
   }
   show(visible: boolean) {
     this.root.setEnabled(visible);

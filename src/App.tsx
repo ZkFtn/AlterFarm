@@ -1,3 +1,4 @@
+import { Layout } from './ui/Layout';
 import { Pasture } from './ui/Pasture';
 import { Planner } from './ui/Planner';
 import { recover, persist } from './persistence/session';
@@ -7,6 +8,7 @@ import { FarmActions } from './ui/FarmActions';
 import {
   Sprout,
   Hammer,
+  Move,
   PawPrint,
   Fence,
   RotateCcw,
@@ -43,6 +45,7 @@ const storage: StorageAdapter = {
   remove: (key) => localStorage.removeItem(key),
 };
 export default function App() {
+  const [layout, setLayout] = useState(false);
   const [yard, setYard] = useState(false);
   const [editing, edit] = useState(false);
   const [saveError, fail] = useState(false);
@@ -70,6 +73,7 @@ export default function App() {
     };
   }, [state, colors]);
   const closePlan = () => {
+    setLayout(false);
     edit(false);
     try {
       persist(storage, state, colors);
@@ -281,7 +285,15 @@ export default function App() {
           }}
         />
       )}
-      {editing && !yard && sceneRef.current && (
+      {editing && layout && sceneRef.current && (
+        <Layout
+          view={sceneRef.current}
+          state={state}
+          colors={colors}
+          done={closePlan}
+        />
+      )}
+      {editing && !layout && !yard && sceneRef.current && (
         <Planner
           view={sceneRef.current}
           state={state}
@@ -317,7 +329,19 @@ export default function App() {
           <footer>
             <nav>
               <button
-                aria-pressed="true"
+                onClick={() => {
+                  if (sceneRef.current) {
+                    void handleRealitySelect('normal');
+                    setLayout(true);
+                    edit(true);
+                  }
+                }}
+              >
+                <Move size={19} />
+                Déplacer
+              </button>
+              <button
+                aria-pressed="false"
                 onClick={() => {
                   if (sceneRef.current) {
                     void handleRealitySelect('normal');
@@ -347,7 +371,7 @@ export default function App() {
             </nav>
             <p>
               {locale === 'fr'
-                ? 'ZQSD / WASD · Marcher    E · Agir    B · Sac    Molette · Zoom'
+                ? 'Clic · Marcher ou cultiver    ZQSD / WASD · Marcher    E · Agir    B · Sac'
                 : 'WASD · Walk    E · Interact    B · Bag    Wheel · Zoom'}
             </p>
           </footer>

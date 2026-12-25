@@ -25,3 +25,9 @@
 - Suppression du suivi du personnage. Les animaux restent sur la case choisie et conservent leur orientation.
 - Ajout d’une réserve et du tracé de clôtures en ligne ou en rectangle, avec annulation et validation groupée.
 - Migration v3 des animaux, de la progression et des clôtures. Collecte individuelle dans Élevage et maintien des actions de la grange.
+
+## P2 · Vue en diagonale et commandes à la souris
+
+- Déplacement direct des bâtiments, des animaux placés et de sept accessoires. Migration des sauvegardes vers la version 4 pour conserver la disposition des accessoires.
+- Déplacement du fermier au clic et action à l’arrivée sur une parcelle. Le clavier interrompt le trajet.
+- Ombres de contact partagées et chemins pavés sur les cinq tronçons de la ferme.

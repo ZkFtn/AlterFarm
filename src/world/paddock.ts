@@ -1,10 +1,17 @@
+import { extent } from '../core/equipment';
 import type { GameState, AnimalState, Vec3, Fence } from '../core';
 import { species, trace, fenceDistance } from '../core/pasture';
 import { MAP_CATALOG as map } from '../data';
-import { extraTrees, rails, equipment } from './walk';
+import { extraTrees, rails } from './walk';
 import { door, specs } from './placement';
 
-export function clearSite(s: GameState, x: number, z: number, r: number) {
+export function clearSite(
+  s: GameState,
+  x: number,
+  z: number,
+  r: number,
+  skip = -1,
+) {
   if (Math.max(Math.abs(x), Math.abs(z)) + r > 28.5) return false;
   const touches = (a: number, b: number, w: number, d = w) =>
     Math.abs(a - x) < w + r && Math.abs(b - z) < d + r;
@@ -21,7 +28,9 @@ export function clearSite(s: GameState, x: number, z: number, r: number) {
     rails.some(([a, b, t]) =>
       touches((a + b) / 2, t, (b - a) / 2 + 0.16, 0.16),
     ) ||
-    equipment.some(([, a, b, , w, d]) => touches(a, b, w, d))
+    s.fixtures.some(
+      (f, i) => i !== skip && touches(f.x, f.z, ...extent(i, f.turn)),
+    )
   )
     return false;
   if (

@@ -1,3 +1,7 @@
+import { contacts } from './contact';
+import { destination } from './destination';
+import { layoutMode, type LayoutStatus } from './layoutMode';
+import type { Paint } from '../world/placement';
 import { FarmKit } from './kit';
 
 import { herd } from './herd';
@@ -41,9 +45,9 @@ export interface SceneCallbacks {
   onContextRestored?: () => void;
 }
 
-const DEFAULT_CAMERA_ALPHA = -Math.PI * 0.43;
-const DEFAULT_CAMERA_BETA = Math.PI * 0.364;
-const DEFAULT_CAMERA_RADIUS = 22;
+const DEFAULT_CAMERA_ALPHA = -Math.PI * 0.385;
+const DEFAULT_CAMERA_BETA = Math.PI * 0.312;
+const DEFAULT_CAMERA_RADIUS = 25;
 
 export class AlterfarmVerificationScene {
   private readonly canvas: HTMLCanvasElement;
@@ -70,6 +74,8 @@ export class AlterfarmVerificationScene {
   private contextRestoredHandler: () => void;
   private disposed = false;
   public yard?: GameState;
+  public onPlot?: () => void;
+  private navigation: ReturnType<typeof destination>;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -189,9 +195,23 @@ export class AlterfarmVerificationScene {
     void kit.load(this.realityRenderer).catch((e) => {
       if (!this.disposed) console.warn('Kit indisponible', e);
     });
+    const shade = contacts(this.scene);
     const field = new Field(this.scene, kit);
     const animals = herd(this.scene, this.shadowGenerator, this.assetManager);
-    const animate = farmer(this.scene, this.shadowGenerator, state);
+    this.navigation = destination(
+      this.scene,
+      this.camera,
+      canvas,
+      state,
+      () => !!(this.inMenu || this.plan || this.layout || state.clock.paused),
+      () => this.onPlot?.(),
+    );
+    const animate = farmer(
+      this.scene,
+      this.shadowGenerator,
+      state,
+      this.navigation.advance,
+    );
     const swarm = new Atelier();
     const rng = createSeededRng(107);
     for (let i = 0; i < 160; i++) {
@@ -233,8 +253,10 @@ export class AlterfarmVerificationScene {
         time,
         state.clock.paused || this.reducedMotion,
       );
+      shade(this.yard ?? state);
+      kit.sync((this.yard ?? state).fixtures);
       field.sync(state);
-      if (!this.plan)
+      if (!this.plan && !this.layout)
         this.camera.target.set(
           player.x - 3 * Math.cos(this.camera.alpha),
           this.viewHeight,
@@ -330,6 +352,29 @@ export class AlterfarmVerificationScene {
     this.reducedMotion = reduced;
   }
 
+  layout?: ReturnType<typeof layoutMode>;
+  startLayout(
+    state: GameState,
+    colors: Paint,
+    report: (s: LayoutStatus) => void,
+  ) {
+    this.layout = layoutMode(
+      this.scene,
+      this.camera,
+      this.canvas,
+      state,
+      (s) => {
+        this.yard = s;
+        this.realityRenderer.arrange(s.buildings, colors);
+      },
+      report,
+    );
+  }
+  stopLayout() {
+    this.layout?.close();
+    this.layout = undefined;
+    this.yard = undefined;
+  }
   public plan?: ReturnType<typeof openPlan>;
   startPlan(choose: Parameters<typeof openPlan>[4]) {
     this.plan = openPlan(
@@ -347,6 +392,7 @@ export class AlterfarmVerificationScene {
   private viewHeight = 1.85;
   public inMenu = false;
   public visit(stop: Stop | 'pasture', state: GameState) {
+    this.navigation.cancel();
     if (stop === 'pasture') {
       this.resetCamera();
       Object.assign(state.player.position, { x: 8, z: -7.8 });
@@ -388,6 +434,7 @@ export class AlterfarmVerificationScene {
 
   public dispose(): void {
     if (this.disposed) return;
+    this.stopLayout();
     this.stopPlan();
     this.disposed = true;
     this.resizeObserver?.disconnect();

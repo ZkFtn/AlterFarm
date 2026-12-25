@@ -1,13 +1,8 @@
+import { extent } from '../core/equipment';
 import { species, occupied } from '../core/pasture';
 import type { BuildingState, GameState, Vec3 } from '../core';
 import { MAP_CATALOG as map } from '../data';
-import {
-  extraTrees,
-  rails,
-  canWalk,
-  equipment,
-  clearOfEquipment,
-} from './walk';
+import { extraTrees, rails, canWalk, clearOfEquipment } from './walk';
 
 export const finishes = [
   '',
@@ -90,12 +85,17 @@ export function blocked(
       ))
   )
     return 'Élevage';
-  if (home) return '';
+  if (
+    home &&
+    (restoring ||
+      !state.fixtures.some((f, i) => hits(f.x, f.z, ...extent(i, f.turn))))
+  )
+    return '';
   const entry = door({ ...b, position });
   if (
     !restoring &&
-    (equipment.some(([, px, pz, , w, d]) => hits(px, pz, w, d)) ||
-      !clearOfEquipment(entry.x, entry.z))
+    (state.fixtures.some((f, i) => hits(f.x, f.z, ...extent(i, f.turn))) ||
+      !clearOfEquipment(entry.x, entry.z, state.fixtures))
   )
     return 'Équipement';
   if (hits(-3.65, -5.25, 7.6, 5.05)) return 'Champs';

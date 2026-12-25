@@ -109,6 +109,7 @@ export interface GameState {
   plots: PlotState[];
   animals: AnimalState[];
   fences: Fence[];
+  fixtures: import('./equipment').Fixture[];
   buildings: BuildingState[];
   clock: ClockState;
   reality: RealityState;

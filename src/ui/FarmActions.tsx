@@ -94,6 +94,8 @@ export function FarmActions({
     }
   };
   useEffect(() => {
+    const view = scene.current;
+    if (view) view.onPlot = interact;
     const key = (e: KeyboardEvent) => {
       if (e.repeat || debug || e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
@@ -102,7 +104,10 @@ export function FarmActions({
       else if (k === 'e') panel ? setPanel(null) : interact();
     };
     window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
+    return () => {
+      if (view) view.onPlot = undefined;
+      window.removeEventListener('keydown', key);
+    };
   });
   if (debug) return null;
   function visit(stop: Stop) {

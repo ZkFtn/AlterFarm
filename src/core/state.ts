@@ -1,9 +1,10 @@
+import { initialFixtures } from './equipment';
 import { reserves, starterFences } from './pasture';
 import itemsCatalog from '../data/items.json';
 import mapCatalog from '../data/map.json';
 import type { GameState, PlotState } from './types';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export function createInitialPlots(): PlotState[] {
   const { columns, initialRows, expandableRows } = mapCatalog.plotGrid;
@@ -59,6 +60,7 @@ export function createInitialGameState(): GameState {
       ...reserves(),
     ],
     fences: starterFences(),
+    fixtures: initialFixtures(),
     buildings: mapCatalog.buildings.map((b) => ({
       id: b.id,
       logicalId: b.logicalId as

@@ -11,6 +11,7 @@ export function farmer(
   scene: Scene,
   shadow: ShadowGenerator,
   state: GameState,
+  advance: (dt: number, manual: boolean) => void,
 ) {
   const p = state.player.position;
   const root = new TransformNode('farmer', scene),
@@ -89,6 +90,7 @@ export function farmer(
       speed = (dt * 4.5) / (Math.hypot(f, r) || 1);
     const x = p.x,
       z = p.z;
+    advance(dt, !!(f || r));
     walk(p, (-a * f - b * r) * speed, (-b * f + a * r) * speed, state);
     const distance = Math.hypot(p.x - x, p.z - z);
     if (distance) root.rotation.y = Math.atan2(x - p.x, z - p.z);

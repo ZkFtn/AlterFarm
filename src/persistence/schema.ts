@@ -1,3 +1,4 @@
+import { initialFixtures, equipment } from '../core/equipment';
 import { species, reserves, starterFences } from '../core/pasture';
 import { SCHEMA_VERSION } from '../core/state';
 import type { GameState, RealityId } from '../core/types';
@@ -108,6 +109,25 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
       fences: starterFences(),
     });
   }
+  if (candidate.schemaVersion === 3)
+    return validateGameState({
+      ...candidate,
+      schemaVersion: 4,
+      fixtures: initialFixtures(),
+    });
+  if (
+    !Array.isArray(candidate.fixtures) ||
+    candidate.fixtures.length !== equipment.length ||
+    candidate.fixtures.some(
+      (f) =>
+        !f ||
+        ![f.x, f.z].every((v) => Number.isFinite(v) && Math.abs(v) <= 28) ||
+        !Number.isInteger(f.turn) ||
+        f.turn < 0 ||
+        f.turn > 3,
+    )
+  )
+    return { ok: false, errors: ['Invalid fixtures'] };
   if (
     !Array.isArray(candidate.fences) ||
     candidate.fences.length > 512 ||

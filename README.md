@@ -2,7 +2,8 @@
 
 La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les cultures, le commerce, l’aménagement et l’élevage utilisent la même partie.
 
-- Marcher avec ZQSD, WASD ou les flèches.
+- Cliquer au sol pour marcher. Cliquer sur une parcelle pour la rejoindre et effectuer la prochaine action. Les touches ZQSD, WASD ou les flèches reprennent la main immédiatement.
+- Ouvrir **Déplacer** pour la vue en diagonale. Glisser le sol pour cadrer la ferme et utiliser la molette pour zoomer. Saisir un bâtiment, un animal placé ou un des sept objets du kit à la souris, ou le choisir dans la liste. Relâcher sur une case libre ou cliquer pour poser. R tourne les objets et animaux par quart de tour. Échap relâche la sélection. **Valider** enregistre le plan, **Annuler** l’abandonne.
 - Faire glisser la souris pour tourner et utiliser la molette pour zoomer. R rétablit la vue de départ autour du personnage.
 - Utiliser **Aménager** pour déplacer la maison, le marché ou la grange. Choisir une case verte, ajuster avec les flèches, sélectionner une couleur et confirmer avec **Placer**. Échap annule.
 - Ouvrir le diagnostic avec le bouton des réglages et revenir avec Échap. Ajouter `?quality=low` à l’adresse pour démarrer sans ombres dynamiques ni lucioles.
@@ -11,7 +12,7 @@ La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les culture
 
 Dans **Aménager**, choisir la maison ou la grange, puis la pastille **3D** pour prévisualiser le modèle du kit. **Placer** le confirme. Les autres couleurs rétablissent le bâtiment personnalisable.
 
-Les sauvegardes v1 et v2 passent à la version 3 au premier chargement. Les animaux déjà achetés gardent leur place et leur progression. Les parties v1 reçoivent aussi trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
+Les sauvegardes v1 à v3 passent à la version 4 au premier chargement. Les animaux déjà achetés gardent leur place et leur progression. Les parties v1 reçoivent aussi trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
 
 ## Première récolte
 
