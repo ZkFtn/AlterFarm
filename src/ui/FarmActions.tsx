@@ -1,7 +1,7 @@
 import { HerdPanel } from './HerdPanel';
 import { tickHerd } from '../systems/herd';
 import { useState, useEffect, useReducer, type RefObject } from 'react';
-import { Wheat, Warehouse, Store, Coins, X } from 'lucide-react';
+import { Grid2X2, Wheat, Warehouse, Store, Coins, X } from 'lucide-react';
 import {
   FixedStepClock,
   type GameState,
@@ -31,6 +31,7 @@ export function FarmActions({
   registry: RealityRegistry;
   debug: boolean;
 }) {
+  const [brush, setBrush] = useState(false);
   const [seed, setSeed] = useState<CropId>('carrot');
   const [panel, setPanel] = useState<'barn' | 'market' | 'bag' | null>(null);
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -84,6 +85,9 @@ export function FarmActions({
       if (view) view.inMenu = false;
     };
   }, [scene, panel]);
+  useEffect(() => {
+    scene.current?.setBrush(brush, seed);
+  }, [brush, seed, scene, debug]);
   const interact = () => {
     const here = nearby(state);
     if (here === 'barn' || here === 'market') setPanel(here);
@@ -99,8 +103,10 @@ export function FarmActions({
     const key = (e: KeyboardEvent) => {
       if (e.repeat || debug || e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
-      if (k === 'escape') setPanel(null);
-      else if (k === 'b') setPanel(panel ? null : 'bag');
+      if (k === 'escape') {
+        if (panel) setPanel(null);
+        else setBrush(false);
+      } else if (k === 'b') setPanel(panel ? null : 'bag');
       else if (k === 'e') panel ? setPanel(null) : interact();
     };
     window.addEventListener('keydown', key);
@@ -111,6 +117,7 @@ export function FarmActions({
   });
   if (debug) return null;
   function visit(stop: Stop) {
+    setBrush(false);
     scene.current?.visit(stop, state);
     setPanel(null);
     refresh();
@@ -155,6 +162,13 @@ export function FarmActions({
         <button onClick={() => visit('market')}>
           <Store />
           {fr ? 'Marché' : 'Market'}
+        </button>
+        <button
+          aria-pressed={brush}
+          aria-label={fr ? 'Cultiver 2 × 2' : 'Farm 2 × 2'}
+          onClick={() => setBrush(!brush)}
+        >
+          <Grid2X2 />2 × 2
         </button>
       </section>
       {!panel && action && (

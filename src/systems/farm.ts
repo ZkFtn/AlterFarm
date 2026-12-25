@@ -137,3 +137,30 @@ export function tickFarm(s: GameState) {
     if (plot.progress === 1) plot.stage = 'mature';
   }
 }
+
+// A stroke only repeats the action requested on its first tile.
+export function fieldStroke(s: GameState, first: PlotState, seed: CropId) {
+  if (!first.unlocked || first.stage === 'growing') return [];
+  const limit =
+    first.stage === 'prepared'
+      ? (s.player.inventory[crop(seed).seedItemId] ?? 0)
+      : 4;
+  const { row, col } = first.cell;
+  return [
+    [0, 0],
+    [0, 1],
+    [1, 1],
+    [1, 0],
+  ]
+    .flatMap(([dr, dc]) => {
+      const match = s.plots.find(
+        (p) =>
+          p.unlocked &&
+          p.cell.row === row + dr &&
+          p.cell.col === col + dc &&
+          p.stage === first.stage,
+      );
+      return match ? [match] : [];
+    })
+    .slice(0, limit);
+}

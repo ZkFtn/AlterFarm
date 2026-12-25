@@ -503,3 +503,5 @@
     transform: none;
   }
 }
+.travel button[aria-pressed="true"] { background: #ffdb89; color: #142b2b; }
+.travel button[aria-pressed="true"] svg { color: inherit; }

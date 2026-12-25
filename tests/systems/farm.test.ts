@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createInitialGameState, SIMULATION_HZ } from '../../src/core';
 import {
   crop,
+  fieldStroke,
+  center,
   nearby,
   stops,
   tend,
@@ -59,5 +61,49 @@ describe('Farm actions', () => {
     expect(trade(s, 'corn', 'buy', 16)).toBe(true);
     expect(s.player.coins).toBe(0);
     expect(s.player.inventory['seed.corn']).toBe(22);
+  });
+});
+
+describe('2 × 2 field work', () => {
+  it('walks the perimeter, skips locked or different stages, and clips at the edge', () => {
+    const s = createInitialGameState();
+    const first = s.plots.find((p) => p.cell.row === 0 && p.cell.col === 0)!;
+    const group = fieldStroke(s, first, 'carrot');
+    expect(group.map((p) => [p.cell.row, p.cell.col])).toEqual([
+      [0, 0],
+      [0, 1],
+      [1, 1],
+      [1, 0],
+    ]);
+    group[1].unlocked = false;
+    group[2].stage = 'prepared';
+    expect(fieldStroke(s, first, 'carrot')).toEqual([first, group[3]]);
+    const corner = s.plots.find((p) => p.cell.row === 3 && p.cell.col === 5)!;
+    expect(fieldStroke(s, corner, 'carrot')).toEqual([corner]);
+  });
+  it('previews only available seeds and spends one per arrival', () => {
+    const s = createInitialGameState(),
+      first = s.plots[0],
+      item = crop('carrot').seedItemId;
+    for (const p of s.plots) p.stage = 'prepared';
+    s.player.inventory[item] = 2;
+    const jobs = fieldStroke(s, first, 'carrot');
+    expect(jobs).toHaveLength(2);
+    expect(s.player.inventory[item]).toBe(2);
+    for (const p of jobs) {
+      Object.assign(s.player.position, center(p));
+      expect(tend(s, 'carrot')).toBe(true);
+    }
+    expect(s.player.inventory[item]).toBe(0);
+    expect(
+      fieldStroke(
+        s,
+        s.plots.find((p) => p.stage === 'prepared')!,
+        'carrot',
+      ),
+    ).toEqual([]);
+    expect(fieldStroke(s, first, 'carrot')).toEqual(jobs);
+    first.stage = 'growing';
+    expect(fieldStroke(s, first, 'carrot')).toEqual([]);
   });
 });

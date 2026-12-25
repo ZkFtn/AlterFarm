@@ -391,6 +391,11 @@ export class AlterfarmVerificationScene {
   }
   private viewHeight = 1.85;
   public inMenu = false;
+  public setBrush(active: boolean, seed: import('../core').CropId) {
+    this.navigation.setBrush(active, seed);
+    if (active) this.camera.radius = Math.max(19, this.camera.radius);
+  }
+
   public visit(stop: Stop | 'pasture', state: GameState) {
     this.navigation.cancel();
     if (stop === 'pasture') {

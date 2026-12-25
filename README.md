@@ -3,6 +3,7 @@
 La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les cultures, le commerce, l’aménagement et l’élevage utilisent la même partie.
 
 - Cliquer au sol pour marcher. Cliquer sur une parcelle pour la rejoindre et effectuer la prochaine action. Les touches ZQSD, WASD ou les flèches reprennent la main immédiatement.
+- Dans **Champs**, activer **2 × 2**. Survoler une parcelle pour voir en vert les cases compatibles, puis cliquer pour les travailler à pied. Le contour doré indique le travail restant. Une tournée répète un seul geste (préparer, semer, arroser ou récolter) et respecte le stock de graines. Échap quitte le mode.
 - Ouvrir **Déplacer** pour la vue en diagonale. Glisser le sol pour cadrer la ferme et utiliser la molette pour zoomer. Saisir un bâtiment, un animal placé ou un des sept objets du kit à la souris, ou le choisir dans la liste. Relâcher sur une case libre ou cliquer pour poser. R tourne les objets et animaux par quart de tour. Échap relâche la sélection. **Valider** enregistre le plan, **Annuler** l’abandonne.
 - Faire glisser la souris pour tourner et utiliser la molette pour zoomer. R rétablit la vue de départ autour du personnage.
 - Utiliser **Aménager** pour déplacer la maison, le marché ou la grange. Choisir une case verte, ajuster avec les flèches, sélectionner une couleur et confirmer avec **Placer**. Échap annule.
