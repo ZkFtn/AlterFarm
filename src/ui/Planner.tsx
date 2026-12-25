@@ -66,17 +66,23 @@ export function Planner({
         ))}
       </div>
       <div className="swatches">
-        {finishes.map((v, i) => (
+        {finishes.slice(0, index === 2 ? 5 : 6).map((v, i) => (
           <button
             key={v}
             style={{
               background:
                 v || 'linear-gradient(135deg,#ca5236 50%,#fff1ba 50%)',
             }}
-            title={['Origine', 'Sauge', 'Bleu', 'Prune', 'Miel'][i]}
+            title={
+              ['Origine', 'Sauge', 'Bleu', 'Prune', 'Miel', 'Modèle du kit'][i]
+            }
             aria-pressed={(paint[b.id] ?? 0) === i}
             onClick={() => color({ ...paint, [b.id]: i })}
-          />
+          >
+            {i === 5 ? (
+              <span style={{ color: '#402d16', fontSize: 11 }}>3D</span>
+            ) : null}
+          </button>
         ))}
       </div>
       <div className="planbase">

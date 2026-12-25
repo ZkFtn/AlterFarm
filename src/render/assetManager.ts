@@ -62,11 +62,17 @@ export class AssetManager {
       const container = await pending;
       this.inFlight.delete(assetId);
 
-      if (signal?.aborted) {
+      if (this.scene.isDisposed || signal?.aborted) {
         container.dispose();
         throw new DOMException('Asset load cancelled', 'AbortError');
       }
 
+      const shared = this.cache.get(assetId);
+      if (shared) {
+        shared.refCount++;
+        shared.groups.add(groupKey);
+        return shared.container;
+      }
       this.cache.set(assetId, {
         assetId,
         container,

@@ -19,12 +19,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 7.5, "height": 6.2, "depth": 6.5 },
+      "bounds": {
+        "width": 7.5,
+        "height": 6.2,
+        "depth": 6.5
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["hero", "signature", "p1"],
+      "tags": [
+        "hero",
+        "signature",
+        "p1"
+      ],
       "status": "proposed",
       "notes": "P1 utilise un modèle procédural dans src/render/cottage.ts. Ce GLB reste une option."
     },
@@ -45,12 +53,21 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 7.5, "height": 8.0, "depth": 6.5 },
+      "bounds": {
+        "width": 7.5,
+        "height": 8,
+        "depth": 6.5
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["hero", "signature", "fae", "p1"],
+      "tags": [
+        "hero",
+        "signature",
+        "fae",
+        "p1"
+      ],
       "status": "missing",
       "notes": "Doit respecter la même empreinte au sol que building.home.normal."
     },
@@ -71,12 +88,21 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 7.5, "height": 7.2, "depth": 6.5 },
+      "bounds": {
+        "width": 7.5,
+        "height": 7.2,
+        "depth": 6.5
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["hero", "signature", "prism", "p1"],
+      "tags": [
+        "hero",
+        "signature",
+        "prism",
+        "p1"
+      ],
       "status": "missing",
       "notes": "Silhouette ondulante distincte ; pas de distorsion intégrée au collider."
     },
@@ -97,12 +123,19 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 8.6, "height": 6.8, "depth": 7.0 },
+      "bounds": {
+        "width": 8.6,
+        "height": 6.8,
+        "depth": 7
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["building", "p1"],
+      "tags": [
+        "building",
+        "p1"
+      ],
       "status": "proposed",
       "notes": "Ancre fixe à droite de la ferme."
     },
@@ -123,12 +156,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 8.6, "height": 7.2, "depth": 7.0 },
+      "bounds": {
+        "width": 8.6,
+        "height": 7.2,
+        "depth": 7
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["building", "fae", "p3"],
+      "tags": [
+        "building",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante féerique de la grange."
     },
@@ -149,12 +190,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 8.6, "height": 7.8, "depth": 7.0 },
+      "bounds": {
+        "width": 8.6,
+        "height": 7.8,
+        "depth": 7
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["building", "prism", "p3"],
+      "tags": [
+        "building",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme avec étage visuellement suspendu au-dessus du socle fixe."
     },
@@ -175,12 +224,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 6.4, "height": 4.0, "depth": 4.2 },
+      "bounds": {
+        "width": 6.4,
+        "height": 4,
+        "depth": 4.2
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["building", "market", "p1"],
+      "tags": [
+        "building",
+        "market",
+        "p1"
+      ],
       "status": "proposed",
       "notes": "Point de vente au sud de la ferme."
     },
@@ -201,12 +258,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 6.4, "height": 4.6, "depth": 4.2 },
+      "bounds": {
+        "width": 6.4,
+        "height": 4.6,
+        "depth": 4.2
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["building", "fae", "p3"],
+      "tags": [
+        "building",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante féerique du marché."
     },
@@ -227,12 +292,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 6.4, "height": 4.8, "depth": 4.2 },
+      "bounds": {
+        "width": 6.4,
+        "height": 4.8,
+        "depth": 4.2
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["building", "prism", "p3"],
+      "tags": [
+        "building",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme du marché."
     },
@@ -253,12 +326,23 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.7, "height": 0.75, "depth": 0.7 },
+      "bounds": {
+        "width": 0.7,
+        "height": 0.75,
+        "depth": 0.7
+      },
       "scale": 1,
       "origin": "bottom-center",
-      "animations": ["idle", "walk"],
+      "animations": [
+        "idle",
+        "walk"
+      ],
       "lodPaths": [],
-      "tags": ["animal", "rigged", "p4"],
+      "tags": [
+        "animal",
+        "rigged",
+        "p4"
+      ],
       "status": "proposed",
       "notes": "Rig de référence à partager avec variantes."
     },
@@ -279,12 +363,23 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.75, "height": 0.85, "depth": 0.75 },
+      "bounds": {
+        "width": 0.75,
+        "height": 0.85,
+        "depth": 0.75
+      },
       "scale": 1,
       "origin": "bottom-center",
-      "animations": ["idle", "walk"],
+      "animations": [
+        "idle",
+        "walk"
+      ],
       "lodPaths": [],
-      "tags": ["animal", "fae", "p3"],
+      "tags": [
+        "animal",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Mêmes dimensions approximatives que animal.chicken.normal."
     },
@@ -305,12 +400,23 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.75, "height": 0.85, "depth": 0.75 },
+      "bounds": {
+        "width": 0.75,
+        "height": 0.85,
+        "depth": 0.75
+      },
       "scale": 1,
       "origin": "bottom-center",
-      "animations": ["idle", "walk"],
+      "animations": [
+        "idle",
+        "walk"
+      ],
       "lodPaths": [],
-      "tags": ["animal", "prism", "p3"],
+      "tags": [
+        "animal",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme."
     },
@@ -331,12 +437,23 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 1.4, "height": 1.55, "depth": 2.1 },
+      "bounds": {
+        "width": 1.4,
+        "height": 1.55,
+        "depth": 2.1
+      },
       "scale": 1,
       "origin": "bottom-center",
-      "animations": ["idle", "walk"],
+      "animations": [
+        "idle",
+        "walk"
+      ],
       "lodPaths": [],
-      "tags": ["animal", "rigged", "p4"],
+      "tags": [
+        "animal",
+        "rigged",
+        "p4"
+      ],
       "status": "proposed",
       "notes": "Rig de référence pour l'enclos bovin."
     },
@@ -357,12 +474,23 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 1.4, "height": 2.0, "depth": 2.1 },
+      "bounds": {
+        "width": 1.4,
+        "height": 2,
+        "depth": 2.1
+      },
       "scale": 1,
       "origin": "bottom-center",
-      "animations": ["idle", "walk"],
+      "animations": [
+        "idle",
+        "walk"
+      ],
       "lodPaths": [],
-      "tags": ["animal", "fae", "p3"],
+      "tags": [
+        "animal",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante féerique."
     },
@@ -383,12 +511,23 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 1.5, "height": 1.6, "depth": 2.1 },
+      "bounds": {
+        "width": 1.5,
+        "height": 1.6,
+        "depth": 2.1
+      },
       "scale": 1,
       "origin": "bottom-center",
-      "animations": ["idle", "walk"],
+      "animations": [
+        "idle",
+        "walk"
+      ],
       "lodPaths": [],
-      "tags": ["animal", "prism", "p3"],
+      "tags": [
+        "animal",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme."
     },
@@ -409,12 +548,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.9, "height": 1.5, "depth": 0.9 },
+      "bounds": {
+        "width": 0.9,
+        "height": 1.5,
+        "depth": 0.9
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "instanced", "p2"],
+      "tags": [
+        "crop",
+        "instanced",
+        "p2"
+      ],
       "status": "proposed",
       "notes": "Utiliser thin instances / instances légères."
     },
@@ -435,12 +582,21 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.9, "height": 1.6, "depth": 0.9 },
+      "bounds": {
+        "width": 0.9,
+        "height": 1.6,
+        "depth": 0.9
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "fae", "instanced", "p3"],
+      "tags": [
+        "crop",
+        "fae",
+        "instanced",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante féerique."
     },
@@ -461,12 +617,21 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.9, "height": 1.7, "depth": 0.9 },
+      "bounds": {
+        "width": 0.9,
+        "height": 1.7,
+        "depth": 0.9
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "prism", "instanced", "p3"],
+      "tags": [
+        "crop",
+        "prism",
+        "instanced",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme."
     },
@@ -487,12 +652,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.8, "height": 0.6, "depth": 0.8 },
+      "bounds": {
+        "width": 0.8,
+        "height": 0.6,
+        "depth": 0.8
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "instanced", "p2"],
+      "tags": [
+        "crop",
+        "instanced",
+        "p2"
+      ],
       "status": "proposed",
       "notes": "3 stades de pousse."
     },
@@ -513,12 +686,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.8, "height": 0.8, "depth": 0.8 },
+      "bounds": {
+        "width": 0.8,
+        "height": 0.8,
+        "depth": 0.8
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "fae", "p3"],
+      "tags": [
+        "crop",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante féerique."
     },
@@ -539,12 +720,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.8, "height": 0.9, "depth": 0.8 },
+      "bounds": {
+        "width": 0.8,
+        "height": 0.9,
+        "depth": 0.8
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "prism", "p3"],
+      "tags": [
+        "crop",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme."
     },
@@ -565,12 +754,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.9, "height": 1.1, "depth": 0.9 },
+      "bounds": {
+        "width": 0.9,
+        "height": 1.1,
+        "depth": 0.9
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "instanced", "p2"],
+      "tags": [
+        "crop",
+        "instanced",
+        "p2"
+      ],
       "status": "proposed",
       "notes": "3 stades de pousse."
     },
@@ -591,12 +788,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.9, "height": 1.1, "depth": 0.9 },
+      "bounds": {
+        "width": 0.9,
+        "height": 1.1,
+        "depth": 0.9
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "fae", "p3"],
+      "tags": [
+        "crop",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante féerique."
     },
@@ -617,12 +822,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 0.9, "height": 1.2, "depth": 0.9 },
+      "bounds": {
+        "width": 0.9,
+        "height": 1.2,
+        "depth": 0.9
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["crop", "prism", "p3"],
+      "tags": [
+        "crop",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Variante Prisme."
     },
@@ -643,12 +856,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 4.0, "height": 5.8, "depth": 4.0 },
+      "bounds": {
+        "width": 4,
+        "height": 5.8,
+        "depth": 4
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["tree", "thin-instanced", "p1"],
+      "tags": [
+        "tree",
+        "thin-instanced",
+        "p1"
+      ],
       "status": "proposed",
       "notes": "Instancing recommandé en bordure de carte."
     },
@@ -669,12 +890,20 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 4.2, "height": 6.4, "depth": 4.2 },
+      "bounds": {
+        "width": 4.2,
+        "height": 6.4,
+        "depth": 4.2
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["tree", "fae", "p3"],
+      "tags": [
+        "tree",
+        "fae",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Lanternes émissives douces sans flash."
     },
@@ -695,14 +924,1486 @@
       "sizeBytes": null,
       "triangleCount": null,
       "textureSizes": [],
-      "bounds": { "width": 4.4, "height": 6.8, "depth": 4.4 },
+      "bounds": {
+        "width": 4.4,
+        "height": 6.8,
+        "depth": 4.4
+      },
       "scale": 1,
       "origin": "bottom-center",
       "animations": [],
       "lodPaths": [],
-      "tags": ["tree", "prism", "p3"],
+      "tags": [
+        "tree",
+        "prism",
+        "p3"
+      ],
       "status": "missing",
       "notes": "Ramure géométrique prismatique."
+    },
+    {
+      "assetId": "ferme.arrosoir",
+      "logicalId": "prop.arrosoir",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "arrosoir",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "arrosoir.glb",
+      "localPath": "/assets/ferme/arrosoir.glb",
+      "sha256": "3d700e71bf91b23462463a2b920d3fd895c9650d1c090270933fbdfe9c6c765f",
+      "sizeBytes": 114488,
+      "triangleCount": 784,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.15288,
+        "height": 0.64463,
+        "depth": 0.486
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 871f1c234125a1405e5b3b0eb079eab0222dd41e29072a1e05cc216d71a44038"
+    },
+    {
+      "assetId": "ferme.ble-stade-1",
+      "logicalId": "crop.ble-stade-1",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "ble-stade-1",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "ble-stade-1.glb",
+      "localPath": "/assets/ferme/ble-stade-1.glb",
+      "sha256": "cfc7df33c252d2532dc8b9e704c6a60f5880fa8abbb9661f3481bec398bee8c5",
+      "sizeBytes": 112852,
+      "triangleCount": 768,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.70683,
+        "height": 0.16547,
+        "depth": 1.77454
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 1b8535f609f765878fc05717e91b0d4e4720f9c10420446accc29dfbcb95bf97"
+    },
+    {
+      "assetId": "ferme.ble-stade-2",
+      "logicalId": "crop.ble-stade-2",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "ble-stade-2",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "ble-stade-2.glb",
+      "localPath": "/assets/ferme/ble-stade-2.glb",
+      "sha256": "d00050b31a1bc64618f730cf334b342ed21bb1cccfb16699f0290952ee63203c",
+      "sizeBytes": 112852,
+      "triangleCount": 768,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.8245399999999998,
+        "height": 0.44166,
+        "depth": 1.92211
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original b701f506b924c65d69f794baacaa4c5a52cec9ea3ab9cd26f3bed940cc3886f6"
+    },
+    {
+      "assetId": "ferme.ble-stade-3",
+      "logicalId": "crop.ble-stade-3",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "ble-stade-3",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "ble-stade-3.glb",
+      "localPath": "/assets/ferme/ble-stade-3.glb",
+      "sha256": "fd1f9bdc78829b8e5682e447d5a11d7db28bd02db63a3e3e0ec24c5557b27539",
+      "sizeBytes": 181968,
+      "triangleCount": 1408,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 2.04491,
+        "height": 1.03461,
+        "depth": 2.17184
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 8f7ece08f5e9b5277f42dc2dc12f4a877c9a570e4cba01bac760c5aca6a4d90c"
+    },
+    {
+      "assetId": "ferme.botte-de-foin",
+      "logicalId": "prop.botte-de-foin",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "botte-de-foin",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "botte-de-foin.glb",
+      "localPath": "/assets/ferme/botte-de-foin.glb",
+      "sha256": "70f1ee2b2c64ac5ec6caff0d0d821d8dba922290b0d52d31f6deb23488164e47",
+      "sizeBytes": 270904,
+      "triangleCount": 2232,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 0.83518,
+        "height": 0.99466,
+        "depth": 1.01
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 170cc74feef94c52d871a104cbe120ac7c74d2028b37865808ef01e3702541f1"
+    },
+    {
+      "assetId": "ferme.brouette",
+      "logicalId": "prop.brouette",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "brouette",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "brouette.glb",
+      "localPath": "/assets/ferme/brouette.glb",
+      "sha256": "86b44163819c8993e3c6f884438ef597c8cf9c19551a2cafe3e6bf52a08e687f",
+      "sizeBytes": 58736,
+      "triangleCount": 268,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 0.80808,
+        "height": 0.70336,
+        "depth": 1.6807500000000002
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original b0bcc29a429d7acf841415f554f5cac0004c3a5f446579d6d9c64eaa6e69160a"
+    },
+    {
+      "assetId": "ferme.caisse-recolte",
+      "logicalId": "prop.caisse-recolte",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "caisse-recolte",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "caisse-recolte.glb",
+      "localPath": "/assets/ferme/caisse-recolte.glb",
+      "sha256": "2565e7b16360d634108915fe36e1ab4473f7f2ac41c5f0d9d13fc6d224ea6ae1",
+      "sizeBytes": 69104,
+      "triangleCount": 364,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 0.962,
+        "height": 0.67527,
+        "depth": 0.729
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 286890366f2b6eb7d6c24553a460ff1836f97f923a88cbf26210dc5483ef1d2d"
+    },
+    {
+      "assetId": "ferme.carotte-stade-1",
+      "logicalId": "crop.carotte-stade-1",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "carotte-stade-1",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "carotte-stade-1.glb",
+      "localPath": "/assets/ferme/carotte-stade-1.glb",
+      "sha256": "e6b73f499c62f8ae5e1fc9208df4f4e4f1d17ea4b35be3435a4a9dcbef9f72e9",
+      "sizeBytes": 61012,
+      "triangleCount": 288,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.60039,
+        "height": 0.11399000000000001,
+        "depth": 1.50724
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 2b2100fe94ced0fdb4c80cb72bab5edd3858caa3757e42ffd8a590689b0c5352"
+    },
+    {
+      "assetId": "ferme.carotte-stade-2",
+      "logicalId": "crop.carotte-stade-2",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "carotte-stade-2",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "carotte-stade-2.glb",
+      "localPath": "/assets/ferme/carotte-stade-2.glb",
+      "sha256": "1a71d161176b5ca294396af7023056aef5c3c851503f092ec0e2cc4ca5ce85b9",
+      "sizeBytes": 97304,
+      "triangleCount": 624,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.7577099999999999,
+        "height": 0.34413,
+        "depth": 1.6832
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 898aba898a4b8a75a25a61820fe1dcef2013319ea6375cfe95589b6def6117d9"
+    },
+    {
+      "assetId": "ferme.carotte-stade-3",
+      "logicalId": "crop.carotte-stade-3",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "carotte-stade-3",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "carotte-stade-3.glb",
+      "localPath": "/assets/ferme/carotte-stade-3.glb",
+      "sha256": "1e12fe205db44ed0f85fc68780b23659ee786252069d7a3229896938ab858eb2",
+      "sizeBytes": 107672,
+      "triangleCount": 720,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.9178099999999998,
+        "height": 0.49141999999999997,
+        "depth": 1.9318300000000002
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 4a894e7d940d65d26c84d800a944fbc35340edfa0eb3ff5ede77709ca2caa849"
+    },
+    {
+      "assetId": "ferme.chemin-terre-paves-2m",
+      "logicalId": "prop.chemin-terre-paves-2m",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "chemin-terre-paves-2m",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "chemin-terre-paves-2m.glb",
+      "localPath": "/assets/ferme/chemin-terre-paves-2m.glb",
+      "sha256": "7787c5656a7d18db765499b757b120aea5080d606b868e3338028f68afc231f0",
+      "sizeBytes": 65588,
+      "triangleCount": 332,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 2,
+        "height": 0.11763,
+        "depth": 2
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 39c00781d9aa0838270c1611526a48a07f7e3d4923138339436b387700d0c229"
+    },
+    {
+      "assetId": "ferme.citrouille-stade-1",
+      "logicalId": "crop.citrouille-stade-1",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "citrouille-stade-1",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "citrouille-stade-1.glb",
+      "localPath": "/assets/ferme/citrouille-stade-1.glb",
+      "sha256": "7506eb829c924cbc7f1ccf32b331ee8584c605f5599bcb5b272a005e2dcfce54",
+      "sizeBytes": 40256,
+      "triangleCount": 96,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.29676,
+        "height": 0.10054,
+        "depth": 1.3632
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original b0fc69621ce2f3639f9a422db0134ef44bc8168d13a58beca5aaf8330b2993ef"
+    },
+    {
+      "assetId": "ferme.citrouille-stade-2",
+      "logicalId": "crop.citrouille-stade-2",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "citrouille-stade-2",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "citrouille-stade-2.glb",
+      "localPath": "/assets/ferme/citrouille-stade-2.glb",
+      "sha256": "066d0a6b45b9c22271fad6dfbae5b46b71218c0fc6a5528e21aa5350406b77e2",
+      "sizeBytes": 149132,
+      "triangleCount": 1104,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.78018,
+        "height": 0.22262,
+        "depth": 1.7938
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original c8ca00df782a9033692cbdc2d76822b8c6b246455a588c7e7d177c8ae2000f0c"
+    },
+    {
+      "assetId": "ferme.citrouille-stade-3",
+      "logicalId": "crop.citrouille-stade-3",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "citrouille-stade-3",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "citrouille-stade-3.glb",
+      "localPath": "/assets/ferme/citrouille-stade-3.glb",
+      "sha256": "2d7a61782354ee21388161f8a96733c1342250a1ff0330cc89127277a7053d66",
+      "sizeBytes": 152592,
+      "triangleCount": 1136,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.9885700000000002,
+        "height": 0.49064,
+        "depth": 1.9964300000000001
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original f4971fb5a38fe89d661a27cf3c6b8bc6a5d4c4ee14ecbe1d17ce6e0d4736ae12"
+    },
+    {
+      "assetId": "ferme.cloture-poteau",
+      "logicalId": "prop.cloture-poteau",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "cloture-poteau",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "cloture-poteau.glb",
+      "localPath": "/assets/ferme/cloture-poteau.glb",
+      "sha256": "879d4e49a7406b4498958e94b7a9ffe46d9d7941103f109f1ada25b95fcfa6b8",
+      "sizeBytes": 32364,
+      "triangleCount": 24,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 0.235,
+        "height": 1.153,
+        "depth": 0.254
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 485828db8eed3bfccb88a8fed1d7e311a4f0bbf1166dd88dbaab0e60b1f05ce0"
+    },
+    {
+      "assetId": "ferme.cloture-travee-2m",
+      "logicalId": "prop.cloture-travee-2m",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "cloture-travee-2m",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "cloture-travee-2m.glb",
+      "localPath": "/assets/ferme/cloture-travee-2m.glb",
+      "sha256": "e1d5dc721aa7034f6fa8a1e0592781b6bb77f355ba0f1070e0253906dd12753f",
+      "sizeBytes": 32356,
+      "triangleCount": 24,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 2,
+        "height": 0.5670000000000001,
+        "depth": 0.11
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original f663b7241694c0bcf42318b1196ecbf4666ad57de31db31dc26a26f6cf739181"
+    },
+    {
+      "assetId": "ferme.grange",
+      "logicalId": "building.grange",
+      "realityId": "normal",
+      "category": "building",
+      "name": "grange",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "grange.glb",
+      "localPath": "/assets/ferme/grange.glb",
+      "sha256": "8a1ad8c096a7498d918e9b165cfbc2e2de80aaec4840718755aadd5e31be38ed",
+      "sizeBytes": 235084,
+      "triangleCount": 1616,
+      "textureSizes": [
+        1024
+      ],
+      "bounds": {
+        "width": 7.12837,
+        "height": 6.595,
+        "depth": 8.325
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 958484de241d376c1888b337d3e3185e2eda71eb672e9140dd531bd1faa63c0e"
+    },
+    {
+      "assetId": "ferme.mais-stade-1",
+      "logicalId": "crop.mais-stade-1",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "mais-stade-1",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "mais-stade-1.glb",
+      "localPath": "/assets/ferme/mais-stade-1.glb",
+      "sha256": "f14995832ae624e8bf26ed63c3aaae4f946ef85e7f5b902690c53a40fdd5411f",
+      "sizeBytes": 76476,
+      "triangleCount": 432,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.4564300000000001,
+        "height": 0.20615,
+        "depth": 1.57677
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original b56ac2ce930ffae07e0093edace13bdf01fd0ec21ffeff7c736add2083cf448c"
+    },
+    {
+      "assetId": "ferme.mais-stade-2",
+      "logicalId": "crop.mais-stade-2",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "mais-stade-2",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "mais-stade-2.glb",
+      "localPath": "/assets/ferme/mais-stade-2.glb",
+      "sha256": "400b756865ea2b777449ef2bfe73ad78534764b7789643fb9b9f70d884ffcabd",
+      "sizeBytes": 84252,
+      "triangleCount": 504,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.7628400000000002,
+        "height": 0.66184,
+        "depth": 1.92785
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 57e95c9c437e256ede8c076aec962c56ef65e7af5a697ca2362f6ad6cd86d50d"
+    },
+    {
+      "assetId": "ferme.mais-stade-3",
+      "logicalId": "crop.mais-stade-3",
+      "realityId": "normal",
+      "category": "crop",
+      "name": "mais-stade-3",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "mais-stade-3.glb",
+      "localPath": "/assets/ferme/mais-stade-3.glb",
+      "sha256": "22813028c97013090294ba86b3c67d42a44156608c78deaf837a3d44e04308dc",
+      "sizeBytes": 197008,
+      "triangleCount": 1548,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 2.36944,
+        "height": 1.44619,
+        "depth": 2.48348
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original c6cea257699d9cb3216749aeab08e3851fb71c1ec95d2900466ed5a5e5b3bdf4"
+    },
+    {
+      "assetId": "ferme.maison",
+      "logicalId": "building.maison",
+      "realityId": "normal",
+      "category": "building",
+      "name": "maison",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "maison.glb",
+      "localPath": "/assets/ferme/maison.glb",
+      "sha256": "866e07a9502882d444b4f4e50d3064810ed25afe612f0af9b0be99ed32fa52cd",
+      "sizeBytes": 351524,
+      "triangleCount": 2596,
+      "textureSizes": [
+        1024
+      ],
+      "bounds": {
+        "width": 7.14052,
+        "height": 5.985,
+        "depth": 8.785
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 91e9ab68d5520bc4ce47ed6a879e3396a6ed1d94c6abc68399c03fc9f791c06e"
+    },
+    {
+      "assetId": "ferme.parcelle-labouree-2_6m",
+      "logicalId": "prop.parcelle-labouree-2_6m",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "parcelle-labouree-2_6m",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "parcelle-labouree-2_6m.glb",
+      "localPath": "/assets/ferme/parcelle-labouree-2_6m.glb",
+      "sha256": "9a5ca02b3ac148e2413b5556d8f582f001f93fb5b169f204cb6e15b00a3bea93",
+      "sizeBytes": 41460,
+      "triangleCount": 108,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 2.616,
+        "height": 0.195,
+        "depth": 2.6
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original f758cb76517c412457959becff6c51539b935bad952591d29c8954a92a11ef02"
+    },
+    {
+      "assetId": "ferme.pommier",
+      "logicalId": "tree.pommier",
+      "realityId": "normal",
+      "category": "tree",
+      "name": "pommier",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "pommier.glb",
+      "localPath": "/assets/ferme/pommier.glb",
+      "sha256": "634ce534dc09e6788e25fa0ae0f369ee077de7f272c32026428bef66a964d311",
+      "sizeBytes": 1513156,
+      "triangleCount": 2212,
+      "textureSizes": [
+        1024
+      ],
+      "bounds": {
+        "width": 3.47778,
+        "height": 4.1,
+        "depth": 3.07134
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original d45e7c1d1ba93d786fbb762b00e6c366779c36093d3f2cf6be65526dd6b36b1f"
+    },
+    {
+      "assetId": "ferme.portail-1_8m",
+      "logicalId": "prop.portail-1_8m",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "portail-1_8m",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "portail-1_8m.glb",
+      "localPath": "/assets/ferme/portail-1_8m.glb",
+      "sha256": "2d5b1869d280bb1accd0557348099e12890a8c9368cded451596d1afc2b0b18a",
+      "sizeBytes": 59176,
+      "triangleCount": 272,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.85277,
+        "height": 0.9299999999999999,
+        "depth": 0.222
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 59a04ac988e66d5cde155184657d957e16516c4548607a21280bc32b46e80af3"
+    },
+    {
+      "assetId": "ferme.puits",
+      "logicalId": "prop.puits",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "puits",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "puits.glb",
+      "localPath": "/assets/ferme/puits.glb",
+      "sha256": "044dd894b4b09c7ce4c05fe0c013a41fe9c07fef02ca9a00604ab68a05451f67",
+      "sizeBytes": 139068,
+      "triangleCount": 1012,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 1.85,
+        "height": 2.7655,
+        "depth": 1.78
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original ad2f3cba1d3a21724b055e7a2065bd47873019f6695f5fbe0c504899c53e9bac"
+    },
+    {
+      "assetId": "ferme.remorque-rouge",
+      "logicalId": "prop.remorque-rouge",
+      "realityId": "normal",
+      "category": "prop",
+      "name": "remorque-rouge",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "remorque-rouge.glb",
+      "localPath": "/assets/ferme/remorque-rouge.glb",
+      "sha256": "9dccf99b6b1a8a6c01a73cf0cc5aa8605572519922d0caa79a6fb184e63a6ac0",
+      "sizeBytes": 135780,
+      "triangleCount": 1432,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 2.038,
+        "height": 1.245,
+        "depth": 3.395
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original 5c8da304082f7d22d77349a50a1fad8486db63a0d72b5baf1783cefdfc1965ac"
+    },
+    {
+      "assetId": "ferme.silo",
+      "logicalId": "building.silo",
+      "realityId": "normal",
+      "category": "building",
+      "name": "silo",
+      "sourceUrl": "ALTERFARM-kit-ferme.zip",
+      "author": "Kit fourni par le propriétaire du projet",
+      "license": "Utilisation dans AlterFarm demandée par le fournisseur du kit",
+      "attribution": "ALTERFARM-kit-ferme",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "silo.glb",
+      "localPath": "/assets/ferme/silo.glb",
+      "sha256": "3f89e8cf84380a50e7324e536936e8c5f2962e6d844fb34d0116bc5f3ae6442d",
+      "sizeBytes": 176652,
+      "triangleCount": 1360,
+      "textureSizes": [
+        512
+      ],
+      "bounds": {
+        "width": 3.08,
+        "height": 6.435,
+        "depth": 3.0945
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "SHA-256 original fa4840e90b06089a28a0de25ba8badfdcfa8aa9bdfe72a89a1e4da2fb7b6c368"
+    },
+    {
+      "assetId": "ferme.Alpaca",
+      "logicalId": "animal.Alpaca",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Alpaca",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Alpaca.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Alpaca.glb",
+      "localPath": "/assets/ferme/Alpaca.glb",
+      "sha256": "776d97d958a68c31efedd211d8923b2944268afbbe13795b5fdb26bb01a5eeb7",
+      "sizeBytes": 629444,
+      "triangleCount": 2060,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.2655378319323058,
+        "height": 5.40258213877678,
+        "depth": 4.299389757215979
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 7af78b392e3ce2a03e1a6ed0cee090ab95fadfca55f05e2978c1a590b05f0796"
+    },
+    {
+      "assetId": "ferme.Bull",
+      "logicalId": "animal.Bull",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Bull",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Bull.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Bull.glb",
+      "localPath": "/assets/ferme/Bull.glb",
+      "sha256": "840778f91ae9162ad0ef18bf5a07727a938282d8d382d5d3fa3b4a2f87dc8fb0",
+      "sizeBytes": 629372,
+      "triangleCount": 2418,
+      "textureSizes": [],
+      "bounds": {
+        "width": 2.51344693824649,
+        "height": 4.586672043660659,
+        "depth": 8.06698407977819
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 92cb51be2846adb2b0b66cac2e0f82e4d7ea5cdd183a4db4a61fb1a28e7c3ad7"
+    },
+    {
+      "assetId": "ferme.Cow",
+      "logicalId": "animal.Cow",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Cow",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Cow.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Cow.glb",
+      "localPath": "/assets/ferme/Cow.glb",
+      "sha256": "730bf4f1e1549ccaeef3260dbe05bbae2935463ada11a305c46b0e8a74d2cdc5",
+      "sizeBytes": 626416,
+      "triangleCount": 2450,
+      "textureSizes": [],
+      "bounds": {
+        "width": 2.3121883161366,
+        "height": 4.586672043660659,
+        "depth": 8.06698407977819
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 23f82a318dd3c05f94b8c4d377752a33d4dabefd244f6f4548102aee36be183e"
+    },
+    {
+      "assetId": "ferme.Deer",
+      "logicalId": "animal.Deer",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Deer",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Deer.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Deer.glb",
+      "localPath": "/assets/ferme/Deer.glb",
+      "sha256": "09f9946c57b2e22d2bb1d13a195c68bd778ebcf8795b85d609af0057abc331eb",
+      "sizeBytes": 643924,
+      "triangleCount": 2096,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.458978606387973,
+        "height": 4.274085059296338,
+        "depth": 4.39731106162072
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original b6558249bfb225313c35dd1b6c91d832b2031d064039bb6b3600a624a882a174"
+    },
+    {
+      "assetId": "ferme.Donkey",
+      "logicalId": "animal.Donkey",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Donkey",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Donkey.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Donkey.glb",
+      "localPath": "/assets/ferme/Donkey.glb",
+      "sha256": "f50eda95aa59bf6f91f56ee46ca4d740e3961b97ee034ace5aa5d6e177b53917",
+      "sizeBytes": 645864,
+      "triangleCount": 2000,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.16025535389781,
+        "height": 3.95877361297607,
+        "depth": 4.708029329776769
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 79cbb14d88a2ca416a858f72dbca81e4280d62e00245116deec28902a08d5cd3"
+    },
+    {
+      "assetId": "ferme.Fox",
+      "logicalId": "animal.Fox",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Fox",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Fox.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Fox.glb",
+      "localPath": "/assets/ferme/Fox.glb",
+      "sha256": "0175f516ed22731b021a4829e5aa8e518a9e1025803ce98e33ac8a72536ae4cc",
+      "sizeBytes": 570360,
+      "triangleCount": 1848,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.061666198074818,
+        "height": 2.676697081551542,
+        "depth": 5.88305555284023
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_2_HeadLow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_ToIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 1785e9ce836107276853a8a8183d7c6fa14e5befbd105d79be1fb7e38de9f446"
+    },
+    {
+      "assetId": "ferme.Horse",
+      "logicalId": "animal.Horse",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Horse",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Horse.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Horse.glb",
+      "localPath": "/assets/ferme/Horse.glb",
+      "sha256": "9a0c6c62056ec44d6e9ca58f384bcf72986208770717d1c0b179ad813ff2c76e",
+      "sizeBytes": 661480,
+      "triangleCount": 2182,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.4069361612200741,
+        "height": 4.823946038231956,
+        "depth": 5.67611400038004
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original fbddb2c97179eca896ec69c985cd9cc74540484510776c400df64e088e9f2414"
+    },
+    {
+      "assetId": "ferme.Horse_White",
+      "logicalId": "animal.Horse_White",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Horse_White",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Horse_White.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Horse_White.glb",
+      "localPath": "/assets/ferme/Horse_White.glb",
+      "sha256": "3bed1af2c9eeea371efd03ce74ec58ce49c6bf4486a558c42938df615e08dec4",
+      "sizeBytes": 661480,
+      "triangleCount": 2182,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.4069361612200741,
+        "height": 4.823946038231956,
+        "depth": 5.67611400038004
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original ce78f3ba853db89d84081f010b9e22dcf28f4cbbfbd6893dfb5cb86c25b8b450"
+    },
+    {
+      "assetId": "ferme.Husky",
+      "logicalId": "animal.Husky",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Husky",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Husky.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Husky.glb",
+      "localPath": "/assets/ferme/Husky.glb",
+      "sha256": "03f652ef3b6c2af417e8e02eef49eb23df508e9d1353f7ebbb5c6db61ce66940",
+      "sizeBytes": 558340,
+      "triangleCount": 1920,
+      "textureSizes": [],
+      "bounds": {
+        "width": 0.989964604377746,
+        "height": 3.1941082328558004,
+        "depth": 3.8891966454684805
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_2_HeadLow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_ToIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original b2cb13fa470367cdfa3fb90184f13ccb65f256e009bd4dbc26121f0c541d0cda"
+    },
+    {
+      "assetId": "ferme.ShibaInu",
+      "logicalId": "animal.ShibaInu",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "ShibaInu",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/ShibaInu.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "ShibaInu.glb",
+      "localPath": "/assets/ferme/ShibaInu.glb",
+      "sha256": "cb0ac5f7a296a7e5cee42f4d88c8db32b9873027684457b0a697b69e5fbf0e94",
+      "sizeBytes": 523228,
+      "triangleCount": 1950,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.07104741036892,
+        "height": 3.1000230461359,
+        "depth": 3.9484464563429396
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_2_HeadLow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_ToIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1"
+    },
+    {
+      "assetId": "ferme.Stag",
+      "logicalId": "animal.Stag",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Stag",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Stag.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Stag.glb",
+      "localPath": "/assets/ferme/Stag.glb",
+      "sha256": "e398f25bc514c50b861984f32f9dadaf7ba6c20ef63fe3058fb313ef595b3d41",
+      "sizeBytes": 668920,
+      "triangleCount": 3667,
+      "textureSizes": [],
+      "bounds": {
+        "width": 2.5360845960676697,
+        "height": 4.2223652417305875,
+        "depth": 4.84315138310194
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack_Headbutt",
+        "AnimalArmature|Attack_Kick",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_Headlow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_toIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 34818768f3e9298c9580ea79bfca2b79854a36877888a5e1e5df374b015f9e89"
+    },
+    {
+      "assetId": "ferme.Wolf",
+      "logicalId": "animal.Wolf",
+      "realityId": "normal",
+      "category": "animal",
+      "name": "Wolf",
+      "sourceUrl": "https://github.com/trebeljahr/quaternius-showcase/blob/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Wolf.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius — Ultimate Animated Animal Pack",
+      "licenseEvidencePath": "/assets/licenses/ferme.md",
+      "originalFilename": "Wolf.glb",
+      "localPath": "/assets/ferme/Wolf.glb",
+      "sha256": "0e79b879dba345520e93d582be98ca4af17878662c5081e8cd8aa02c134e08e2",
+      "sizeBytes": 588768,
+      "triangleCount": 1962,
+      "textureSizes": [],
+      "bounds": {
+        "width": 1.0651998221874242,
+        "height": 2.681012331595407,
+        "depth": 5.553088337183
+      },
+      "scale": 1,
+      "origin": "bottom-center",
+      "animations": [
+        "AnimalArmature|Attack",
+        "AnimalArmature|Death",
+        "AnimalArmature|Eating",
+        "AnimalArmature|Gallop",
+        "AnimalArmature|Gallop_Jump",
+        "AnimalArmature|Idle",
+        "AnimalArmature|Idle_2",
+        "AnimalArmature|Idle_2_HeadLow",
+        "AnimalArmature|Idle_HitReact_Left",
+        "AnimalArmature|Idle_HitReact_Right",
+        "AnimalArmature|Jump_ToIdle",
+        "AnimalArmature|Walk"
+      ],
+      "lodPaths": [],
+      "tags": [
+        "ferme"
+      ],
+      "status": "integrated",
+      "notes": "Racine du squelette alignée sur AnimalArmature. SHA-256 original 8382f3d3b97e2338d2fd26190ddcc095d34d642d0e97105bda807ec87ccfd534"
     }
   ]
 }

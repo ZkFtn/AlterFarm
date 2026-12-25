@@ -384,3 +384,26 @@
     margin-bottom: 6px;
   }
 }
+.farm .friend {
+  pointer-events: auto;
+  cursor: pointer;
+  background: #284842;
+  color: #fff6d7;
+  padding: 10px;
+  border: 1px solid #ffffff42;
+  border-radius: 24px;
+  font-weight: 600;
+  max-width: 140px;
+}
+@media (max-width: 540px) {
+  .farm nav button {
+    padding: 10px 6px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .farm .friend {
+    max-width: 100px;
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+}

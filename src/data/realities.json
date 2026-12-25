@@ -48,6 +48,8 @@
       "aliases": {
         "crop.corn": { "fr": "Maïs", "en": "Corn" },
         "crop.carrot": { "fr": "Carotte", "en": "Carrot" },
+        "crop.wheat": { "fr": "Blé", "en": "Wheat" },
+        "crop.pumpkin": { "fr": "Citrouille", "en": "Pumpkin" },
         "crop.tomato": { "fr": "Tomate", "en": "Tomato" },
         "animal.chicken": { "fr": "Poule", "en": "Chicken" },
         "animal.cow": { "fr": "Vache", "en": "Cow" },
@@ -60,6 +62,8 @@
       "variants": {
         "crop.corn": "crop.corn.normal",
         "crop.carrot": "crop.carrot.normal",
+        "crop.wheat": "ferme.ble-stade-3",
+        "crop.pumpkin": "ferme.citrouille-stade-3",
         "crop.tomato": "crop.tomato.normal",
         "animal.chicken": "animal.chicken.normal",
         "animal.cow": "animal.cow.normal",
@@ -108,6 +112,8 @@
       "aliases": {
         "crop.corn": { "fr": "Épi de mana", "en": "Mana ear" },
         "crop.carrot": { "fr": "Racine des fées", "en": "Fairy root" },
+        "crop.wheat": { "fr": "Blé", "en": "Wheat" },
+        "crop.pumpkin": { "fr": "Citrouille", "en": "Pumpkin" },
         "crop.tomato": { "fr": "Baie de rubis", "en": "Ruby berry" },
         "animal.chicken": { "fr": "Petit phénix", "en": "Little phoenix" },
         "animal.cow": { "fr": "Cerf runique", "en": "Runic stag" },
@@ -120,6 +126,8 @@
       "variants": {
         "crop.corn": "crop.corn.auralithe",
         "crop.carrot": "crop.carrot.auralithe",
+        "crop.wheat": "ferme.ble-stade-3",
+        "crop.pumpkin": "ferme.citrouille-stade-3",
         "crop.tomato": "crop.tomato.auralithe",
         "animal.chicken": "animal.chicken.auralithe",
         "animal.cow": "animal.cow.auralithe",
@@ -168,6 +176,8 @@
       "aliases": {
         "crop.corn": { "fr": "Spirale solaire", "en": "Solar spiral" },
         "crop.carrot": { "fr": "Ruban chromatique", "en": "Chromatic ribbon" },
+        "crop.wheat": { "fr": "Blé", "en": "Wheat" },
+        "crop.pumpkin": { "fr": "Citrouille", "en": "Pumpkin" },
         "crop.tomato": { "fr": "Sphère pulsante", "en": "Pulsing sphere" },
         "animal.chicken": { "fr": "Oiseau mosaïque", "en": "Mosaic bird" },
         "animal.cow": { "fr": "Bovin gélatineux", "en": "Gelatinous bovine" },
@@ -180,6 +190,8 @@
       "variants": {
         "crop.corn": "crop.corn.prism",
         "crop.carrot": "crop.carrot.prism",
+        "crop.wheat": "ferme.ble-stade-3",
+        "crop.pumpkin": "ferme.citrouille-stade-3",
         "crop.tomato": "crop.tomato.prism",
         "animal.chicken": "animal.chicken.prism",
         "animal.cow": "animal.cow.prism",

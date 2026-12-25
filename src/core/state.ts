@@ -2,7 +2,7 @@ import itemsCatalog from '../data/items.json';
 import mapCatalog from '../data/map.json';
 import type { GameState, PlotState } from './types';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export function createInitialPlots(): PlotState[] {
   const { columns, initialRows, expandableRows } = mapCatalog.plotGrid;
@@ -58,7 +58,8 @@ export function createInitialGameState(): GameState {
     ],
     buildings: mapCatalog.buildings.map((b) => ({
       id: b.id,
-      logicalId: b.logicalId as 'building.home' | 'building.barn' | 'building.market',
+      logicalId: b.logicalId as
+        'building.home' | 'building.barn' | 'building.market',
       position: { ...b.position },
       level: 1,
     })),

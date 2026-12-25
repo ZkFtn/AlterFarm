@@ -5,6 +5,8 @@ const ALL_LOGICAL_IDS: readonly LogicalId[] = [
   'crop.corn',
   'crop.carrot',
   'crop.tomato',
+  'crop.wheat',
+  'crop.pumpkin',
   'animal.chicken',
   'animal.cow',
   'building.home',
@@ -30,7 +32,9 @@ export class RealityRegistry {
   public readonly fallbackRealityId: RealityId;
   public readonly rules = REALITIES_CATALOG.rules;
 
-  constructor(definitions: readonly RealityDefinition[] = REALITIES_CATALOG.realities) {
+  constructor(
+    definitions: readonly RealityDefinition[] = REALITIES_CATALOG.realities,
+  ) {
     this.fallbackRealityId = REALITIES_CATALOG.rules.fallbackRealityId;
     for (const def of definitions) {
       this.definitions.set(def.id, def);
@@ -52,12 +56,18 @@ export class RealityRegistry {
     }
     const fallback = this.definitions.get(this.fallbackRealityId);
     if (!fallback) {
-      throw new Error(`Missing fallback reality definition: ${this.fallbackRealityId}`);
+      throw new Error(
+        `Missing fallback reality definition: ${this.fallbackRealityId}`,
+      );
     }
     return fallback;
   }
 
-  public getDisplayName(logicalId: LogicalId, realityId: RealityId, locale: Locale): string {
+  public getDisplayName(
+    logicalId: LogicalId,
+    realityId: RealityId,
+    locale: Locale,
+  ): string {
     const reality = this.get(realityId);
     const alias = reality.aliases[logicalId];
     if (alias) {
@@ -67,9 +77,16 @@ export class RealityRegistry {
     return fallback ? fallback[locale] : logicalId;
   }
 
-  public getVariantAssetId(logicalId: LogicalId, realityId: RealityId): AssetId | null {
+  public getVariantAssetId(
+    logicalId: LogicalId,
+    realityId: RealityId,
+  ): AssetId | null {
     const reality = this.get(realityId);
-    return reality.variants[logicalId] ?? this.get(this.fallbackRealityId).variants[logicalId] ?? null;
+    return (
+      reality.variants[logicalId] ??
+      this.get(this.fallbackRealityId).variants[logicalId] ??
+      null
+    );
   }
 
   public getLogicalIds(): readonly LogicalId[] {

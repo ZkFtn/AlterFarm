@@ -3,6 +3,8 @@ export type AssetId = string;
 export type LogicalId =
   | 'crop.corn'
   | 'crop.carrot'
+  | 'crop.wheat'
+  | 'crop.pumpkin'
   | 'crop.tomato'
   | 'animal.chicken'
   | 'animal.cow'
@@ -16,7 +18,7 @@ export type RealityId = 'normal' | 'auralithe' | 'prism';
 export type Locale = 'fr' | 'en';
 export type WeatherId = 'clear' | 'rain';
 export type PlotStage = 'empty' | 'prepared' | 'seeded' | 'growing' | 'mature';
-export type CropId = 'corn' | 'carrot' | 'tomato';
+export type CropId = 'corn' | 'carrot' | 'tomato' | 'wheat' | 'pumpkin';
 export type AnimalType = 'chicken' | 'cow';
 export type GraphicsProfileId = 'low' | 'medium';
 
@@ -116,10 +118,36 @@ export type GameCommand =
 
 export type DomainEvent =
   | { type: 'SimulationTick'; tick: number; dtSec: number }
-  | { type: 'RealityRequested'; from: RealityId; to: RealityId; requestId: number }
-  | { type: 'RealityChanged'; from: RealityId; to: RealityId; requestId: number }
-  | { type: 'RealityFailed'; from: RealityId; to: RealityId; reason: string; requestId: number }
+  | {
+      type: 'RealityRequested';
+      from: RealityId;
+      to: RealityId;
+      requestId: number;
+    }
+  | {
+      type: 'RealityChanged';
+      from: RealityId;
+      to: RealityId;
+      requestId: number;
+    }
+  | {
+      type: 'RealityFailed';
+      from: RealityId;
+      to: RealityId;
+      reason: string;
+      requestId: number;
+    }
   | { type: 'CropPlanted'; plotId: EntityId; cropId: CropId }
-  | { type: 'CropHarvested'; plotId: EntityId; cropId: CropId; quantity: number }
+  | {
+      type: 'CropHarvested';
+      plotId: EntityId;
+      cropId: CropId;
+      quantity: number;
+    }
   | { type: 'InventoryChanged'; itemId: string; quantity: number }
-  | { type: 'SaleCommitted'; itemId: string; quantity: number; coinsEarned: number };
+  | {
+      type: 'SaleCommitted';
+      itemId: string;
+      quantity: number;
+      coinsEarned: number;
+    };

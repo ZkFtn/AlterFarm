@@ -37,3 +37,7 @@ Toute la géométrie de la ferme est construite localement par le code du projet
 ## Monde normal · Élevage et aménagement
 
 Les poules, les vaches, les clôtures et la grille de placement sont des géométries originales créées dans src/render/herd.ts et src/render/plan.ts. Aucun modèle externe ajouté.
+
+## Monde normal · Modèles importés
+
+Voir [l’origine des 39 modèles](../public/assets/licenses/ferme.md) et les empreintes dans le manifeste. Le projet [Farm Village](https://github.com/AcidCaos/farmvillage) s’appuie sur des archives Flash externes. [FV Replowed](https://github.com/FV-Replowed/fv-replowed) demande aussi de fournir les ressources du jeu séparément. Aucun code ni fichier du jeu d’origine n’a été importé.

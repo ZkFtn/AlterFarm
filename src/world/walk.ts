@@ -24,6 +24,22 @@ export const rails = [
   [3, 10, 7],
   [6, 18, -1],
 ];
+// Surface occupied by each piece of equipment in the normal valley.
+export const equipment = [
+  ['puits', -5, 9.3, 0.88, 0.86, 0.86],
+  ['silo', 18.8, 1, 0.78, 1.21, 1.21],
+  ['remorque-rouge', 7, -3.6, 0.78, 0.8, 1.6],
+  ['brouette', -12.4, -1, 0.88, 0.63, 0.71],
+  ['botte-de-foin', 8, -1.6, 0.8, 0.35, 0.4],
+  ['caisse-recolte', 3.4, -10.15, 0.95, 0.46, 0.35],
+  ['arrosoir', -10.75, -0.08, 0.8, 0.4, 0.2],
+] as const;
+export function clearOfEquipment(x: number, z: number) {
+  return !equipment.some(
+    ([, px, pz, , w, d]) =>
+      Math.abs(px - x) < w + 0.25 && Math.abs(pz - z) < d + 0.25,
+  );
+}
 const anchors = buildFarmAnchors();
 export function canWalk(x: number, z: number, buildings: BuildingState[]) {
   if (Math.max(Math.abs(x), Math.abs(z)) > 29.4) return false;
@@ -60,6 +76,8 @@ export function walk(
   z: number,
   buildings: BuildingState[],
 ) {
-  if (canWalk(p.x + x, p.z, buildings)) p.x += x;
-  if (canWalk(p.x, p.z + z, buildings)) p.z += z;
+  if (clearOfEquipment(p.x + x, p.z) && canWalk(p.x + x, p.z, buildings))
+    p.x += x;
+  if (clearOfEquipment(p.x, p.z + z) && canWalk(p.x, p.z + z, buildings))
+    p.z += z;
 }

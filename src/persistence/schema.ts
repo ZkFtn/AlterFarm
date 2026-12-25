@@ -20,10 +20,15 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
 
   const candidate = raw as Partial<GameState>;
 
-  if (typeof candidate.schemaVersion !== 'number' || candidate.schemaVersion < 1) {
+  if (
+    typeof candidate.schemaVersion !== 'number' ||
+    candidate.schemaVersion < 1
+  ) {
     errors.push('Invalid or missing schemaVersion.');
   } else if (candidate.schemaVersion > SCHEMA_VERSION) {
-    errors.push(`Unsupported future schemaVersion: ${candidate.schemaVersion}.`);
+    errors.push(
+      `Unsupported future schemaVersion: ${candidate.schemaVersion}.`,
+    );
   }
 
   if (typeof candidate.seed !== 'number' || !Number.isFinite(candidate.seed)) {
@@ -33,13 +38,22 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
   if (!candidate.player || typeof candidate.player !== 'object') {
     errors.push('Missing player object.');
   } else {
-    if (typeof candidate.player.coins !== 'number' || candidate.player.coins < 0) {
+    if (
+      typeof candidate.player.coins !== 'number' ||
+      candidate.player.coins < 0
+    ) {
       errors.push('player.coins must be a non-negative number.');
     }
-    if (!candidate.player.position || typeof candidate.player.position.x !== 'number') {
+    if (
+      !candidate.player.position ||
+      typeof candidate.player.position.x !== 'number'
+    ) {
       errors.push('Invalid player.position.');
     }
-    if (!candidate.player.inventory || typeof candidate.player.inventory !== 'object') {
+    if (
+      !candidate.player.inventory ||
+      typeof candidate.player.inventory !== 'object'
+    ) {
       errors.push('Invalid player.inventory.');
     }
   }
@@ -52,7 +66,11 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
     errors.push('animals must be an array.');
   }
 
-  if (!candidate.clock || typeof candidate.clock.ticks !== 'number' || candidate.clock.ticks < 0) {
+  if (
+    !candidate.clock ||
+    typeof candidate.clock.ticks !== 'number' ||
+    candidate.clock.ticks < 0
+  ) {
     errors.push('Invalid clock.ticks.');
   }
 
@@ -64,12 +82,36 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
     return { ok: false, errors };
   }
 
+  if (candidate.schemaVersion === 1) {
+    const player = candidate.player!;
+    return {
+      ok: true,
+      value: {
+        ...candidate,
+        schemaVersion: 2,
+        player: {
+          ...player,
+          inventory: {
+            'seed.wheat': 3,
+            'seed.pumpkin': 2,
+            ...player.inventory,
+          },
+        },
+      } as GameState,
+      errors: [],
+    };
+  }
   return { ok: true, value: candidate as GameState, errors: [] };
 }
 
-export function parseAndValidateSaveJson(jsonText: string): ValidationResult<GameState> {
+export function parseAndValidateSaveJson(
+  jsonText: string,
+): ValidationResult<GameState> {
   if (jsonText.length > MAX_IMPORT_SIZE_BYTES) {
-    return { ok: false, errors: [`Save file exceeds ${MAX_IMPORT_SIZE_BYTES} bytes.`] };
+    return {
+      ok: false,
+      errors: [`Save file exceeds ${MAX_IMPORT_SIZE_BYTES} bytes.`],
+    };
   }
   try {
     const parsed: unknown = JSON.parse(jsonText);

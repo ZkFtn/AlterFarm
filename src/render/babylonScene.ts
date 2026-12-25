@@ -1,3 +1,5 @@
+import { FarmKit } from './kit';
+import { Companion } from './companion';
 import { herd } from './herd';
 import { openPlan } from './plan';
 import { atDoor } from '../world/placement';
@@ -67,6 +69,7 @@ export class AlterfarmVerificationScene {
   private contextLostHandler: (e: Event) => void;
   private contextRestoredHandler: () => void;
   private disposed = false;
+  public readonly friend: Companion;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -178,7 +181,21 @@ export class AlterfarmVerificationScene {
     this.callbacks.onEngineReady?.(collectEngineInfo(this.engine));
 
     const player = state.player.position;
-    const field = new Field(this.scene);
+    this.friend = new Companion(
+      this.scene,
+      this.assetManager,
+      this.shadowGenerator,
+      state,
+    );
+    const kit = new FarmKit(
+      this.scene,
+      this.assetManager,
+      this.shadowGenerator,
+    );
+    void kit.load(this.realityRenderer).catch((e) => {
+      if (!this.disposed) console.warn('Kit indisponible', e);
+    });
+    const field = new Field(this.scene, kit);
     const animals = herd(this.scene, this.shadowGenerator);
     const animate = farmer(this.scene, this.shadowGenerator, state);
     const swarm = new Atelier();
@@ -218,6 +235,7 @@ export class AlterfarmVerificationScene {
         this.reducedMotion,
       );
       animals(state.animals, this.reducedMotion ? 0 : time);
+      this.friend.update(state.clock.paused ? 0 : dtSec, this.reducedMotion);
       field.sync(state);
       if (!this.plan)
         this.camera.target.set(

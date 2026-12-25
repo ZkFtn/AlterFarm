@@ -1,8 +1,21 @@
 import type { BuildingState, GameState, Vec3 } from '../core';
 import { MAP_CATALOG as map } from '../data';
-import { extraTrees, rails, canWalk } from './walk';
+import {
+  extraTrees,
+  rails,
+  canWalk,
+  equipment,
+  clearOfEquipment,
+} from './walk';
 
-export const finishes = ['', '#247f79', '#4b6295', '#865095', '#d7912c'];
+export const finishes = [
+  '',
+  '#247f79',
+  '#4b6295',
+  '#865095',
+  '#d7912c',
+  '#fff1cb',
+];
 export type Paint = Record<string, number>;
 export const specs = (b: BuildingState) =>
   map.buildings.find((def) => def.id === b.id)!;
@@ -20,7 +33,12 @@ function bounds(b: BuildingState) {
     s = Math.abs(Math.sin(a));
   return [(c * f.width + s * f.depth) / 2, (c * f.depth + s * f.width) / 2];
 }
-export function blocked(state: GameState, b: BuildingState, position: Vec3) {
+export function blocked(
+  state: GameState,
+  b: BuildingState,
+  position: Vec3,
+  restoring = false,
+) {
   const { x, z } = position,
     [w, d] = bounds(b);
   const hits = (a: number, h: number, rx = 0, rz = rx) =>
@@ -51,6 +69,13 @@ export function blocked(state: GameState, b: BuildingState, position: Vec3) {
     if (!canWalk(entry.x, entry.z, proposed)) return 'Entrée bloquée';
   }
   if (home) return '';
+  const entry = door({ ...b, position });
+  if (
+    !restoring &&
+    (equipment.some(([, px, pz, , w, d]) => hits(px, pz, w, d)) ||
+      !clearOfEquipment(entry.x, entry.z))
+  )
+    return 'Équipement';
   if (hits(-3.65, -5.25, 7.6, 5.05)) return 'Champs';
   if (
     map.pens.some((v) =>

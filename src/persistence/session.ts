@@ -1,6 +1,6 @@
 import { createInitialGameState, type GameState } from '../core';
 import { blocked, finishes, type Paint } from '../world/placement';
-import { canWalk } from '../world/walk';
+import { canWalk, clearOfEquipment } from '../world/walk';
 import {
   loadWithBackupFallback,
   saveWithBackupRotation,
@@ -35,7 +35,10 @@ export function recover(adapter: StorageAdapter) {
         !['empty', 'prepared', 'seeded', 'growing', 'mature'].includes(
           p.stage,
         ) ||
-        !(p.cropId === null || ['corn', 'carrot', 'tomato'].includes(p.cropId)),
+        !(
+          p.cropId === null ||
+          ['corn', 'carrot', 'tomato', 'pumpkin', 'wheat'].includes(p.cropId)
+        ),
     ) ||
     s.animals.some(
       (a) =>
@@ -53,8 +56,11 @@ export function recover(adapter: StorageAdapter) {
     return fallback();
   const player = s.player.position;
   s.player.position = fresh.player.position;
-  if (s.buildings.some((b) => blocked(s, b, b.position))) return fallback();
-  s.player.position = player;
+  if (s.buildings.some((b) => blocked(s, b, b.position, true)))
+    return fallback();
+  s.player.position = clearOfEquipment(player.x, player.z)
+    ? player
+    : fresh.player.position;
   s.settings = fresh.settings;
   s.reality = fresh.reality;
   s.clock.paused = false;

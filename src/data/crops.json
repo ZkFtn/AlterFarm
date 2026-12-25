@@ -33,6 +33,28 @@
       "yieldAmount": 3,
       "sellUnitPrice": 5,
       "stages": 3
+    },
+    {
+      "id": "wheat",
+      "logicalId": "crop.wheat",
+      "seedItemId": "seed.wheat",
+      "harvestItemId": "crop.wheat",
+      "seedCost": 4,
+      "wateredDurationSec": 75,
+      "yieldAmount": 3,
+      "sellUnitPrice": 3,
+      "stages": 3
+    },
+    {
+      "id": "pumpkin",
+      "logicalId": "crop.pumpkin",
+      "seedItemId": "seed.pumpkin",
+      "harvestItemId": "crop.pumpkin",
+      "seedCost": 10,
+      "wateredDurationSec": 240,
+      "yieldAmount": 2,
+      "sellUnitPrice": 12,
+      "stages": 3
     }
   ]
 }

@@ -38,7 +38,10 @@ describe('persistence schema and dual-slot backup', () => {
     const validState = createInitialGameState();
     saveWithBackupRotation(storage, validState);
 
-    const updated = { ...validState, player: { ...validState.player, coins: 120 } };
+    const updated = {
+      ...validState,
+      player: { ...validState.player, coins: 120 },
+    };
     saveWithBackupRotation(storage, updated);
 
     // Corrupt primary slot
@@ -48,4 +51,23 @@ describe('persistence schema and dual-slot backup', () => {
     expect(loaded.usedBackup).toBe(true);
     expect(loaded.state?.player.coins).toBe(80);
   });
+});
+
+it('migrates the first farm without resetting its balance or replenishing used seeds', () => {
+  const old = createInitialGameState();
+  old.schemaVersion = 1;
+  old.player.coins = 32;
+  delete old.player.inventory['seed.wheat'];
+  delete old.player.inventory['seed.pumpkin'];
+  const migrated = parseAndValidateSaveJson(JSON.stringify(old)).value!;
+  expect(migrated.schemaVersion).toBe(2);
+  expect(migrated.player.coins).toBe(32);
+  expect(migrated.player.inventory['seed.wheat']).toBe(3);
+  expect(migrated.player.inventory['seed.pumpkin']).toBe(2);
+  migrated.player.inventory['seed.wheat'] = 0;
+  expect(
+    parseAndValidateSaveJson(JSON.stringify(migrated)).value!.player.inventory[
+      'seed.wheat'
+    ],
+  ).toBe(0);
 });

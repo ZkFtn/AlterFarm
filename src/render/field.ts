@@ -1,3 +1,5 @@
+import { cropModel, type FarmKit } from './kit';
+import { TransformNode } from '@babylonjs/core';
 import { Atelier } from './atelier';
 import type { GameState, PlotState } from '../core';
 import { center, nearby } from '../systems/farm';
@@ -6,13 +8,22 @@ import type { Mesh, Scene } from '@babylonjs/core';
 export class Field {
   private key = '';
   private mesh?: Mesh;
-  constructor(private scene: Scene) {}
+  private crops = new Map<string, { name: string; node: TransformNode }>();
+  constructor(
+    private scene: Scene,
+    private kit: FarmKit,
+  ) {}
   sync(state: GameState) {
     const focus = nearby(state);
     const plots = state.plots.filter((p) => p.unlocked);
-    const key = plots
-      .map((p) => p.stage + p.cropId + (p === focus ? '*' : ''))
-      .join('|');
+    const useKit = this.kit.ready && state.reality.activeId === 'normal';
+    const key =
+      String(useKit) +
+      plots
+        .map(
+          (p) => p.stage + p.cropId + cropModel(p) + (p === focus ? '*' : ''),
+        )
+        .join('|');
     if (this.key === key) return;
     this.key = key;
     this.mesh?.dispose();
@@ -27,6 +38,17 @@ export class Field {
           m.box('#ffe981', x, 0.18, z + s * 1.11, 2.26, 0.06, 0.06);
         }
       }
+      const name = useKit ? cropModel(plot) : '';
+      const old = this.crops.get(plot.id);
+      if (old?.name !== name) {
+        old?.node.dispose();
+        this.crops.delete(plot.id);
+        if (name)
+          this.crops.set(plot.id, {
+            name,
+            node: this.kit.put(name, x, z, 0.86, undefined, 0.2),
+          });
+      }
       if (plot.stage === 'empty') continue;
       visible = true;
       m.box(
@@ -38,6 +60,7 @@ export class Field {
         0.095,
         2.12,
       );
+      if (name) continue;
       for (const dx of [-0.51, 0.51])
         for (const dz of [-0.5, 0.5]) plant(m, plot, x + dx, z + dz);
     }

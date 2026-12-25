@@ -3,7 +3,7 @@ import { createSeededRng, type RealityId } from '../core';
 import { MAP_CATALOG } from '../data';
 import { Atelier } from './atelier';
 
-export function valley(id: RealityId) {
+export function valley(id: RealityId, kit = false) {
   const m = new Atelier(),
     rng = createSeededRng(MAP_CATALOG.seed),
     r = rng.range;
@@ -70,22 +70,23 @@ export function valley(id: RealityId) {
   }
   for (const t of MAP_CATALOG.trees)
     tree(t.position.x, t.position.z, t.scale * 6);
-  for (const [x, z, h] of extraTrees) tree(x, z, h);
+  for (const [x, z, h] of extraTrees) if (!kit || h > 6) tree(x, z, h);
   for (let i = 0; i < 135; i++) {
     const x = r(-34, 34),
       z = r(-34, 34);
     if (Math.abs(x) < 31 && Math.abs(z) < 31) continue;
     m.oval(rng.pick(greens), x, 0.48, z, 2.9, r(1.4, 3.3), 2.6);
   }
-  for (const [start, end, z] of rails) {
-    for (let x = start; x <= end; x += 2) {
-      m.box(wood, x, 0.61, z, 0.23, 1.22, 0.25);
-      m.box('#f3c585', x, 1.2, z, 0.28, 0.13, 0.29);
-      if (x + 2 <= end)
-        for (const y of [0.4, 0.91])
-          m.box('#bc8050', x + 1, y, z, 2, 0.18, 0.14);
+  if (!kit)
+    for (const [start, end, z] of rails) {
+      for (let x = start; x <= end; x += 2) {
+        m.box(wood, x, 0.61, z, 0.23, 1.22, 0.25);
+        m.box('#f3c585', x, 1.2, z, 0.28, 0.13, 0.29);
+        if (x + 2 <= end)
+          for (const y of [0.4, 0.91])
+            m.box('#bc8050', x + 1, y, z, 2, 0.18, 0.14);
+      }
     }
-  }
   for (let i = 0; i < 1550; i++) {
     const x = r(-22, 22),
       z = r(-14, 22);
@@ -130,12 +131,13 @@ export function valley(id: RealityId) {
   for (let i = 0; i < 5; i++)
     m.oval('#e1bf94', -12 + i * 0.21, 0.061, 7.99 - i * 0.49, 1.34, 0.12, 0.62);
   const g = MAP_CATALOG.plotGrid;
-  for (let i = 0; i < MAP_CATALOG.initialPlotCount; i++) {
-    const x = g.origin.x + (i % g.columns) * g.spacingX,
-      z = g.origin.z - Math.floor(i / g.columns) * g.spacingZ;
-    for (let j = -2; j <= 2; j++)
-      m.petal('#915939', x + j * 0.41, 0.09, z, 0.47, 0.21, 2.16);
-  }
+  if (!kit)
+    for (let i = 0; i < MAP_CATALOG.initialPlotCount; i++) {
+      const x = g.origin.x + (i % g.columns) * g.spacingX,
+        z = g.origin.z - Math.floor(i / g.columns) * g.spacingZ;
+      for (let j = -2; j <= 2; j++)
+        m.petal('#915939', x + j * 0.41, 0.09, z, 0.47, 0.21, 2.16);
+    }
   // Sunflowers bordering the lane, outside the planting grid.
   for (let i = 0; i < 35; i++) {
     const x = i < 18 ? r(-16, -12) : r(-9.9, -5.4),

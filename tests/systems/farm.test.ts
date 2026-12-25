@@ -10,7 +10,7 @@ import {
 } from '../../src/systems/farm';
 
 describe('Farm actions', () => {
-  it.each(['corn', 'carrot', 'tomato'] as const)(
+  it.each(['corn', 'carrot', 'tomato', 'wheat', 'pumpkin'] as const)(
     'keeps one %s harvest across realities',
     (id) => {
       const s = createInitialGameState(),

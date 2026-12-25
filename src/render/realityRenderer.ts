@@ -1,3 +1,4 @@
+import type { FarmKit } from './kit';
 import { finishes, type Paint } from '../world/placement';
 import type { BuildingState } from '../core';
 import { barn, market } from './outbuildings';
@@ -283,6 +284,13 @@ export class RealityRenderer {
   }
 
   private landscape?: Mesh;
+  private kit?: FarmKit;
+  installKit(kit: FarmKit) {
+    this.kit = kit;
+    const id = this.currentRealityId!;
+    this.currentRealityId = undefined;
+    this.applyReality(id);
+  }
 
   public applyReality(realityId: RealityId): void {
     if (this.currentRealityId === realityId) return;
@@ -304,7 +312,11 @@ export class RealityRenderer {
     // Swap visual children inside each fixed entity root
 
     this.landscape?.dispose();
-    this.landscape = valley(realityId).bake(this.scene, 'valley');
+    this.kit?.show(realityId === 'normal');
+    this.landscape = valley(
+      realityId,
+      !!this.kit && realityId === 'normal',
+    ).bake(this.scene, 'valley');
     this.registerShadowCaster(this.landscape);
 
     for (const node of this.entities.values()) this.paintNode(node);
@@ -315,6 +327,24 @@ export class RealityRenderer {
     const { logicalId, id } = node.anchor;
     if (logicalId === 'tree.oak') return;
     this.disposeVisualChild(node);
+    if (
+      this.kit &&
+      this.currentRealityId === 'normal' &&
+      this.colors[id] === 5 &&
+      logicalId !== 'building.market'
+    ) {
+      const home = logicalId === 'building.home';
+      const child = this.kit.put(
+        home ? 'maison' : 'grange',
+        0,
+        home ? 0.9 : 0,
+        home ? 0.77 : 0.86,
+        node.root,
+      );
+      child.rotation.y = Math.PI;
+      node.visualChild = child;
+      return;
+    }
     const model =
       logicalId === 'building.home'
         ? cottage

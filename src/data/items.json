@@ -9,11 +9,17 @@
       "seed.corn": 6,
       "seed.carrot": 4,
       "seed.tomato": 2,
+      "seed.wheat": 3,
+      "seed.pumpkin": 2,
       "feed.ration": 6,
       "tool.watering_can": 1
     }
   },
   "items": [
+    {"id": "crop.pumpkin", "category": "harvest", "stackable": true, "labelKey": "crop.pumpkin", "buyPrice": null, "sellPrice": 12},
+    {"id": "seed.pumpkin", "category": "seed", "stackable": true, "labelKey": "seed.pumpkin", "buyPrice": 10, "sellPrice": 2},
+    {"id": "crop.wheat", "category": "harvest", "stackable": true, "labelKey": "crop.wheat", "buyPrice": null, "sellPrice": 3},
+    {"id": "seed.wheat", "category": "seed", "stackable": true, "labelKey": "seed.wheat", "buyPrice": 4, "sellPrice": 2},
     { "id": "tool.watering_can", "category": "tool", "stackable": false, "labelKey": "item.tool.watering_can", "buyPrice": null, "sellPrice": null },
     { "id": "seed.corn", "category": "seed", "stackable": true, "labelKey": "item.seed.corn", "buyPrice": 5, "sellPrice": 2 },
     { "id": "seed.carrot", "category": "seed", "stackable": true, "labelKey": "item.seed.carrot", "buyPrice": 3, "sellPrice": 1 },

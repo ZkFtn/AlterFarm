@@ -7,12 +7,20 @@ La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les culture
 - Utiliser **Aménager** pour déplacer la maison, le marché ou la grange. Choisir une case verte, ajuster avec les flèches, sélectionner une couleur et confirmer avec **Placer**. Échap annule.
 - Ouvrir le diagnostic avec le bouton des réglages et revenir avec Échap. Ajouter `?quality=low` à l’adresse pour démarrer sans ombres dynamiques ni lucioles.
 
+## Kit de ferme et compagnons
+
+Dans **Aménager**, choisir la maison ou la grange, puis la pastille **3D** pour prévisualiser le modèle du kit. **Placer** le confirme. Les autres couleurs rétablissent le bâtiment personnalisable.
+
+Le menu **Cheval bai** permet de choisir entre douze compagnons ou de partir seul. L’animal suit le personnage, se repose et mange. Il ne produit rien à la grange. Le choix est local à ce navigateur. Le jeu charge seulement le compagnon choisi et partage les modèles du décor. Les pommiers, le puits, les outils et les véhicules sont décoratifs.
+
+Le premier chargement migre les sauvegardes de la version 1 vers la version 2 et ajoute trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
+
 ## Première récolte
 
 1. Utiliser les raccourcis à gauche pour rejoindre les champs, la grange ou le marché. À pied, approcher la parcelle ou l’entrée à moins de deux mètres.
 2. Dans la grange, appuyer sur E et choisir une semence. B donne également accès au sac.
 3. Aux champs, suivre le contour jaune. Appuyer successivement sur E pour préparer, semer puis arroser. Chaque action est aussi cliquable.
-4. Laisser le jeu actif pendant 60 secondes pour la carotte, 120 pour le maïs ou 180 pour la tomate. Le diagnostic et les onglets en arrière-plan suspendent la croissance.
+4. Laisser le jeu actif pendant 60 secondes pour la carotte, 75 pour le blé, 120 pour le maïs, 180 pour la tomate ou 240 pour la citrouille. Le diagnostic et les onglets en arrière-plan suspendent la croissance.
 5. Récolter avec E puis ouvrir le marché avec E et vendre à l’unité.
 
 ## Élevage

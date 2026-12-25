@@ -13,3 +13,9 @@
 - Déplacement et peinture des trois bâtiments, avec aperçu et vérification des accès.
 - Enclos, achat, nourriture, collecte et vente des œufs et du lait.
 - Sauvegarde locale avec copie de secours. Les autres réalités restent dans le diagnostic.
+
+## P2 · Kit de ferme
+
+- 27 modèles du kit utilisateur, dont deux bâtiments alternatifs, du mobilier, un pommier et quatre cultures à trois stades.
+- Blé et citrouilles cultivables, vendables et conservés dans les sauvegardes v2.
+- Douze compagnons de Quaternius avec animations de marche, de repos et de repas. Correction de la racine des squelettes pour Babylon.js.

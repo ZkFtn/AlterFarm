@@ -1,3 +1,4 @@
+import { friends } from './render/companion';
 import { Planner } from './ui/Planner';
 import { recover, persist } from './persistence/session';
 import type { StorageAdapter } from './persistence';
@@ -41,6 +42,15 @@ const storage: StorageAdapter = {
   remove: (key) => localStorage.removeItem(key),
 };
 export default function App() {
+  const [friend, setFriend] = useState(() => {
+    try {
+      const i = Number(localStorage.getItem('alterfarm.friend') ?? 0);
+      return friends[i] || i === -1 ? i : 0;
+    } catch {
+      return 0;
+    }
+  });
+  const [friendError, setFriendError] = useState(false);
   const [editing, edit] = useState(false);
   const [saveError, fail] = useState(false);
   const [{ state, colors }] = useState(() => {
@@ -141,6 +151,9 @@ export default function App() {
       instance.applyGraphicsProfile(graphicsProfile);
       instance.setReducedMotion(reducedMotion);
       sceneRef.current = instance;
+      void instance.friend.choose(friend).catch(() => {
+        if (sceneRef.current === instance) setFriendError(true);
+      });
       setWebglError(null);
     } catch (err) {
       const msg =
@@ -315,6 +328,32 @@ export default function App() {
                 <Hammer size={20} />
                 Aménager
               </button>
+              <select
+                className="friend"
+                aria-label="Compagnon"
+                value={friend}
+                onChange={(e) => {
+                  const i = Number(e.target.value);
+                  setFriend(i);
+                  setFriendError(false);
+                  try {
+                    localStorage.setItem('alterfarm.friend', String(i));
+                  } catch {
+                    fail(true);
+                  }
+                  void sceneRef.current?.friend
+                    .choose(i)
+                    .catch(() => setFriendError(true));
+                }}
+              >
+                {friends.map(([key, label], i) => (
+                  <option key={key} value={i}>
+                    {label}
+                  </option>
+                ))}
+                <option value={-1}>Sans compagnon</option>
+              </select>
+              {friendError && <span>Animal indisponible</span>}
               <button onClick={() => sceneRef.current?.visit('pasture', state)}>
                 <PawPrint size={20} />
                 Enclos
