@@ -44,3 +44,6 @@ npm run assets:validate
 npm run build
 npm run test:e2e
 ```
+
+## Début de session
+Lire en premier docs/00_CONVENTIONS.md, puis docs/01_ASSETS.md, docs/02_PROMPTS_IA.md et docs/03_DECISIONS.md avant toute génération de code. Conserver ces références. Ajouter les décisions au journal sans modifier les entrées passées. Vérifier chaque sprite avec tools/grille-debug.html. Un asset par commit, avec ses métadonnées et sa licence.
