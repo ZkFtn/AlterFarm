@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AlterFarm · Contrôle des sprites</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 3vw;
+      max-width: 1200px;
+      background: #102828;
+      color: #fdf8e5;
+      font: 15px/1.55 system-ui;
+    }
+    header,
+    section,
+    footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header {
+      justify-content: space-between;
+    }
+    h1 {
+      margin: 0;
+      font: 700 clamp(24px, 4vw, 38px) Georgia;
+    }
+    small {
+      color: #ffcf71;
+      letter-spacing: 0.16em;
+    }
+    button,
+    .file {
+      background: #ffcf71;
+      color: #112c29;
+      border: 0;
+      border-radius: 24px;
+      font: 600 15px system-ui;
+      padding: 12px 18px;
+      cursor: pointer;
+    }
+    .file:focus-within {
+      outline: 3px solid white;
+    }
+    #files {
+      position: absolute;
+      width: 1px;
+      opacity: 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      background: #193936;
+      cursor: crosshair;
+      border: 1px solid #50736b;
+    }
+    section,
+    footer {
+      padding: 14px 0;
+    }
+    input {
+      accent-color: #ffcf71;
+    }
+    output {
+      color: #91ecc2;
+    }
+    output.bad {
+      color: #ffb598;
+    }
+    footer {
+      color: #accac1;
+    }
+    b {
+      color: #ffda83;
+    }
+    label {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    #meta {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <header>
+    <div>
+      <small>ALTERFARM / ATELIER</small>
+      <h1>Contrôle des sprites</h1>
+    </div>
+    <label class="file"
+      >Ouvrir le PNG et son JSON<input
+        id="files"
+        type="file"
+        multiple
+        accept=".png,.json"
+    /></label>
+  </header>
+  <p>
+    Dépose les deux fichiers ici. Clique sur une tuile pour déplacer l’entité.
+    Tout reste sur ton appareil.
+  </p>
+  <output id="status" role="status"
+    >Aperçu 1 × 1 · En attente des fichiers</output
+  >
+  <section>
+    <label><input id="grid" type="checkbox" checked />Grille</label
+    ><label><input id="foot" type="checkbox" checked />Emprise</label
+    ><label><input id="pin" type="checkbox" checked />Ancre</label>
+    <label
+      >Échelle
+      <input
+        type="range"
+        id="scale"
+        min="10"
+        max="200"
+        value="100"
+        step="5" /><span id="pct"></span
+    ></label>
+    <label
+      >Image <input id="frame" type="range" min="1" max="1" value="1" /><span
+        id="num"
+      ></span
+    ></label>
+  </section>
+  <canvas
+    width="1088"
+    height="656"
+    aria-label="Grille isométrique de huit tuiles sur huit"
+  ></canvas>
+  <footer>
+    <b>● Ancre attendue</b><span style="color: #ff9480">＋ Ancre JSON</span
+    ><span id="meta"></span>
+  </footer>
+  <script>
+    'use strict';
+    const el = (id) => document.getElementById(id),
+      canvas = document.querySelector('canvas'),
+      ctx = canvas.getContext('2d');
+    const N = 8;
+    let tx = 3,
+      ty = 3,
+      w = 1,
+      h = 1,
+      anchor = [32, 32],
+      sheet = null,
+      frames = 1,
+      zOffset = 0,
+      request = 0;
+    function worldToScreen(x, y) {
+      return [544 + (x - y) * 64, 104 + (x + y) * 32];
+    }
+    function screenToWorld(x, y) {
+      return [
+        Math.floor((y - 104) / 64 + (x - 544) / 128),
+        Math.floor((y - 104) / 64 - (x - 544) / 128),
+      ];
+    }
+    function diamond(x, y, a, b, fill, stroke, width) {
+      ctx.beginPath();
+      for (const [i, j] of [
+        [x, y],
+        [x + a, y],
+        [x + a, y + b],
+        [x, y + b],
+      ])
+        ctx.lineTo(...worldToScreen(i, j));
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < N; i++)
+        for (let j = 0; j < N; j++)
+          diamond(
+            i,
+            j,
+            1,
+            1,
+            (i + j) % 2 ? '#396956' : '#386754',
+            el('grid').checked ? '#76a88a' : 'transparent',
+            1,
+          );
+      const [x, y] = worldToScreen(tx + w, ty + h);
+      const ax = x + anchor[0] - 32 * w,
+        ay = y + anchor[1] - 32 * h;
+      const scale = Number(el('scale').value) / 100,
+        index = Number(el('frame').value) - 1;
+      const z = (tx + ty) * 1000 + 20 + zOffset;
+      const queue = [];
+      if (sheet) {
+        const fw = sheet.width / frames,
+          fh = sheet.height;
+        queue.push({
+          z,
+          paint: () =>
+            ctx.drawImage(
+              sheet,
+              index * fw,
+              0,
+              fw,
+              fh,
+              ax - (fw * scale) / 2,
+              ay - fh * scale,
+              fw * scale,
+              fh * scale,
+            ),
+        });
+      }
+      queue.sort((a, b) => a.z - b.z).forEach((item) => item.paint());
+      if (el('foot').checked) diamond(tx, ty, w, h, '#a3ffbb26', '#97ffd4', 3);
+      if (el('pin').checked) {
+        ctx.fillStyle = '#ffda83';
+        ctx.beginPath();
+        ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ff7868';
+        ctx.fillRect(ax - 14, ay - 2, 28, 4);
+        ctx.fillRect(ax - 2, ay - 14, 4, 28);
+      }
+      el('num').textContent = index + 1 + ' / ' + frames;
+      el('pct').textContent = Math.round(scale * 100) + ' %';
+      el('meta').textContent =
+        'Tuile (' +
+        tx +
+        ', ' +
+        ty +
+        ') · ' +
+        w +
+        ' × ' +
+        h +
+        ' · Ancre [' +
+        anchor.join(', ') +
+        '] · z ' +
+        z;
+    }
+    canvas.onclick = (e) => {
+      const r = canvas.getBoundingClientRect(),
+        [x, y] = screenToWorld(
+          ((e.clientX - r.left) * canvas.width) / r.width,
+          ((e.clientY - r.top) * canvas.height) / r.height,
+        );
+      if (x >= 0 && y >= 0 && x + w <= N && y + h <= N) {
+        tx = x;
+        ty = y;
+        render();
+      }
+    };
+    function message(text, bad = false) {
+      el('status').textContent = text;
+      el('status').classList.toggle('bad', bad);
+    }
+    async function load(files) {
+      const token = ++request;
+      const png = files.find((f) => f.name.endsWith('.png'));
+      const json = files.find(
+        (f) => f.name === png?.name.replace(/\.png$/, '.json'),
+      );
+      try {
+        if (!png || !json || files.length !== 2)
+          throw Error('Sélectionne un PNG et son JSON de même nom.');
+        if (!/^(idle|growing|ripe|dead)_[0-3]_s[we]\.png$/.test(png.name))
+          throw Error('Nom attendu comme growing_2_se.png');
+        const m = JSON.parse(await json.text());
+        const pair = (a) =>
+          Array.isArray(a) && a.length === 2 && a.every(Number.isSafeInteger);
+        if (!pair(m?.footprint) || m.footprint.some((v) => v < 1 || v > N))
+          throw Error('Emprise invalide ou supérieure à la grille 8 × 8.');
+        if (!pair(m.anchor)) throw Error('Ancre manquante ou invalide.');
+        if (
+          !Number.isSafeInteger(m.frames) ||
+          m.frames < 1 ||
+          !Number.isSafeInteger(m.zOffset)
+        )
+          throw Error('Vérifie frames et zOffset.');
+        const bytes = new Uint8Array(await png.slice(0, 8).arrayBuffer());
+        if (bytes.join() !== '137,80,78,71,13,10,26,10')
+          throw Error('Signature PNG invalide.');
+        const bitmap = await createImageBitmap(png);
+        if (token !== request) {
+          bitmap.close();
+          return;
+        }
+        if (bitmap.width % m.frames) {
+          bitmap.close();
+          throw Error('Largeur incompatible avec le nombre de frames.');
+        }
+        sheet?.close();
+        sheet = bitmap;
+        [w, h] = m.footprint;
+        anchor = m.anchor;
+        frames = m.frames;
+        zOffset = m.zOffset;
+        tx = Math.floor((N - w) / 2);
+        ty = Math.floor((N - h) / 2);
+        el('frame').max = frames;
+        el('frame').value = 1;
+        el('scale').value = 100;
+        const mismatch = anchor[0] !== w * 32 || anchor[1] !== h * 32;
+        message(
+          png.name +
+            ' · ' +
+            sheet.width / frames +
+            ' × ' +
+            sheet.height +
+            ' px par image · ' +
+            (mismatch
+              ? 'Ancre décalée, attendu [' + w * 32 + ', ' + h * 32 + ']'
+              : 'Ancre conforme'),
+          mismatch,
+        );
+        render();
+      } catch (err) {
+        if (token === request) {
+          sheet?.close();
+          sheet = null;
+          message('Refusé · ' + err.message, true);
+          render();
+        }
+      }
+    }
+    el('files').onchange = (e) => {
+      load([...e.target.files]);
+      e.target.value = '';
+    };
+    document.ondragover = (e) => e.preventDefault();
+    document.ondrop = (e) => {
+      e.preventDefault();
+      load([...e.dataTransfer.files]);
+    };
+    document.querySelector('section').oninput = render;
+    render();
+  </script>
+</html>

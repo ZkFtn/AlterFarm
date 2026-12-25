@@ -9,6 +9,14 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'sprite-grid',
+        apply: 'build',
+        generateBundle() {
+          const fileName = 'tools/grille-debug.html';
+          this.emitFile({type: 'asset', fileName, source: fs.readFileSync(path.resolve(fileName))});
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
