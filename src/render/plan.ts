@@ -30,9 +30,10 @@ export function openPlan(
   camera.beta = 0.42;
   camera.radius = 42;
   camera.target.set(0, 0, 0);
+  let zoom = 0;
   const resize = () => {
     const aspect = canvas.clientWidth / canvas.clientHeight;
-    const h = Math.max(40, 34 / aspect);
+    const h = zoom || Math.max(40, 34 / aspect);
     camera.orthoLeft = -h * aspect;
     camera.orthoRight = h * aspect;
     camera.orthoTop = h;
@@ -64,8 +65,7 @@ export function openPlan(
     },
     scene,
   );
-  const pick = (e: PointerEvent) => {
-    if (e.button !== 0) return;
+  const ground = (e: PointerEvent) => {
     const rect = canvas.getBoundingClientRect();
     const { origin, direction } = scene.createPickingRay(
       e.clientX - rect.left,
@@ -74,12 +74,46 @@ export function openPlan(
       camera,
     );
     const hit = origin.add(direction.scale(-origin.y / direction.y));
-    choose({ x: Math.round(hit.x), z: Math.round(hit.z), y: 0 });
+    return { x: Math.round(hit.x), z: Math.round(hit.z), y: 0 };
   };
+  const pick = (e: PointerEvent) => {
+    if (e.button === 0) choose(ground(e));
+  };
+  const hover = outline.clone('placement');
+  hover.color = new Color3(0.2, 1, 0.72);
+  hover.setEnabled(false);
+  let corner: Vec3 | null = null;
+  const pointer = (e: PointerEvent) => {
+    if (!zoom) return;
+    const p = ground(e),
+      a = corner ?? p;
+    hover.position.set((a.x + p.x) / 2, 0.25, (a.z + p.z) / 2);
+    hover.scaling.set(
+      corner ? Math.max(0.06, Math.abs(a.x - p.x) / 2) : 0.48,
+      1,
+      corner ? Math.max(0.06, Math.abs(a.z - p.z) / 2) : 0.48,
+    );
+    hover.setEnabled(true);
+  };
+  canvas.addEventListener('pointermove', pointer);
   canvas.addEventListener('pointerdown', pick);
   let cells: ReturnType<Atelier['bake']> | undefined;
   let lastId = '';
   return {
+    pasture(x: number, z: number, h: number, focus: Vec3 | null, size: number) {
+      corner = size === 0.36 ? focus : null;
+      hover.setEnabled(false);
+      zoom = h;
+      resize();
+      camera.beta = 0.62;
+      camera.target.set(x, 0, z);
+      outline.setEnabled(!!focus);
+      if (focus) {
+        outline.position.set(focus.x, 0.27, focus.z);
+        outline.scaling.set(size, 1, size);
+        outline.color = new Color3(1, 0.85, 0.2);
+      }
+    },
     preview(
       state: GameState,
       selected: BuildingState,
@@ -111,6 +145,8 @@ export function openPlan(
     },
     close() {
       cells?.dispose();
+      hover.dispose();
+      canvas.removeEventListener('pointermove', pointer);
       grid.dispose();
       outline.dispose();
       observer.disconnect();

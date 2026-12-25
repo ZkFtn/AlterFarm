@@ -3,19 +3,7 @@ import { SIMULATION_HZ } from '../core';
 import data from '../data/animals.json';
 import { nearby } from './farm';
 export const prices = { chicken: 15, cow: 35 };
-export const pens = {
-  chicken: [
-    [12, -3.5],
-    [14, -5],
-    [11, -5],
-    [15, -3.5],
-  ],
-  cow: [
-    [15, -12],
-    [12, -12],
-    [18, -12],
-  ],
-};
+export const capacity = { chicken: 4, cow: 3 };
 export function stock(s: GameState, type: AnimalType) {
   return s.animals.filter((a) => a.type === type);
 }
@@ -36,13 +24,14 @@ export function livestock(
     return false;
   switch (action) {
     case 'buy': {
-      const slot = pens[type][group.length];
-      if (!slot || p.coins < prices[type]) return false;
+      if (group.length >= capacity[type] || p.coins < prices[type])
+        return false;
       p.coins -= prices[type];
       s.animals.push({
         id: 'animal.' + type + '.0' + (group.length + 1),
         type,
-        position: { x: slot[0], y: 0, z: slot[1] },
+        position: { x: 0, y: 0, z: 0 },
+        stored: true,
         hunger: 1,
         productionProgress: 0,
         readyToCollect: false,
@@ -50,14 +39,14 @@ export function livestock(
       break;
     }
     case 'feed': {
-      const a = group.find((a) => a.hunger && !a.readyToCollect);
+      const a = group.find((a) => !a.stored && a.hunger && !a.readyToCollect);
       if (!a || !bag['feed.ration']) return false;
       bag['feed.ration']--;
       a.hunger = 0;
       break;
     }
     case 'collect': {
-      const a = group.find((a) => a.readyToCollect);
+      const a = group.find((a) => !a.stored && a.readyToCollect);
       if (!a) return false;
       a.readyToCollect = false;
       a.productionProgress = 0;
@@ -80,10 +69,10 @@ export function livestock(
 }
 export function tickHerd(s: GameState) {
   for (const a of s.animals) {
-    if (a.hunger || a.readyToCollect) continue;
+    if (a.stored || a.hunger || a.readyToCollect) continue;
     const max =
-      data.animals.find((d) => d.id === a.type)!.productionDurationSec *
-      SIMULATION_HZ;
+      (data.animals.find((d) => d.id === a.type)?.productionDurationSec ??
+        120) * SIMULATION_HZ;
     a.productionProgress = Math.min(
       1,
       (Math.round(a.productionProgress * max) + 1) / max,

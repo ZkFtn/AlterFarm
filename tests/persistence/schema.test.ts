@@ -60,7 +60,7 @@ it('migrates the first farm without resetting its balance or replenishing used s
   delete old.player.inventory['seed.wheat'];
   delete old.player.inventory['seed.pumpkin'];
   const migrated = parseAndValidateSaveJson(JSON.stringify(old)).value!;
-  expect(migrated.schemaVersion).toBe(2);
+  expect(migrated.schemaVersion).toBe(3);
   expect(migrated.player.coins).toBe(32);
   expect(migrated.player.inventory['seed.wheat']).toBe(3);
   expect(migrated.player.inventory['seed.pumpkin']).toBe(2);

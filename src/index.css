@@ -384,26 +384,76 @@
     margin-bottom: 6px;
   }
 }
-.farm .friend {
+.yard-tools,
+.yard .pan {
   pointer-events: auto;
-  cursor: pointer;
-  background: #284842;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  background: #142e2df5;
   color: #fff6d7;
-  padding: 10px;
-  border: 1px solid #ffffff42;
+  box-shadow: 0 4px 20px #15251d55;
   border-radius: 24px;
-  font-weight: 600;
-  max-width: 140px;
 }
-@media (max-width: 540px) {
-  .farm nav button {
-    padding: 10px 6px;
+.yard-tools {
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.yard-tools select {
+  background: #284842;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #ffffff42;
+  border-radius: 20px;
+  padding: 9px;
+  font: 600 14px system-ui;
+}
+.yard .pan {
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(2, 40px);
+}
+.yard .pan button {
+  justify-content: center;
+  padding: 9px;
+}
+.yard .pan button:first-child,
+.yard .pan button:nth-child(4) {
+  grid-column: span 2;
+}
+.yard svg {
+  width: 19px;
+  height: 19px;
+}
+.yard .planbase [role='status'] {
+  text-align: center;
+  white-space: normal;
+  max-width: 90vw;
+}
+@media (max-width: 600px) {
+  .farm nav button,
+  .yard button {
+    padding: 9px 7px;
     font-size: 12px;
     gap: 3px;
   }
-  .farm .friend {
-    max-width: 100px;
+  .yard-tools {
+    top: 68px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: max-content;
+    max-width: 98vw;
+  }
+  .yard-tools select {
     font-size: 12px;
-    padding: 8px 2px;
+  }
+  .yard .pan {
+    right: 3px;
+    grid-template-columns: repeat(2, 30px);
   }
 }

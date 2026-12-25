@@ -7,13 +7,11 @@ La P2 se concentre sur la ferme du monde normal. La promenade en 3D, les culture
 - Utiliser **Aménager** pour déplacer la maison, le marché ou la grange. Choisir une case verte, ajuster avec les flèches, sélectionner une couleur et confirmer avec **Placer**. Échap annule.
 - Ouvrir le diagnostic avec le bouton des réglages et revenir avec Échap. Ajouter `?quality=low` à l’adresse pour démarrer sans ombres dynamiques ni lucioles.
 
-## Kit de ferme et compagnons
+## Kit de ferme
 
 Dans **Aménager**, choisir la maison ou la grange, puis la pastille **3D** pour prévisualiser le modèle du kit. **Placer** le confirme. Les autres couleurs rétablissent le bâtiment personnalisable.
 
-Le menu **Cheval bai** permet de choisir entre douze compagnons ou de partir seul. L’animal suit le personnage, se repose et mange. Il ne produit rien à la grange. Le choix est local à ce navigateur. Le jeu charge seulement le compagnon choisi et partage les modèles du décor. Les pommiers, le puits, les outils et les véhicules sont décoratifs.
-
-Le premier chargement migre les sauvegardes de la version 1 vers la version 2 et ajoute trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
+Les sauvegardes v1 et v2 passent à la version 3 au premier chargement. Les animaux déjà achetés gardent leur place et leur progression. Les parties v1 reçoivent aussi trois graines de blé et deux de citrouille. Les fichiers 3D sont contrôlés avec `node tools/check-farm-assets.mjs`. Voir [les sources et les droits du kit](public/assets/licenses/ferme.md).
 
 ## Première récolte
 
@@ -25,7 +23,12 @@ Le premier chargement migre les sauvegardes de la version 1 vers la version 2 et
 
 ## Élevage
 
-La ferme démarre avec une poule et une vache. Le marché propose des rations à 2 pièces, des poules à 15 et des vaches à 35. Les enclos accueillent quatre poules et trois vaches.
+La ferme démarre avec une poule et une vache. Le marché propose des rations à 2 pièces, des poules à 15 et des vaches à 35. La limite actuelle est de quatre poules et trois vaches. Les achats rejoignent la réserve.
+
+1. Ouvrir **Élevage**, choisir un animal dans la liste et cliquer sur le terrain. Le clic sur un animal déjà placé le sélectionne. On peut ensuite le tourner, le ranger ou cliquer sur une autre case pour le déplacer. Les animaux restent sur leur case et les animations se jouent sur place.
+2. Avec **Clôture**, cliquer sur deux coins opposés pour tracer un rectangle ou sur deux points alignés pour une section droite. **Effacer** retire un poteau et les sections qui le touchent. Les clôtures des deux enclos de départ sont modifiables. La limite est de 512 sections d’un mètre.
+3. Utiliser les flèches pour parcourir le terrain et les boutons + et − pour zoomer. **Valider** enregistre tous les changements. **Annuler** les abandonne. L’éditeur suspend la production.
+4. Les onze autres animaux sont fournis en réserve. Une fois placés, ils donnent chacun deux pièces après 120 secondes de jeu actif. Choisir **Collecter** puis **Valider** dans l’éditeur. Le rangement suspend le compteur.
 
 Dans la grange, donner une ration par animal. Après 90 secondes de jeu pour un œuf ou 150 pour le lait, choisir **Collecter**. Au marché, vendre un œuf pour 5 pièces ou le lait pour 8. Le raccourci **Enclos** permet d’observer le troupeau.
 

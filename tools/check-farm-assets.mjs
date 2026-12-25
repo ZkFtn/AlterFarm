@@ -34,4 +34,4 @@ for (const asset of models) {
     );
   }
 }
-console.log(models.length + ' GLB vérifiés, dont 12 compagnons animés.');
+console.log(models.length + ' GLB vérifiés, dont 12 animaux animés.');

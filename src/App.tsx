@@ -1,4 +1,4 @@
-import { friends } from './render/companion';
+import { Pasture } from './ui/Pasture';
 import { Planner } from './ui/Planner';
 import { recover, persist } from './persistence/session';
 import type { StorageAdapter } from './persistence';
@@ -8,6 +8,7 @@ import {
   Sprout,
   Hammer,
   PawPrint,
+  Fence,
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -42,15 +43,7 @@ const storage: StorageAdapter = {
   remove: (key) => localStorage.removeItem(key),
 };
 export default function App() {
-  const [friend, setFriend] = useState(() => {
-    try {
-      const i = Number(localStorage.getItem('alterfarm.friend') ?? 0);
-      return friends[i] || i === -1 ? i : 0;
-    } catch {
-      return 0;
-    }
-  });
-  const [friendError, setFriendError] = useState(false);
+  const [yard, setYard] = useState(false);
   const [editing, edit] = useState(false);
   const [saveError, fail] = useState(false);
   const [{ state, colors }] = useState(() => {
@@ -151,9 +144,6 @@ export default function App() {
       instance.applyGraphicsProfile(graphicsProfile);
       instance.setReducedMotion(reducedMotion);
       sceneRef.current = instance;
-      void instance.friend.choose(friend).catch(() => {
-        if (sceneRef.current === instance) setFriendError(true);
-      });
       setWebglError(null);
     } catch (err) {
       const msg =
@@ -281,7 +271,17 @@ export default function App() {
       {saveError && (
         <div className="warning">Sauvegarde locale indisponible</div>
       )}
-      {editing && sceneRef.current && (
+      {editing && yard && sceneRef.current && (
+        <Pasture
+          view={sceneRef.current}
+          state={state}
+          done={() => {
+            setYard(false);
+            closePlan();
+          }}
+        />
+      )}
+      {editing && !yard && sceneRef.current && (
         <Planner
           view={sceneRef.current}
           state={state}
@@ -328,34 +328,20 @@ export default function App() {
                 <Hammer size={20} />
                 Aménager
               </button>
-              <select
-                className="friend"
-                aria-label="Compagnon"
-                value={friend}
-                onChange={(e) => {
-                  const i = Number(e.target.value);
-                  setFriend(i);
-                  setFriendError(false);
-                  try {
-                    localStorage.setItem('alterfarm.friend', String(i));
-                  } catch {
-                    fail(true);
+              <button
+                onClick={() => {
+                  if (sceneRef.current) {
+                    void handleRealitySelect('normal');
+                    setYard(true);
+                    edit(true);
                   }
-                  void sceneRef.current?.friend
-                    .choose(i)
-                    .catch(() => setFriendError(true));
                 }}
               >
-                {friends.map(([key, label], i) => (
-                  <option key={key} value={i}>
-                    {label}
-                  </option>
-                ))}
-                <option value={-1}>Sans compagnon</option>
-              </select>
-              {friendError && <span>Animal indisponible</span>}
-              <button onClick={() => sceneRef.current?.visit('pasture', state)}>
                 <PawPrint size={20} />
+                Élevage
+              </button>
+              <button onClick={() => sceneRef.current?.visit('pasture', state)}>
+                <Fence size={20} />
                 Enclos
               </button>
             </nav>

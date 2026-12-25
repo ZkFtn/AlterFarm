@@ -49,9 +49,16 @@ export interface PlotState {
   progress: number;
 }
 
+export interface Fence {
+  x: number;
+  z: number;
+  vertical: boolean;
+}
 export interface AnimalState {
+  stored?: boolean;
+  turn?: number;
   id: EntityId;
-  type: AnimalType;
+  type: keyof typeof import('./pasture').species;
   position: Vec3;
   hunger: number;
   productionProgress: number;
@@ -101,6 +108,7 @@ export interface GameState {
   player: PlayerState;
   plots: PlotState[];
   animals: AnimalState[];
+  fences: Fence[];
   buildings: BuildingState[];
   clock: ClockState;
   reality: RealityState;

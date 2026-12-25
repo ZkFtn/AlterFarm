@@ -4,7 +4,7 @@
 
 Le propriétaire du projet a fourni ALTERFARM-kit-ferme.zip pour intégration dans son jeu. Les 27 modèles individuels ont été vérifiés par SHA-256 contre le manifeste du kit. Les textures embarquées ont été ramenées à 512 ou 1024 pixels. L’aperçu global a été écarté pour éviter les doublons. Le kit ne comporte pas de licence publique. Ne pas supposer de droit de redistribution indépendante.
 
-## Compagnons
+## Animaux de la ferme
 
 Les douze GLB animés proviennent de **Quaternius**, [Ultimate Animated Animal Pack](https://quaternius.com/packs/ultimateanimatedanimals.html), sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). La page de l’auteur affiche « License CC0 ».
 

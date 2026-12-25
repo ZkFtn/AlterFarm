@@ -89,12 +89,7 @@ export function farmer(
       speed = (dt * 4.5) / (Math.hypot(f, r) || 1);
     const x = p.x,
       z = p.z;
-    walk(
-      p,
-      (-a * f - b * r) * speed,
-      (-b * f + a * r) * speed,
-      state.buildings,
-    );
+    walk(p, (-a * f - b * r) * speed, (-b * f + a * r) * speed, state);
     const distance = Math.hypot(p.x - x, p.z - z);
     if (distance) root.rotation.y = Math.atan2(x - p.x, z - p.z);
     phase += distance * 3;

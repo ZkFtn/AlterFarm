@@ -1,7 +1,10 @@
 import type { Scene, ShadowGenerator } from '@babylonjs/core';
 import type { AnimalState } from '../core';
 import { Atelier } from './atelier';
-import { MAP_CATALOG } from '../data';
+import { TransformNode, type AnimationGroup, type Mesh } from '@babylonjs/core';
+import type { GameState } from '../core';
+import { species } from '../core/pasture';
+import type { AssetManager } from './assetManager';
 
 function model(cow: boolean) {
   const m = new Atelier(),
@@ -43,80 +46,109 @@ function model(cow: boolean) {
   }
   return m;
 }
-export function herd(scene: Scene, shadow: ShadowGenerator) {
-  const fence = new Atelier();
-  for (const {
-    center: { x, z },
-    width,
-    depth,
-  } of MAP_CATALOG.pens) {
-    const back = x + width / 2 - 0.85;
-    const trough = z + depth / 2 - 1.6;
-    fence.box('#754634', back, 0.26, trough, 0.94, 0.48, 2.35);
-    fence.box('#59c5df', back, 0.51, trough, 0.76, 0.05, 2.15);
-    for (const side of [-1, 1]) {
-      fence.box('#dc955d', back + side * 0.44, 0.51, trough, 0.12, 0.14, 2.4);
-      fence.box('#dc955d', back, 0.51, trough + side * 1.14, 0.83, 0.14, 0.12);
+export function herd(
+  scene: Scene,
+  shadow: ShadowGenerator,
+  assets: AssetManager,
+) {
+  let previous: GameState['fences'] | undefined, fence: Mesh | undefined;
+  const seen = new Map<
+    string,
+    { root: TransformNode; clips: AnimationGroup[]; active?: AnimationGroup }
+  >();
+  function spawn(a: AnimalState) {
+    const root = new TransformNode(a.id, scene);
+    const entry = {
+      root,
+      clips: [] as AnimationGroup[],
+      active: undefined as AnimationGroup | undefined,
+    };
+    seen.set(a.id, entry);
+    const [, name, scale] = species[a.type];
+    if (!name || (a.type === 'cow' && a.id !== 'animal.cow.01')) {
+      const m = model(a.type === 'cow').bake(scene, a.id);
+      m.parent = root;
+      m.rotation.y = Math.PI;
+      shadow.addShadowCaster(m);
+    } else {
+      root.scaling.setAll(scale);
+      void assets
+        .acquire('ferme.' + name, '/assets/ferme/' + name + '.glb', 'pasture')
+        .then((container) => {
+          if (scene.isDisposed) return;
+          for (const material of container.materials)
+            material.fogEnabled = false;
+          container.addAllToScene();
+          for (const node of container.rootNodes) node.parent = root;
+          for (const m of container.meshes) {
+            m.receiveShadows = true;
+            shadow.addShadowCaster(m, false);
+          }
+          for (const clip of container.animationGroups) clip.stop();
+          entry.clips = container.animationGroups;
+        })
+        .catch((e) => {
+          if (!scene.isDisposed) console.warn('Animal indisponible', name, e);
+        });
     }
-    for (const [dx, dy] of [
-      [0, 0],
-      [-1.06, 0],
-      [-0.5, 0.73],
-    ]) {
-      const hay = z - depth / 2 + 1;
-      fence.box('#e9af3e', back + dx, 0.37 + dy, hay, 1, 0.72, 1.5);
-      for (const offset of [-0.43, 0.43])
-        fence.box(
-          '#ad6632',
-          back + dx,
-          0.37 + dy,
-          hay + offset,
-          1.03,
-          0.75,
-          0.09,
-        );
-    }
-    for (const s of [-1, 1]) {
-      for (let j = 0; j <= 4; j++) {
-        fence.box(
-          '#995432',
-          x + width * (j / 4 - 0.5),
-          0.54,
-          z + (s * depth) / 2,
-          0.17,
-          1.08,
-          0.17,
-        );
-        if (j > 0 && j < 4)
-          fence.box(
-            '#995432',
-            x + (s * width) / 2,
-            0.54,
-            z + depth * (j / 4 - 0.5),
-            0.17,
-            1.08,
-            0.17,
+    return entry;
+  }
+  return (state: GameState, time: number, paused: boolean) => {
+    if (previous !== state.fences) {
+      previous = state.fences;
+      if (fence) {
+        shadow.removeShadowCaster(fence);
+        fence.dispose();
+        fence = undefined;
+      }
+      const posts = new Set<string>(),
+        m = new Atelier();
+      for (const { x, z, vertical: v } of state.fences) {
+        const dx = v ? 0 : 1,
+          dz = v ? 1 : 0;
+        for (const i of [0, 1]) {
+          const px = x + dx * i,
+            pz = z + dz * i,
+            key = px + ',' + pz;
+          if (posts.has(key)) continue;
+          posts.add(key);
+          m.box('#884729', px, 0.52, pz, 0.145, 1.04, 0.145);
+          m.box('#f0bd77', px, 1.05, pz, 0.176, 0.1, 0.176);
+        }
+        for (const y of [0.38, 0.79])
+          m.box(
+            '#d58a50',
+            x + dx * 0.5,
+            y,
+            z + dz * 0.5,
+            v ? 0.11 : 1,
+            0.14,
+            v ? 1 : 0.11,
           );
       }
-      for (const y of [0.38, 0.83]) {
-        fence.box('#dea36c', x, y, z + (s * depth) / 2, width, 0.12, 0.12);
-        fence.box('#dea36c', x + (s * width) / 2, y, z, 0.12, 0.12, depth);
+      if (posts.size) {
+        fence = m.bake(scene, 'clotures');
+        shadow.addShadowCaster(fence);
       }
     }
-  }
-  shadow.addShadowCaster(fence.bake(scene, 'pastures'));
-  const seen = new Map<string, ReturnType<Atelier['bake']>>();
-  return (animals: AnimalState[], time: number) => {
-    for (const a of animals) {
-      let mesh = seen.get(a.id);
-      if (!mesh) {
-        mesh = model(a.type === 'cow').bake(scene, a.id);
-        shadow.addShadowCaster(mesh);
-        seen.set(a.id, mesh);
+    for (const a of state.animals) {
+      if (a.stored && !seen.has(a.id)) continue;
+      const f = seen.get(a.id) ?? spawn(a);
+      f.root.setEnabled(!a.stored);
+      f.root.position.set(a.position.x, 0, a.position.z);
+      f.root.rotation.y = -1.13 + ((a.turn ?? 0) * Math.PI) / 2;
+      if (paused || a.stored) {
+        f.active?.pause();
+        continue;
       }
-      mesh.position.set(a.position.x, 0, a.position.z);
-      mesh.rotation.y = 1.08 + 0.43 * Math.sin(time * 0.54 + a.position.x);
-      mesh.scaling.y = 1 + 0.018 * Math.sin(time * 3 + a.position.z);
+      const clip = f.clips.find((c) =>
+        c.name.endsWith((time + a.position.x) % 15 > 10 ? '|Eating' : '|Idle'),
+      );
+      if (clip !== f.active) {
+        f.active?.stop();
+        f.active = clip;
+      }
+      if (clip && !clip.isPlaying) clip.play(true);
     }
   };
 }

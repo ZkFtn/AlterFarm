@@ -1,5 +1,5 @@
 import { FarmKit } from './kit';
-import { Companion } from './companion';
+
 import { herd } from './herd';
 import { openPlan } from './plan';
 import { atDoor } from '../world/placement';
@@ -69,7 +69,7 @@ export class AlterfarmVerificationScene {
   private contextLostHandler: (e: Event) => void;
   private contextRestoredHandler: () => void;
   private disposed = false;
-  public readonly friend: Companion;
+  public yard?: GameState;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -181,12 +181,6 @@ export class AlterfarmVerificationScene {
     this.callbacks.onEngineReady?.(collectEngineInfo(this.engine));
 
     const player = state.player.position;
-    this.friend = new Companion(
-      this.scene,
-      this.assetManager,
-      this.shadowGenerator,
-      state,
-    );
     const kit = new FarmKit(
       this.scene,
       this.assetManager,
@@ -196,7 +190,7 @@ export class AlterfarmVerificationScene {
       if (!this.disposed) console.warn('Kit indisponible', e);
     });
     const field = new Field(this.scene, kit);
-    const animals = herd(this.scene, this.shadowGenerator);
+    const animals = herd(this.scene, this.shadowGenerator, this.assetManager);
     const animate = farmer(this.scene, this.shadowGenerator, state);
     const swarm = new Atelier();
     const rng = createSeededRng(107);
@@ -234,8 +228,11 @@ export class AlterfarmVerificationScene {
         this.camera.alpha,
         this.reducedMotion,
       );
-      animals(state.animals, this.reducedMotion ? 0 : time);
-      this.friend.update(state.clock.paused ? 0 : dtSec, this.reducedMotion);
+      animals(
+        this.yard ?? state,
+        time,
+        state.clock.paused || this.reducedMotion,
+      );
       field.sync(state);
       if (!this.plan)
         this.camera.target.set(
@@ -353,10 +350,10 @@ export class AlterfarmVerificationScene {
     if (stop === 'pasture') {
       this.resetCamera();
       Object.assign(state.player.position, { x: 8, z: -7.8 });
-      this.camera.alpha = Math.PI * 0.95;
-      this.camera.radius = 17;
+      this.camera.alpha = Math.PI * 0.91;
+      this.camera.radius = 19;
       this.camera.beta = 0.76;
-      this.viewHeight = 0.65;
+      this.viewHeight = 1.55;
       return;
     }
     const { x, z } = stop === 'field' ? stops.field : atDoor(state, stop);

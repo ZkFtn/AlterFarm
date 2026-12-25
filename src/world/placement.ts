@@ -1,3 +1,4 @@
+import { species, occupied } from '../core/pasture';
 import type { BuildingState, GameState, Vec3 } from '../core';
 import { MAP_CATALOG as map } from '../data';
 import {
@@ -68,6 +69,27 @@ export function blocked(
     const entry = door(other);
     if (!canWalk(entry.x, entry.z, proposed)) return 'Entrée bloquée';
   }
+  if (
+    !restoring &&
+    (state.animals.some(
+      (a) => !a.stored && hits(a.position.x, a.position.z, species[a.type][3]),
+    ) ||
+      state.fences.some((e) =>
+        hits(
+          e.x + (e.vertical ? 0 : 0.5),
+          e.z + (e.vertical ? 0.5 : 0),
+          e.vertical ? 0.16 : 0.6,
+          e.vertical ? 0.6 : 0.16,
+        ),
+      ) ||
+      occupied(
+        state.animals,
+        state.fences,
+        x + specs(b).interactableOffset.x,
+        z + specs(b).interactableOffset.z,
+      ))
+  )
+    return 'Élevage';
   if (home) return '';
   const entry = door({ ...b, position });
   if (
@@ -77,12 +99,6 @@ export function blocked(
   )
     return 'Équipement';
   if (hits(-3.65, -5.25, 7.6, 5.05)) return 'Champs';
-  if (
-    map.pens.some((v) =>
-      hits(v.center.x, v.center.z, v.width / 2 + 0.5, v.depth / 2 + 0.5),
-    )
-  )
-    return 'Enclos';
   if (rails.some(([a, h, t]) => hits((a + h) / 2, t, (h - a) / 2 + 0.25, 0.25)))
     return 'Clôture';
   if (

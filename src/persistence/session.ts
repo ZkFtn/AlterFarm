@@ -40,12 +40,7 @@ export function recover(adapter: StorageAdapter) {
           ['corn', 'carrot', 'tomato', 'pumpkin', 'wheat'].includes(p.cropId)
         ),
     ) ||
-    s.animals.some(
-      (a) =>
-        !a?.position ||
-        !['chicken', 'cow'].includes(a.type) ||
-        !unit(a.productionProgress),
-    ) ||
+    s.animals.some((a) => !a?.position || !unit(a.productionProgress)) ||
     !Number.isFinite(s.player.position.z) ||
     !Number.isSafeInteger(s.player.coins) ||
     Object.values(s.player.inventory).some(

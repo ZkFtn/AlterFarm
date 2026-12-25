@@ -1,4 +1,5 @@
-import { MAP_CATALOG } from '../data';
+import { occupied } from '../core/pasture';
+import type { GameState } from '../core';
 import type { Vec3, BuildingState } from '../core';
 import { buildFarmAnchors } from './layout';
 
@@ -43,14 +44,6 @@ export function clearOfEquipment(x: number, z: number) {
 const anchors = buildFarmAnchors();
 export function canWalk(x: number, z: number, buildings: BuildingState[]) {
   if (Math.max(Math.abs(x), Math.abs(z)) > 29.4) return false;
-  if (
-    MAP_CATALOG.pens.some(
-      (p) =>
-        Math.abs(x - p.center.x) < p.width / 2 + 0.32 &&
-        Math.abs(z - p.center.z) < p.depth / 2 + 0.32,
-    )
-  )
-    return false;
   if (extraTrees.some(([a, b]) => Math.hypot(a - x, b - z) < 0.8)) return false;
   if (
     rails.some(
@@ -70,14 +63,18 @@ export function canWalk(x: number, z: number, buildings: BuildingState[]) {
     );
   });
 }
-export function walk(
-  p: Vec3,
-  x: number,
-  z: number,
-  buildings: BuildingState[],
-) {
-  if (clearOfEquipment(p.x + x, p.z) && canWalk(p.x + x, p.z, buildings))
+export function walk(p: Vec3, x: number, z: number, state: GameState) {
+  const { buildings, animals, fences } = state;
+  if (
+    !occupied(animals, fences, p.x + x, p.z) &&
+    clearOfEquipment(p.x + x, p.z) &&
+    canWalk(p.x + x, p.z, buildings)
+  )
     p.x += x;
-  if (clearOfEquipment(p.x, p.z + z) && canWalk(p.x, p.z + z, buildings))
+  if (
+    !occupied(animals, fences, p.x, p.z + z) &&
+    clearOfEquipment(p.x, p.z + z) &&
+    canWalk(p.x, p.z + z, buildings)
+  )
     p.z += z;
 }

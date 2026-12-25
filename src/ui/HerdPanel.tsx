@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { prices, pens, stock, livestock } from '../systems/herd';
+import { prices, capacity, stock, livestock } from '../systems/herd';
 import data from '../data/animals.json';
 export function HerdPanel({
   state,
@@ -30,9 +30,10 @@ export function HerdPanel({
       {(['chicken', 'cow'] as const).map((type) => {
         const group = stock(state, type),
           d = data.animals.find((a) => a.id === type)!;
-        const hungry = group.filter((a) => a.hunger).length,
-          ready = group.filter((a) => a.readyToCollect).length;
-        const active = group.filter((a) => !a.hunger && !a.readyToCollect);
+        const placed = group.filter((a) => !a.stored);
+        const hungry = placed.filter((a) => a.hunger).length,
+          ready = placed.filter((a) => a.readyToCollect).length;
+        const active = placed.filter((a) => !a.hunger && !a.readyToCollect);
         const count = inventory[d.productItemId] ?? 0;
         const run = (action: 'buy' | 'sell' | 'feed' | 'collect') => {
           livestock(state, type, action);
@@ -43,8 +44,11 @@ export function HerdPanel({
             <div>
               <b>
                 {type === 'cow' ? 'Vaches' : 'Poules'} · {group.length}/
-                {pens[type].length}
+                {capacity[type]}
               </b>
+              {group.length > placed.length && (
+                <small>{group.length - placed.length} à placer · Élevage</small>
+              )}
               <small>
                 {type === 'cow' ? 'Lait' : 'Œufs'} · {count}
               </small>
@@ -68,7 +72,7 @@ export function HerdPanel({
               <>
                 <button
                   disabled={
-                    coins < prices[type] || group.length >= pens[type].length
+                    coins < prices[type] || group.length >= capacity[type]
                   }
                   onClick={() => run('buy')}
                 >

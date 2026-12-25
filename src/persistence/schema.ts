@@ -1,3 +1,4 @@
+import { species, reserves, starterFences } from '../core/pasture';
 import { SCHEMA_VERSION } from '../core/state';
 import type { GameState, RealityId } from '../core/types';
 
@@ -82,25 +83,54 @@ export function validateGameState(raw: unknown): ValidationResult<GameState> {
     return { ok: false, errors };
   }
 
-  if (candidate.schemaVersion === 1) {
+  if (candidate.schemaVersion === 1 || candidate.schemaVersion === 2) {
     const player = candidate.player!;
-    return {
-      ok: true,
-      value: {
-        ...candidate,
-        schemaVersion: 2,
-        player: {
-          ...player,
-          inventory: {
-            'seed.wheat': 3,
-            'seed.pumpkin': 2,
-            ...player.inventory,
-          },
-        },
-      } as GameState,
-      errors: [],
-    };
+    return validateGameState({
+      ...candidate,
+      schemaVersion: 3,
+      player:
+        candidate.schemaVersion === 1
+          ? {
+              ...player,
+              inventory: {
+                'seed.wheat': 3,
+                'seed.pumpkin': 2,
+                ...player.inventory,
+              },
+            }
+          : player,
+      animals: [
+        ...candidate.animals!,
+        ...reserves().filter(
+          (r) => !candidate.animals!.some((a) => a?.id === r.id),
+        ),
+      ],
+      fences: starterFences(),
+    });
   }
+  if (
+    !Array.isArray(candidate.fences) ||
+    candidate.fences.length > 512 ||
+    candidate.fences.some(
+      (e) =>
+        !e ||
+        !Number.isInteger(e.x) ||
+        !Number.isInteger(e.z) ||
+        Math.max(Math.abs(e.x), Math.abs(e.z)) > 28 ||
+        typeof e.vertical !== 'boolean',
+    ) ||
+    candidate.animals!.some(
+      (a) =>
+        !a ||
+        !Object.hasOwn(species, a.type) ||
+        !Number.isFinite(a.position?.x) ||
+        !Number.isFinite(a.position?.z) ||
+        typeof a.id !== 'string' ||
+        (a.turn !== undefined &&
+          (!Number.isInteger(a.turn) || a.turn < 0 || a.turn > 3)),
+    )
+  )
+    return { ok: false, errors: ['Invalid pasture'] };
   return { ok: true, value: candidate as GameState, errors: [] };
 }
 

@@ -19,3 +19,9 @@
 - 27 modèles du kit utilisateur, dont deux bâtiments alternatifs, du mobilier, un pommier et quatre cultures à trois stades.
 - Blé et citrouilles cultivables, vendables et conservés dans les sauvegardes v2.
 - Douze compagnons de Quaternius avec animations de marche, de repos et de repas. Correction de la racine des squelettes pour Babylon.js.
+
+## P2 · Animaux et clôtures
+
+- Suppression du suivi du personnage. Les animaux restent sur la case choisie et conservent leur orientation.
+- Ajout d’une réserve et du tracé de clôtures en ligne ou en rectangle, avec annulation et validation groupée.
+- Migration v3 des animaux, de la progression et des clôtures. Collecte individuelle dans Élevage et maintien des actions de la grange.
